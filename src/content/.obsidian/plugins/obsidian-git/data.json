@@ -29,6 +29,7 @@
   "showBranchStatusBar": false,
   "setLastSaveToLastCommit": false,
   "submoduleRecurseCheckout": false,
+  "limitToVault": true,
   "gitDir": "",
   "showFileMenu": false,
   "authorInHistoryView": "hide",
