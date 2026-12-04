@@ -1,5 +1,5 @@
 ---
-title: jrp About
+title: About
 description: Learn about José Rafael Pérez and his work in filmmaking and film education.
 noIndex: false
 hideTOC: false
