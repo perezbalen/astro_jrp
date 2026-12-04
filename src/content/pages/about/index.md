@@ -8,7 +8,7 @@ aliases:
   - about-me
   - about-us
 ---
-![Portrait of José Rafael Pérez](jose-rafael-perez.webp)
+![Portrait of José Rafael Pérez](jrp_author_profie.jpg)
 
 ### Profile
 
