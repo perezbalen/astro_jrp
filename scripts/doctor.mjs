@@ -14,7 +14,7 @@ const requiredFiles = [
   'src/content/.obsidian',
   '.github/workflows/deploy.yml',
 ];
-const collections = ['posts', 'pages', 'projects', 'docs', 'special'];
+const collections = ['posts', 'pages', 'books', 'projects', 'docs', 'special'];
 const failures = [];
 const warnings = [];
 

@@ -1,0 +1,18 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import BooksLayout from '@/layouts/BooksLayout.astro';
+import { getVisibleBooks } from '@/utils/books';
+
+export async function getStaticPaths() {
+  const books = await getVisibleBooks();
+  return books.map(book => ({
+    params: { id: book.id },
+    props: { book },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { book } = Astro.props;
+---
+
+<BooksLayout book={book} />

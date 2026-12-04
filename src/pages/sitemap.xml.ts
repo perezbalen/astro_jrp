@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { siteConfig } from "../config";
+import { booksCatalog, bookUrl, getVisibleBooks } from "@/utils/books";
 import { shouldShowPost, shouldShowContent } from "../utils/markdown";
 
 function shouldExcludeFromSitemap(slug: string): boolean {
@@ -28,6 +29,7 @@ export const GET: APIRoute = async () => {
   const pages = await getCollection("pages");
   const projects = await getCollection("projects");
   const docs = await getCollection("docs");
+  const books = await getVisibleBooks();
 
   // Filter posts based on environment (in dev, show all including drafts)
   const isDev = import.meta.env.DEV;
@@ -125,6 +127,15 @@ export const GET: APIRoute = async () => {
       </url>
     `);
   });
+
+  for (const url of [booksCatalog.url, ...books.map(book => bookUrl(book.id))]) {
+    urls.push(`
+      <url>
+        <loc>${new URL(url, siteUrl).href}</loc>
+        <changefreq>monthly</changefreq>
+      </url>
+    `);
+  }
 
   // Individual projects
   visibleProjects.forEach((project) => {

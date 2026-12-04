@@ -316,6 +316,7 @@ export const siteConfig: SiteConfig = {
     pages: [
       { title: "Lecturas complementarias", url: "/posts/" },
       { title: "Videojuegos", url: "/projects/" },
+      { title: "Libros", url: "/libros/" },
       { title: "Acerca de", url: "/about/" }
     ],
     // [CONFIG:NAVIGATION_SOCIAL]

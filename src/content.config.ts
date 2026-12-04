@@ -60,6 +60,22 @@ const pagesCollection = defineCollection({
   }),
 });
 
+const booksCollection = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/books' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    description: z.string().nullish(),
+    authors: z.string().nullish(),
+    edition: z.string().nullish(),
+    image: z.string().nullish(),
+    imageAlt: z.string().nullish(),
+    amazonUrl: z.string().trim().pipe(
+      z.string().url().regex(/^https?:\/\//i).or(z.literal(''))
+    ).nullish(),
+    draft: z.boolean().nullish().transform(draft => draft ?? true),
+  }),
+});
+
 // Define schema for projects
 const projectsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
@@ -140,6 +156,7 @@ const specialCollection = defineCollection({
 export const collections = {
   posts: postsCollection,
   pages: pagesCollection,
+  books: booksCollection,
   projects: projectsCollection,
   docs: docsCollection,
   special: specialCollection,

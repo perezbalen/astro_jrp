@@ -2,7 +2,13 @@
 
 ## This site's local operating contract
 
-This checkout is the personalized site for `https://joserafaelperez.com`, not a pristine theme repository. Read [SITE_OPERATIONS.md](SITE_OPERATIONS.md) before making changes. It records the current content inventory, runtime, validation, publishing path, and safe maintenance workflow. Its project-specific instructions take precedence over generic examples in this upstream guide.
+This checkout powers `https://joserafaelperez.com`. Its Obsidian Vault CMS lives in `src/content`. Read [SITE_OPERATIONS.md](SITE_OPERATIONS.md) before making changes. Its project-specific instructions take precedence over the upstream theme guidance below.
+
+**Start with the vault for new or revised site content.** A request to add a page, including a page linked from the header, authorizes creating the corresponding Markdown note. Use `src/content/pages/<id>.md` for a standalone page or `src/content/pages/<id>/index.md` when it has local assets. Keep user-editable copy, image references, and destination URLs in the note. The existing collection route publishes it at `/<id>/`. Add the header link in `src/config.ts` when requested.
+
+Use Astro components or layouts for custom presentation and behavior while keeping the note as the source of content. Reserve dedicated Astro routes for functionality that needs its own route, such as an API endpoint, feed, or generated index. A layout with a cover, synopsis, and purchase button can use the existing collection route.
+
+**When asked to create a book, follow the [Books workflow](SITE_OPERATIONS.md#add-or-publish-a-book).** Create `src/content/books/<id>/index.md`, keep the cover beside it, and put the supplied synopsis and Amazon URL in the note. Set `draft: true` unless the user asks for a published listing. Only `draft: false` books appear in the catalog or have detail pages, including on localhost.
 
 This document contains essential information for AI agents working with this Astro-based blog theme. It combines development practices, folder-based content organization, technical implementation details, and the project's vision for seamless Obsidian-to-web publishing.
 
@@ -10,20 +16,16 @@ This document contains essential information for AI agents working with this Ast
 
 **⚠️ AI AGENTS MUST READ THIS SECTION FIRST ⚠️**
 
-**The most up-to-date and accurate information is found in these blog posts:**
+Use [SITE_OPERATIONS.md](SITE_OPERATIONS.md) for this site's workflow. The vault has two reference notes for theme setup and Obsidian usage.
 
-1. **[Getting Started Guide](src/content/posts/getting-started.md)** - Complete setup, configuration, and workflow information
-2. **[Astro Suite Vault Guide](src/content/posts/obsidian-vault-guide.md)** - Obsidian vault configuration and usage
-
-**These blog posts should be treated as the authoritative source of truth.** Use the information in this AGENTS.md file as supplementary technical documentation, but always reference the blog posts for the most current and accurate user-facing information.
-
-**When in doubt, check the blog posts first.**
+1. **[Getting Started Guide](src/content/reference/getting-started.md)** offers theme setup, configuration, and workflow information.
+2. **[My Vault CMS Guide](src/content/reference/my-vault-cms-guide.md)** covers Obsidian configuration and usage.
 
 ## 🚨 CRITICAL: Most Common AI Agent Mistakes
 
 **⚠️ READ THESE FIRST - These are the #1 issues that keep coming up:**
 
-1. **🚨 NEVER EDIT MARKDOWN CONTENT** - NEVER edit markdown files in `src/content/` without explicit user permission
+1. **Use vault Markdown for requested content.** A request to add or revise site content authorizes the corresponding notes and assets. Preserve unrelated content, including during code and layout changes.
 2. **🚨 USE `id` NOT `slug`** - `slug` is deprecated in Astro v6. ALWAYS use `entry.id` instead. [See detailed solution](#-critical-use-id-not-slug)
 3. **🚨 SWUP BREAKS JAVASCRIPT** - Interactive elements stop working after page transitions. [See detailed solution](#-critical-javascript-re-initialization-after-page-transitions)
 4. **🚨 MATH RENDERING DUPLICATION** - Math appears twice due to wrong CSS. [See solution](#1--math-rendering-duplication-most-critical)
@@ -694,7 +696,7 @@ The theme includes intelligent category handling that adapts based on your conte
 
 ## Obsidian Integration
 
-For complete Obsidian setup and usage instructions, see the [Astro Suite Vault Guide](src/content/posts/astro-suite-vault-modular-guide.md).
+For Obsidian setup and usage instructions, see the [My Vault CMS Guide](src/content/reference/my-vault-cms-guide.md).
 
 ### Astro Suite Vault Philosophy
 The included Obsidian vault follows three core principles:
@@ -1829,7 +1831,7 @@ The `scripts/get-version.js` utility provides several functions:
 
 ### Core Configuration (`src/config.ts`)
 
-The configuration is organized in logical sections for easy customization. For detailed setup instructions, see the [Getting Started Guide](src/content/posts/getting-started.md).
+The configuration is organized in logical sections for easy customization. For detailed setup instructions, see the [Getting Started Guide](src/content/reference/getting-started.md).
 
 #### Site Information
 ```typescript
@@ -4161,14 +4163,11 @@ The comments are styled to match your theme automatically. If you see styling is
 
 ### Critical Distinctions to Remember
 
-#### 1. **🚨 NEVER EDIT MARKDOWN CONTENT (MOST CRITICAL)**
-- **NEVER edit markdown files** in `src/content/` without explicit user permission
-- **NEVER modify post content, frontmatter, or any user content** without being asked
-- **ALWAYS ask for explicit permission** before touching any content files
-- **Content files are sacred** - they belong to the user, not the AI agent
-- **Only edit configuration, component, and utility files** unless specifically requested
-- **This includes**: posts, pages, projects, docs, and any other content in `src/content/`
-- **The user's content is their intellectual property** - respect it absolutely
+#### 1. Use the vault for requested content
+
+- A request to add or revise website content authorizes creating or editing the relevant vault notes and assets. This includes the Markdown body and frontmatter needed for the request.
+- Keep content edits within the requested scope. Ask before revising unrelated notes or changing copy as part of a code-only task.
+- Use the existing content collection and routing for ordinary pages. Put custom presentation in a layout or component that reads the note.
 
 #### 2. **🚨 MATH RENDERING DUPLICATION (CRITICAL)**
 - **NEVER hide MathML output** - MathML is the properly formatted version

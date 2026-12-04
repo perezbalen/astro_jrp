@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.join(__dirname, '..');
 
-const PUBLISHABLE_COLLECTIONS = ['posts', 'pages', 'projects', 'docs', 'special'];
+const PUBLISHABLE_COLLECTIONS = ['posts', 'pages', 'books', 'projects', 'docs', 'special'];
 
 // Get all markdown files in a publishable content collection.
 function getAllMarkdownFiles(dir) {
@@ -56,7 +56,7 @@ function extractImageReferences(content) {
   const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
   if (frontmatterMatch) {
     const frontmatter = frontmatterMatch[1];
-    const imageMatch = frontmatter.match(/^image:\s*["']?([^"'\n]+)["']?/m);
+    const imageMatch = frontmatter.match(/^image:[ \t]*["']?([^"'\r\n]+)["']?/m);
     if (imageMatch) {
       images.push({ type: 'frontmatter', src: imageMatch[1], line: 1 });
     }
@@ -87,6 +87,13 @@ function checkImageExists(imageSrc, filePath) {
   const relativeToNote = path.resolve(path.dirname(filePath), imagePath);
   if (fs.existsSync(relativeToNote)) {
     return { exists: true, path: relativeToNote };
+  }
+
+  if (imagePath.startsWith('books/')) {
+    const relativeToVault = path.join(projectRoot, 'src', 'content', imagePath);
+    if (fs.existsSync(relativeToVault)) {
+      return { exists: true, path: relativeToVault };
+    }
   }
   
   // Determine content type and folder structure
