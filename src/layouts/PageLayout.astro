@@ -15,6 +15,7 @@ export interface Props {
 }
 
 const { page } = Astro.props;
+const hasStaticLeadImage = page.collection === 'pages' && page.id === 'about';
 
 // No need for dynamic image import - ImageWrapper handles this
 
@@ -155,7 +156,7 @@ const structuredData = {
           </header>
 
           <!-- Page content -->
-          <div class="prose reading-column dark:prose-dark max-w-none" id="page-content">
+          <div class="prose reading-column dark:prose-dark max-w-none" id="page-content" data-static-lead-image={hasStaticLeadImage || undefined}>
             <Content />
           </div>
         </div>
@@ -181,8 +182,7 @@ const structuredData = {
         function initializeLightbox() {
           const images = document.querySelectorAll('img');
           images.forEach((img, index) => {
-            // Skip images that are already clickable (like in galleries)
-            if (img.closest('a') || img.closest('.image-grid')) {
+            if (img.closest('a, .image-grid') || img.matches('[data-static-lead-image] > p:first-child > img:only-child')) {
               return;
             }
 
@@ -286,3 +286,21 @@ const structuredData = {
     </script>
   </Fragment>
 </BaseLayout>
+
+<style>
+  [data-static-lead-image] {
+    @apply flow-root;
+  }
+
+  [data-static-lead-image] > :global(p:first-child:has(> img:only-child)) {
+    @apply mx-auto !mt-0 w-40 md:float-left md:me-6 md:w-44;
+  }
+
+  [data-static-lead-image] > :global(p:first-child > img:only-child) {
+    @apply my-0 h-auto w-full;
+  }
+
+  [data-static-lead-image] > :global(p:first-child:has(> img:only-child) + h3) {
+    @apply md:mt-0;
+  }
+</style>

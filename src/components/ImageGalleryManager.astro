@@ -24,6 +24,9 @@ import { siteConfig } from '../config';
     // Find all paragraphs with images (single or multiple)
     const imageParagraphs: { paragraph: Element; index: number; imageCount: number }[] = [];
     paragraphs.forEach((para, index) => {
+      if (para.matches('[data-static-lead-image] > p:first-child:has(> img:only-child)')) {
+        return;
+      }
       const images = Array.from(para.querySelectorAll('img'));
       // Filter out linked images (images inside <a> tags)
       const nonLinkedImages = images.filter(img => !img.closest('a'));
