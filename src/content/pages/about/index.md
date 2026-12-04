@@ -8,9 +8,11 @@ aliases:
   - about-me
   - about-us
 ---
+![Portrait of José Rafael Pérez](jose-rafael-perez.webp)
+
 ### Profile
 
-Associate Professor II at the Cinematography Area at the Jorge Tadeo Lozano University, where he coordinates the lines of writing and film direction.
+Associate Professor at the Cinematography Area at the Jorge Tadeo Lozano University, where he coordinates the lines of writing and film direction.
 
 Systems Engineer from the Los Andes University and Master in Creative Writing with an emphasis on Script from the Universidad Nacional de Colombia.
 
@@ -18,7 +20,7 @@ Linked to the cinematographic sector since 2002, where he has worked in feature 
 
 ### Perfil
 
-Profesor Asociado II del Área de Cinematografía de la Universidad Jorge Tadeo Lozano, donde coordina las líneas de escritura y dirección de cine. 
+Profesor Asociado del Área de Cinematografía de la Universidad Jorge Tadeo Lozano, donde coordina las líneas de escritura y dirección de cine. 
 
 Ingeniero de Sistemas de la Universidad de los Andes y Magister en Escrituras Creativas con énfasis en Guion de la Universidad Nacional de Colombia.
 
