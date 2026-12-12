@@ -1,12 +1,14 @@
 ---
 title: "Point-and-Click Puzzle Design: Storytelling Through Player-Friendly Puzzles in Adventure Games"
-description: "A design guide to adventure-game puzzles that reward reasoning and advance the story."
+description: A design guide to adventure-game puzzles that reward reasoning and advance the story.
 authors: Sara Schafer
 edition: Inglés · Kindle y tapa blanda
 image: "[[cover.webp]]"
-imageAlt: "Portada de Point-and-Click Puzzle Design"
+imageAlt: Portada de Point-and-Click Puzzle Design
 amazonUrl: https://www.amazon.com/dp/B0GL51VWYY
-draft: true
+category: colaboraciones
+publishDate: 2026-12-03
+draft: false
 ---
 
 ## Sinopsis

@@ -6,7 +6,9 @@ edition: Español e inglés · Kindle y tapa blanda
 image: books/escribir-microdramas/cover-en.webp
 imageAlt: Portada de Escribir microdramas
 amazonUrl: https://www.amazon.com/dp/B0H6419YB3
-draft: true
+category: colaboraciones
+publishDate: 2026-12-03
+draft: false
 thumbnail: posts/thumbnails/resized/189d849bcfb02121e10f47dfe5b885dd_86cf658e.webp
 ---
 

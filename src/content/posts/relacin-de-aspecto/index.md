@@ -1,6 +1,6 @@
 ---
 title: "Relación de aspecto y formatos de exhibición: decisiones creativas para la sala"
-date: 2026-01-18
+date: 2026-12-01
 description: ""
 tags:
   - teoría

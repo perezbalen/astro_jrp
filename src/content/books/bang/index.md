@@ -6,6 +6,8 @@ edition: Editorial Utadeo · 2017
 image: "[[bang-portada.webp]]"
 imageAlt: Portada de ¡Bang! El goce en el cine de acción
 amazonUrl: https://www.amazon.com/dp/B0HTYPBWL8
+category: propios
+publishDate: 2026-12-03
 draft: false
 ---
 

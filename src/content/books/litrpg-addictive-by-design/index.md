@@ -1,12 +1,14 @@
 ---
 title: "LitRPG. Addictive by Design: How to Write a Compulsion Loop That Hooks Readers and Never Lets Go"
-description: "A writing guide to progression, player choices, and rewards in LitRPG fiction."
+description: A writing guide to progression, player choices, and rewards in LitRPG fiction.
 authors: Ryan Bose
 edition: Inglés · Kindle
 image: "[[cover.jpg]]"
-imageAlt: "Portada de LitRPG. Addictive by Design"
+imageAlt: Portada de LitRPG. Addictive by Design
 amazonUrl: https://www.amazon.com/dp/B0D894P2BB
-draft: true
+category: colaboraciones
+publishDate: 2026-12-03
+draft: false
 ---
 
 ## Sinopsis

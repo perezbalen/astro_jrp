@@ -1,58 +1,14 @@
 ---
-title: Contact
-description: Contact me.
+title: Contact / Contacto
+description: Get in touch about work or books. Escríbeme sobre proyectos o libros.
 noIndex: false
-hideTOC: false
+hideTOC: true
 draft: false
 aliases:
   - contact-me
   - contact-us
+contactEndpoint: "https://formspree.io/f/mpprdaan"
 ---
-Send me a message. 
+<p lang="en">Have a project in mind or a question about my books? Tell me about it and I’ll reply by email.</p>
 
-<form   
-  name="contact"   
-  method="POST"   
-  data-netlify="true"   
-  netlify-honeypot="bot-field"
-  action="/thank-you"  
-  class="form-sleek"  
->  
-  <!-- Hidden honeypot field for spam protection -->  
-  <input type="hidden" name="bot-field" />  
-    
-  <!-- Hidden form name field (required for Netlify) -->  
-  <input type="hidden" name="form-name" value="contact" />  
-    
-  <input   
-    type="text"   
-    id="name"   
-    name="name"   
-    required   
-    class="w-full"   
-    placeholder="Name"  
-  />  
-    
-  <input   
-    type="email"   
-    id="email"   
-    name="email"   
-    required   
-    class="w-full"   
-    placeholder="Email"  
-  />  
-    
-  <textarea   
-    id="message"   
-    name="message"   
-    rows="4"   
-    required   
-    class="w-full"   
-    placeholder="Message"  
-  ></textarea>  
-    
-  <button type="submit" class="btn btn-primary w-full">  
-    Send Message  
-  </button>  
-</form>
-
+<p lang="es">¿Tienes un proyecto en mente o una pregunta sobre mis libros? Cuéntame los detalles y te responderé por correo.</p>

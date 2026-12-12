@@ -6,6 +6,8 @@ edition: Español · Kindle · 2026
 image: "[[cover.jpg]]"
 imageAlt: Portada de La noche del fénix
 amazonUrl: https://www.amazon.com/dp/B0HVHJLFHG
+category: propios
+publishDate: 2026-12-10
 draft: false
 ---
 
