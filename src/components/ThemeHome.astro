@@ -1,0 +1,424 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { isValidDate } from '@/utils/markdown';
+import { siteConfig } from '@/config';
+import { generateHomeSEO } from '@/utils/seo';
+import { shouldShowPost, shouldShowContent, sortPostsByDate, processPost } from '@/utils/markdown';
+import { hasProjectCategories } from '@/utils/categories';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import DocumentationCard from '@/components/DocumentationCard.astro';
+import Icon from '@/components/Icon.astro';
+import { optimizePostImagePath } from '@/utils/images';
+import { getBookCover } from '@/utils/book-cover';
+import { booksCatalog, bookUrl, compareBookPublication, getVisibleBooks } from '@/utils/books';
+
+// Get all posts and filter by visibility
+const allPosts = await getCollection('posts');
+const resourcesPage = await getEntry('special', 'posts');
+const latestBooks = (await getVisibleBooks()).sort(compareBookPublication).slice(0, 2);
+const featuredBooks = await Promise.all(latestBooks.map(async book => ({
+  book,
+  cover: await getBookCover(book, 400),
+})));
+const isDev = import.meta.env.DEV;
+const visiblePosts = allPosts.filter(post => shouldShowPost(post, isDev));
+const sortedPosts = sortPostsByDate(visiblePosts);
+
+// Process posts for reading time and word count
+const processedPosts = await Promise.all(
+  sortedPosts.map(async (post) => await processPost(post))
+) as any[];
+
+// Get featured post based on configuration
+let featuredPost = null;
+if (siteConfig.homeOptions.featuredPost.enabled) {
+  if (siteConfig.homeOptions.featuredPost.type === "latest") {
+    featuredPost = processedPosts[0];
+  } else if (siteConfig.homeOptions.featuredPost.type === "featured" && siteConfig.homeOptions.featuredPost.slug) {
+    // Find the specific post by id (slug config value maps to post.id in v6)
+    featuredPost = processedPosts.find(post => post.id === siteConfig.homeOptions.featuredPost.slug) || null;
+  }
+}
+
+// Get preview posts based on whether featured post is shown
+const previewPosts = featuredPost
+  ? processedPosts.slice(1, siteConfig.homeOptions.recentPosts.count + 1)
+  : processedPosts.slice(0, siteConfig.homeOptions.recentPosts.count);
+
+// Get featured projects if enabled
+let featuredProjects: any[] = [];
+let projectsHaveCategories = false;
+if (siteConfig.homeOptions.projects.enabled && siteConfig.optionalContentTypes.projects) {
+  const allProjects = await getCollection('projects');
+  const visibleProjects = allProjects.filter(project => shouldShowContent(project, isDev));
+
+  // Check if any projects have categories
+  projectsHaveCategories = hasProjectCategories(visibleProjects);
+
+  // First try to get featured projects
+  const featuredOnly = visibleProjects.filter(project => project.data.featured);
+
+  if (featuredOnly.length > 0) {
+    // Show up to configured count of featured projects
+            featuredProjects = featuredOnly
+              .sort((a, b) => {
+                const dateA = isValidDate(a.data.date) ? a.data.date : new Date(0);
+                const dateB = isValidDate(b.data.date) ? b.data.date : new Date(0);
+                return dateB.getTime() - dateA.getTime();
+              })
+              .slice(0, siteConfig.homeOptions.projects.count);
+  } else if (visibleProjects.length > 0) {
+    // Fallback to most recent projects if no featured ones
+    featuredProjects = visibleProjects
+      .sort((a, b) => {
+        const dateA = isValidDate(a.data.date) ? a.data.date : new Date(0);
+        const dateB = isValidDate(b.data.date) ? b.data.date : new Date(0);
+        return dateB.getTime() - dateA.getTime();
+      })
+      .slice(0, siteConfig.homeOptions.projects.count);
+  }
+
+}
+
+// Get featured docs if enabled
+let featuredDocs: any[] = [];
+if (siteConfig.homeOptions.docs.enabled && siteConfig.optionalContentTypes.docs) {
+  const allDocs = await getCollection('docs');
+  const visibleDocs = allDocs.filter(doc => shouldShowContent(doc, isDev));
+
+  // First try to get featured docs
+  const featuredOnly = visibleDocs.filter(doc => doc.data.featured);
+
+  if (featuredOnly.length > 0) {
+    // Show up to configured count of featured docs
+    featuredDocs = featuredOnly
+      .sort((a, b) => {
+        // Use lastModified if available, otherwise use epoch (invisible date for sorting)
+        const dateA = (a.data.lastModified && isValidDate(a.data.lastModified)) ? a.data.lastModified : new Date(0);
+        const dateB = (b.data.lastModified && isValidDate(b.data.lastModified)) ? b.data.lastModified : new Date(0);
+        return dateB.getTime() - dateA.getTime();
+      })
+      .slice(0, siteConfig.homeOptions.docs.count);
+  } else if (visibleDocs.length > 0) {
+    // Fallback to most recent docs if no featured ones
+    featuredDocs = visibleDocs
+      .sort((a, b) => {
+        // Use lastModified if available, otherwise use epoch (invisible date for sorting)
+        const dateA = (a.data.lastModified && isValidDate(a.data.lastModified)) ? a.data.lastModified : new Date(0);
+        const dateB = (b.data.lastModified && isValidDate(b.data.lastModified)) ? b.data.lastModified : new Date(0);
+        return dateB.getTime() - dateA.getTime();
+      })
+      .slice(0, siteConfig.homeOptions.docs.count);
+  }
+}
+
+// Get home blurb content from special collection
+let homeBlurbContent = null;
+let HomeBlurbContent = null;
+
+if (siteConfig.homeOptions.blurb.placement !== 'none') {
+  try {
+    homeBlurbContent = await getEntry('special', 'home');
+    if (homeBlurbContent) {
+      const { Content } = await render(homeBlurbContent);
+      HomeBlurbContent = Content;
+    }
+  } catch (error) {
+  }
+}
+
+// Determine which content types are being displayed
+const hasFeaturedPost = siteConfig.homeOptions.featuredPost.enabled && featuredPost;
+const hasRecentPosts = siteConfig.homeOptions.recentPosts.enabled && previewPosts.length > 0;
+const hasProjects = siteConfig.homeOptions.projects.enabled && featuredProjects.length > 0;
+const hasDocs = siteConfig.homeOptions.docs.enabled && featuredDocs.length > 0;
+
+// Count how many content types are being displayed
+const contentTypesCount = [hasFeaturedPost, hasRecentPosts, hasProjects, hasDocs, featuredBooks.length > 0].filter(Boolean).length;
+
+// Determine if we should use special treatment (only one content type is displayed)
+const useSpecialTreatment = contentTypesCount === 1;
+
+// Determine if only blurb content should be shown (no posts, projects, or docs)
+const onlyBlurbContent = contentTypesCount === 0 && siteConfig.homeOptions.blurb.placement !== 'none' && HomeBlurbContent;
+
+// Generate SEO data for homepage
+const seoData = generateHomeSEO(Astro.url.href);
+
+// Structured data for the website
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: siteConfig.title,
+  description: siteConfig.description,
+  url: siteConfig.site,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.title,
+    url: siteConfig.site
+  }
+};
+---
+
+<BaseLayout seoData={seoData}>
+  <Fragment slot="head">
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Preload critical images - use same URL as actual img tags for caching -->
+    {featuredPost && featuredPost.data.image && siteConfig.postOptions.showPostCardCoverImages === 'all' && !featuredPost.data.hideCoverImage && typeof featuredPost.data.image === 'string' && !featuredPost.data.image.startsWith('http') && (
+      <link
+        rel="preload"
+        as="image"
+        href={optimizePostImagePath(featuredPost.data.image, undefined, featuredPost.id)}
+        fetchpriority="high"
+      />
+    )}
+  </Fragment>
+
+  <div class="py-8 relative">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8" style={`max-width: ${siteConfig.layout.contentWidth}`}>
+      {onlyBlurbContent ? (
+        <!-- Blurb-only homepage with page-like layout -->
+        <article class="bg-primary-50 dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-700 shadow-sm">
+          <div class="p-6 rounded-lg">
+            <!-- Page header -->
+            {homeBlurbContent?.data.title && (
+              <header class="mb-4">
+                <h1 class="text-xl font-bold text-primary-900 dark:text-primary-50 mb-6 leading-tight">
+                  {homeBlurbContent.data.title}
+                </h1>
+              </header>
+            )}
+
+            <!-- Page content -->
+            <div class="prose dark:prose-dark max-w-none" id="page-content">
+              {HomeBlurbContent && <HomeBlurbContent />}
+            </div>
+          </div>
+        </article>
+      ) : processedPosts.length > 0 ? (
+        <>
+          <header class="mb-10 border-b border-primary-200 pb-8 pt-3 dark:border-primary-700 sm:mb-12 sm:pb-10 sm:pt-6">
+            <h1 class="font-semibold leading-none tracking-tight text-primary-900 dark:text-primary-50">
+              <span class="block text-[clamp(2rem,8.8vw,5.75rem)]">{resourcesPage?.data.title ?? 'Recursos para cineastas'}</span>
+            </h1>
+            <p class="mt-3 max-w-prose text-base text-primary-700 dark:text-primary-300 sm:text-lg">
+              {resourcesPage?.data.description}
+            </p>
+            <nav aria-label="Explorar el sitio" class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+              <a class="inline-flex min-h-11 items-center rounded-lg bg-primary-800 px-4 font-semibold text-primary-50 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight-600 dark:bg-primary-200 dark:text-primary-950 dark:hover:bg-primary-100" href="/posts/">Explorar recursos</a>
+              {hasProjects && <a class="home-text-link inline-flex min-h-11 items-center text-primary-700 underline underline-offset-4 dark:text-primary-300" href="/projects/">Ver proyectos de videojuegos</a>}
+              <a class="home-text-link inline-flex min-h-11 items-center text-primary-700 underline underline-offset-4 dark:text-primary-300" href={booksCatalog.url}>Ver libros</a>
+            </nav>
+          </header>
+
+          <!-- Home blurb above posts -->
+          {siteConfig.homeOptions.blurb.placement === 'above' && HomeBlurbContent && (
+            <section class="prose prose-sm dark:prose-dark max-w-none mb-16">
+              <HomeBlurbContent />
+            </section>
+          )}
+
+          <!-- Featured post -->
+          {siteConfig.homeOptions.featuredPost.enabled && featuredPost && (
+            <section class="mb-12">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4 sm:mb-6">
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-primary-900 dark:text-primary-50">
+                  {siteConfig.homeOptions.featuredPost.type === "latest" ? "Latest Post" : "Featured Post"}
+                </h2>
+              </div>
+
+              <PostCard post={featuredPost} featured={true} eager={true} context="featured" />
+            </section>
+          )}
+
+          <!-- Recent posts preview -->
+          {siteConfig.homeOptions.recentPosts.enabled && previewPosts.length > 0 && (
+            <section class="mb-12">
+              {!useSpecialTreatment && (
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4 sm:mb-6">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-primary-900 dark:text-primary-50">
+                    Recursos recientes
+                  </h2>
+                  <a
+                    href="/posts/"
+                    class="home-text-link inline-flex min-h-11 items-center text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    Todos los recursos →
+                  </a>
+                </div>
+              )}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                {previewPosts.map((post, index) => (
+                  <div class={index === 0 ? 'md:col-span-2' : ''}>
+                    <PostCard post={post} eager={featuredPost ? index === 0 : index < 2} context="recent" secondaryHomeCard={index > 0} />
+                  </div>
+                ))}
+              </div>
+
+              {useSpecialTreatment && (
+                <div class="mt-8 text-center">
+                  <a
+                    href="/posts/"
+                    class="home-text-link inline-flex min-h-11 items-center text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    Todos los recursos →
+                  </a>
+                </div>
+              )}
+            </section>
+          )}
+
+          <!-- Featured Projects -->
+          {siteConfig.homeOptions.projects.enabled && featuredProjects.length > 0 && (
+            <section class="mb-12">
+              {!useSpecialTreatment && (
+                <div class="flex items-center justify-between mb-6">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-primary-900 dark:text-primary-50">
+                    Proyectos de videojuegos
+                  </h2>
+                  <a
+                    href="/projects/"
+                    class="home-text-link inline-flex min-h-11 items-center text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    Todos los proyectos →
+                  </a>
+                </div>
+              )}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {featuredProjects.map((project, index) => (
+                  <ProjectCard project={project} eager={false} context="home" showCategories={projectsHaveCategories} />
+                ))}
+              </div>
+
+              {useSpecialTreatment && (
+                <div class="mt-8 text-center">
+                  <a
+                    href="/projects/"
+                    class="home-text-link inline-flex min-h-11 items-center text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    Todos los proyectos →
+                  </a>
+                </div>
+              )}
+            </section>
+          )}
+
+          {featuredBooks.length > 0 && (
+            <section class="mb-12">
+              <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 class="text-2xl font-semibold tracking-tight text-primary-900 dark:text-primary-50 sm:text-3xl">
+                  Libros recientes
+                </h2>
+                <a href={booksCatalog.url} class="home-text-link inline-flex min-h-11 items-center text-sm font-medium text-primary-700 hover:text-highlight-600 dark:text-primary-300 dark:hover:text-highlight-400">
+                  Todos los libros →
+                </a>
+              </div>
+              <div class="grid gap-6 md:grid-cols-2">
+                {featuredBooks.map(({ book, cover }) => (
+                  <a
+                    href={bookUrl(book.id)}
+                    class:list={[
+                      'home-text-link group grid items-start gap-4 rounded-lg border border-primary-200 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-800 sm:p-5',
+                      cover && 'grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]',
+                    ]}
+                  >
+                    {cover && (
+                      <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" class="h-auto w-full rounded-sm" />
+                    )}
+                    <div>
+                      <h3 class="text-lg font-semibold text-primary-900 group-hover:underline dark:text-primary-50">
+                        {book.data.title}
+                      </h3>
+                      {book.data.authors && <p class="mt-1 text-sm text-primary-700 dark:text-primary-300">{book.data.authors}</p>}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Featured Documentation -->
+          {siteConfig.homeOptions.docs.enabled && featuredDocs.length > 0 && (
+            <section class="mb-12">
+              {!useSpecialTreatment && (
+                <div class="flex items-center justify-between mb-6">
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-primary-900 dark:text-primary-50">
+                    Documentation
+                  </h2>
+                  <a
+                    href="/docs"
+                    class="text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    View all docs →
+                  </a>
+                </div>
+              )}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {featuredDocs.map((doc, index) => (
+                  <DocumentationCard documentation={doc} eager={index === 0} context="home" />
+                ))}
+              </div>
+
+              {useSpecialTreatment && (
+                <div class="mt-8 text-center">
+                  <a
+                    href="/docs"
+                    class="text-sm text-primary-700 dark:text-primary-300 hover:text-highlight-600 dark:hover:text-highlight-400 font-medium transition-colors"
+                  >
+                    View all docs →
+                  </a>
+                </div>
+              )}
+            </section>
+          )}
+
+          <!-- Home blurb below posts -->
+          {siteConfig.homeOptions.blurb.placement === 'below' && HomeBlurbContent && (
+            <section class="prose prose-sm dark:prose-dark max-w-none mt-16">
+              <HomeBlurbContent />
+            </section>
+          )}
+
+        </>
+      ) : (
+        <!-- Empty state -->
+        <section class="text-center py-16">
+          <div class="max-w-md mx-auto">
+            <Icon name="file-text" class="w-16 h-16 text-primary-400 dark:text-primary-500 mx-auto mb-6" />
+            <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-50 mb-4">
+              No Posts Yet
+            </h2>
+            <p class="text-primary-600 dark:text-primary-300 mb-8">
+              This blog is just getting started. Check back soon for new content!
+            </p>
+            {isDev && (
+              <div class="p-4 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
+                <p class="text-sm text-blue-800 dark:text-blue-200">
+                  <strong>Dev Mode:</strong> Add some posts to the <code>content/posts/</code> directory to see them here.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-text-link:focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-highlight-600 dark:outline-highlight-300;
+  }
+</style>

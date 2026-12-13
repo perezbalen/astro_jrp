@@ -36,6 +36,7 @@ const postsCollection = defineCollection({
 const pagesCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
   schema: z.object({
+    contactEndpoint: z.string().nullable().optional(),
     title: z.string().default('Untitled Page'),
     description: z.string().nullable().optional().default('No description provided'),
     draft: z.boolean().optional(),
@@ -60,12 +61,21 @@ const pagesCollection = defineCollection({
   }),
 });
 
+const bookCategories = defineCollection({
+  loader: glob({ pattern: 'categories.md', base: './src/content/books' }),
+});
+
 const booksCollection = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/books' }),
   schema: z.object({
     title: z.string().trim().min(1),
     description: z.string().nullish(),
     authors: z.string().nullish(),
+    category: z.string().trim().min(1),
+    publishDate: z.preprocess(value => {
+      if (value instanceof Date) return value.toISOString().slice(0, 10);
+      return value === '' ? null : value;
+    }, z.string().date().nullish()),
     edition: z.string().nullish(),
     image: z.string().nullish(),
     imageAlt: z.string().nullish(),
@@ -147,6 +157,22 @@ const specialCollection = defineCollection({
     title: z.string().default('Untitled Page'),
     description: z.string().nullable().optional().default('No description provided'),
     hideTOC: z.boolean().optional(),
+    // Optional author homepage settings in special/home.md
+    personalHome: z.boolean().optional(),
+    specialty: z.string().optional(),
+    tagline: z.string().optional(),
+    portrait: z.string().optional(),
+    featuredBooks: z.array(z.string()).nullish(),
+    featuredProjects: z.array(z.string()).nullish(),
+    featuredPosts: z.array(z.string()).nullish(),
+    resourceTags: z.array(z.string()).nullish(),
+    booksHeading: z.string().optional(),
+    booksIntro: z.string().optional(),
+    projectsHeading: z.string().optional(),
+    projectsIntro: z.string().optional(),
+    resourcesHeading: z.string().optional(),
+    resourcesIntro: z.string().optional(),
+    bio: z.string().optional(),
     // These pages have fixed URLs and special logic
     // URLs are determined by the file location, not frontmatter
   }),
@@ -157,6 +183,7 @@ export const collections = {
   posts: postsCollection,
   pages: pagesCollection,
   books: booksCollection,
+  bookCategories,
   projects: projectsCollection,
   docs: docsCollection,
   special: specialCollection,

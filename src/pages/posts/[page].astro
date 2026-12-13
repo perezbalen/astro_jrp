@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getEntry, getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '@/config';
 import { generatePageSEO } from '@/utils/seo';
 import { shouldShowPost, sortPostsByDate, extractTags } from '@/utils/markdown';
@@ -68,13 +68,16 @@ const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
 // Extract all unique tags
 const allTags = extractTags(posts);
 
+const resourcesPage = await getEntry('special', 'posts');
+const resourcesTitle = resourcesPage?.data.title ?? 'Recursos para cineastas';
+
 // Generate SEO data
 const pageTitle = selectedTag
   ? `Posts tagged "${selectedTag}" - Page ${currentPage}`
-  : `All Posts - Page ${currentPage}`;
+  : `${resourcesTitle} - Página ${currentPage}`;
 const pageDescription = selectedTag
   ? `Page ${currentPage} of posts tagged with "${selectedTag}"`
-  : `Page ${currentPage} of all posts on ${siteConfig.title}`;
+  : `Página ${currentPage} de ${resourcesTitle}`;
 
 const seoData = {
   title: `${pageTitle} | ${siteConfig.title}`,
@@ -104,7 +107,7 @@ const pagination = {
             {selectedTag ? (
               <>Posts tagged "{selectedTag}"</>
             ) : (
-              <>All Posts</>
+              <>{resourcesTitle}</>
             )}
           </h1>
           <div class="flex items-center gap-2">
@@ -146,7 +149,7 @@ const pagination = {
             class="inline-flex items-center text-sm text-primary-600 dark:text-primary-300 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
           >
             <Icon name="arrow-left" class="w-4 h-4 mr-1" />
-            Show all posts
+            Todos los recursos
           </a>
         </div>
       </header>
@@ -178,7 +181,7 @@ const pagination = {
               </p>
               <div class="space-x-4">
                 <a href="/posts" class="btn-secondary">
-                  View All Posts
+                  Ver todos los recursos
                 </a>
                 {currentPage > 1 && (
                   <a href={pagination.prevUrl} class="btn-outline">

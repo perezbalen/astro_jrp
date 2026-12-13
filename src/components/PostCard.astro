@@ -10,10 +10,11 @@ interface Props {
   featured?: boolean;
   eager?: boolean;
   compact?: boolean;
+  secondaryHomeCard?: boolean;
   context?: 'featured' | 'recent' | 'posts' | 'tags';
 }
 
-const { post, featured = false, eager = false, context = 'posts', compact = false } = Astro.props;
+const { post, featured = false, eager = false, context = 'posts', compact = false, secondaryHomeCard = false } = Astro.props;
 
 // Get reading time and word count from markdown processing
 const isHomeCard = context === 'featured' || context === 'recent';
@@ -83,7 +84,7 @@ const shouldShowCoverImage = (() => {
 // No need for dynamic image import - ImageWrapper handles this
 ---
 
-<article class={`group relative ${featured ? 'featured-post' : 'post-card'}`} aria-labelledby={`post-title-${post.id}`}>
+<article class:list={['group relative', featured ? 'featured-post' : 'post-card', secondaryHomeCard && 'md:flex md:h-full md:flex-col']} aria-labelledby={`post-title-${post.id}`}>
   {image && shouldShowCoverImage && !compact && (
     <div class="overflow-hidden rounded-t-lg bg-primary-100 dark:bg-primary-800" style={`aspect-ratio: ${isHomeCard ? "2.6" : getPostCardAspectRatio()};`}>
       <ImageWrapper
@@ -158,7 +159,11 @@ const shouldShowCoverImage = (() => {
     </div>
   )}
 
-  <div class={`p-4 sm:p-5 ${image && shouldShowCoverImage && !compact ? 'rounded-b-lg' : 'rounded-lg'}`}>
+  <div class:list={[
+    'p-4 sm:p-5',
+    image && shouldShowCoverImage && !compact ? 'rounded-b-lg' : 'rounded-lg',
+    secondaryHomeCard && 'md:flex md:flex-1 md:flex-col',
+  ]}>
       <div class="card-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-primary-700 dark:text-primary-400 mb-2">
         <time datetime={date.toISOString()}>
           <span class="hidden sm:inline">{isHomeCard ? homeDate.format(date) : formatDate(date)}</span>
@@ -191,7 +196,7 @@ const shouldShowCoverImage = (() => {
       <h3 id={`post-title-${post.id}`} class={`font-semibold text-primary-900 dark:text-primary-100 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors ${
         featured
           ? 'text-2xl sm:text-3xl leading-tight'
-          : context === 'recent'
+          : context === 'recent' && !secondaryHomeCard
             ? 'text-xl sm:text-2xl leading-snug'
             : 'text-lg sm:text-xl leading-snug'
       }`}>
@@ -211,12 +216,12 @@ const shouldShowCoverImage = (() => {
       )}
 
       {tags && tags.length > 0 && siteConfig.postOptions.tags && (
-        <div class="relative z-10 mt-4 flex flex-wrap gap-2">
+        <div class:list={['relative z-10 flex flex-wrap gap-2', secondaryHomeCard ? 'pt-4 md:mt-auto' : 'mt-4']}>
           {tags.slice(0, isHomeCard ? 2 : 3).map((tag) => (
             <a
               href={`/posts/tag/${tag}`}
               class="tag-chip inline-flex text-xs text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-800 px-2.5 py-1 rounded-full border border-primary-200 dark:border-primary-700 transition-colors hover:bg-highlight-100 dark:hover:bg-highlight-800"
-              aria-label={`Ver lecturas con la etiqueta ${formatTagLabel(tag)}`}
+              aria-label={`Ver recursos con la etiqueta ${formatTagLabel(tag)}`}
             >
               {formatTagLabel(tag)}
             </a>

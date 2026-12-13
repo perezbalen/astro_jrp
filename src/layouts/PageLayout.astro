@@ -8,6 +8,7 @@ import { optimizeContentImagePath, getOptimizedFormat } from '@/utils/images';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
 import Lightbox from '@/components/Lightbox.astro';
+import ContactForm from '@/components/ContactForm.astro';
 import ImageWrapper from '@/components/ImageWrapper.astro';
 
 export interface Props {
@@ -159,6 +160,7 @@ const structuredData = {
           <div class="prose reading-column dark:prose-dark max-w-none" id="page-content" data-static-lead-image={hasStaticLeadImage || undefined}>
             <Content />
           </div>
+          {page.id === 'contact' && <ContactForm {...page.data} />}
         </div>
       </article>
 

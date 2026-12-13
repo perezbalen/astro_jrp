@@ -186,7 +186,7 @@ export const siteConfig: SiteConfig = {
   // [CONFIG:SITE_TITLE]
   title: "José Rafael Pérez",
   // [CONFIG:SITE_DESCRIPTION]
-  description: "A blog.",
+  description: "Escritor, cineasta y profesor universitario. Descubre mis libros, proyectos de narrativa interactiva y recursos para cineastas.",
   // [CONFIG:SITE_AUTHOR]
   author: "José Rafael Pérez",
   // [CONFIG:SITE_LANGUAGE]
@@ -314,10 +314,11 @@ export const siteConfig: SiteConfig = {
     showMobileMenu: true,
     // [CONFIG:NAVIGATION_PAGES]
     pages: [
-      { title: "Lecturas complementarias", url: "/posts/" },
-      { title: "Videojuegos", url: "/projects/" },
       { title: "Libros", url: "/libros/" },
-      { title: "Acerca de", url: "/about/" }
+      { title: "Videojuegos", url: "/projects/" },
+      { title: "Recursos para cineastas", url: "/posts/" },
+      { title: "Sobre mí", url: "/about/" },
+      { title: "Contacto", url: "/contact/" }
     ],
     // [CONFIG:NAVIGATION_SOCIAL]
     social: [
