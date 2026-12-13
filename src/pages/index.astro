@@ -56,13 +56,20 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: home
       <section>
         <h2>{home.booksHeading}</h2>
         <p class="copy">{home.booksIntro}</p>
-        <div class="mt-7 grid gap-7">
+        <div class="mt-7 grid gap-6">
           {books.map(({ book, cover }) => (
-            <a class="group grid grid-cols-[30%_1fr] items-center gap-5 sm:gap-9" href={bookUrl(book.id)}>
-              {cover && <img src={cover.src} alt="" class="w-full max-w-44" loading="lazy" />}
-              <div class="col-start-2">
+            <a
+              class:list={[
+                'group grid items-start gap-4 rounded-lg border border-primary-200 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-800 sm:items-center sm:gap-6 sm:p-5',
+                cover && 'grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)]',
+              ]}
+              href={bookUrl(book.id)}
+              aria-labelledby={`home-book-${book.id}`}
+            >
+              {cover && <img src={cover.src} alt="" width={cover.width} height={cover.height} class="h-auto w-full rounded-sm" loading="lazy" decoding="async" />}
+              <div>
                 {book.data.category === 'colaboraciones' && <small>Colaboración editorial</small>}
-                <h3 class="group-hover:underline">{book.data.title}</h3>
+                <h3 id={`home-book-${book.id}`} class="group-hover:underline">{book.data.title}</h3>
                 <p class="mt-2 text-sm">{book.data.authors}</p>
                 <p class="copy hidden sm:block">{book.data.description}</p>
               </div>
@@ -76,9 +83,16 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: home
         <p class="copy">{home.projectsIntro}</p>
         <div class="mt-7 grid gap-6 sm:grid-cols-2">
           {projects.map(({ id, data }) => (
-            <a class="group" href={`/projects/${id}/`}>
-              {data.image && <img class="mb-3 aspect-video w-full object-cover" src={optimizeContentImagePath(data.image, 'projects', id, id)} loading="lazy" alt="" />}
-              <h3 class="group-hover:underline">{data.title}</h3>
+            <a
+              class="group flex flex-col overflow-hidden rounded-lg border border-primary-200 bg-primary-50 dark:border-primary-700 dark:bg-primary-800"
+              href={`/projects/${id}/`}
+              aria-labelledby={`home-project-${id}`}
+            >
+              {data.image && <img class="aspect-video w-full object-cover" src={optimizeContentImagePath(data.image, 'projects', id, id)} loading="lazy" decoding="async" alt="" />}
+              <div class="p-4 sm:p-5">
+                <h3 id={`home-project-${id}`} class="group-hover:underline">{data.title}</h3>
+                {data.description && <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-primary-700 dark:text-primary-300">{data.description}</p>}
+              </div>
             </a>
           ))}
         </div>
