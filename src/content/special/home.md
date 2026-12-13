@@ -1,6 +1,6 @@
 ---
 personalHome: true
-title: José Rafael Pérez
+title: José Rafael Pérez Balen
 specialty: Autor y especialista en narrativa
 tagline: Me interesa cómo funcionan las historias.
 description: Las escribo, las estudio y las enseño. Experimento con el cine, la literatura y los videojuegos para entender qué nos hace querer pasar la página, ver la siguiente escena o resolver un acertijo más.
