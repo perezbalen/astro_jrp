@@ -5,6 +5,12 @@ specialty: Autor y especialista en narrativa
 tagline: Me interesa cómo funcionan las historias.
 description: Las escribo, las estudio y las enseño. Experimento con el cine, la literatura y los videojuegos para entender qué nos hace querer pasar la página, ver la siguiente escena o resolver un acertijo más.
 portrait: /pages/about/jrp_author_profie.webp
+booksLinkText: Encuentra tu próxima lectura entre mis libros
+booksLinkUrl: /libros/
+gamesLinkText: Explora cómo diseño puzles para videojuegos
+gamesLinkUrl: /projects/
+resourcesLinkText: Descubre mis recursos para cineastas
+resourcesLinkUrl: /posts/
 booksHeading: Escribo
 booksIntro: Cuando escribo ficción, me pregunto qué va a pasar. Cuando escribo sobre cine, me pregunto cómo consiguió una escena que me importara tanto lo que iba a pasar.
 featuredBooks:
