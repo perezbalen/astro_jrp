@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "0599b90a-0c5f-4619-ae5f-4fa61fda49dc"
 title: "Iluminación cinematográfica: motivación, contraste y separación del sujeto"
 date: 2026-01-18
 description: ""

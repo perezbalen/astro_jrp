@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "bc50d0b4-6c69-41a5-b5fb-9bd862c13943"
 title: "Formatos de película: definición técnica y consecuencias visuales"
 date: 2026-01-18
 description: ""

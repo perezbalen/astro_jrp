@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "0d195fb8-b53d-4f69-97de-194198a3276a"
 title: Decisiones fotográficas para lograr una imagen cinematográfica
 date: 2026-01-18
 description: ""

@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "324d3d57-6988-454b-b303-a83f5e9e3e58"
 title: Sonido en el Cine
 date: 2022-06-09
 description: El video ofrece una explicación introductoria sobre el papel del sonido en la producción cinematográfica. Presenta de forma sencilla los principales tipos de sonido que se utilizan en una película, como diálogos, música, ambientes y efectos, y muestra cómo se combinan para construir la banda sonora.

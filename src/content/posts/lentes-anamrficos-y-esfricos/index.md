@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "af7d6233-a23e-4042-a152-2371f2fe6378"
 title: Lentes anamórficos y esféricos
 date: 2021-08-23
 description: Los lentes anamórficos y esféricos ofrecen maneras distintas de construir la imagen y el espacio en pantalla. Los esféricos mantienen proporciones más “naturales”, con menos distorsión y mayor nitidez uniforme.

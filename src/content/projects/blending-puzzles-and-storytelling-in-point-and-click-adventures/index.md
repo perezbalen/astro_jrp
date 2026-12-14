@@ -1,16 +1,20 @@
 ---
+lang: en
+sourceLang: en
+translationKey: 93b906c2-a520-4bff-b7aa-05de3a788107
 title: Blending Puzzles and Storytelling in Point-and-Click Adventures
 date: 2025-12-09
 description: I have a strong fondness for point-and-click adventure games. Although there have been many recent indie titles in this genre, I can’t help but feel that progress has stagnated since the days of “Grim Fandango.”
 tags:
   - videogames
-image: R2-Quest-0.jpg
+image: R2-Quest-1.jpg
 imageAlt: Star Destroyer
 imageOG: false
 hideCoverImage: false
 hideTOC: false
 targetKeyword: ""
 draft: false
+thumbnail: posts/thumbnails/resized/0f2d88f2ae770cfc32f5d3328704efa6_86cf658e.webp
 ---
 ## R2 Quest
 

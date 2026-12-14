@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "56736814-85ce-49d6-93dc-30f179f69a5c"
 title: "Primeros planos: posición de cámara respecto a la luz principal"
 date: 2026-01-18
 description: ""

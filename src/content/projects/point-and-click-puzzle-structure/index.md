@@ -1,4 +1,7 @@
 ---
+lang: "en"
+sourceLang: "en"
+translationKey: "8babe8f8-eb00-4175-b3df-a17ad6bed1da"
 title: Point and Click Puzzle Structure
 date: 2025-12-09
 description: During a recent playthrough of Full Throttle, I had an important realization about my game design approach. My puzzles had grown unnecessarily complex, with intricate logic that not only made development challenging but also raised questions about player enjoyment.

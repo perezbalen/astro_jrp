@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "52e80585-7ad8-4313-9768-ca1861a55009"
 title: Planos desarrollados cortos
 date: 2022-04-27
 description: El plano desarrollado o plano secuencia suele asociarse con tomas larguísimas que cubren una escena completa, pero en realidad es una herramienta mucho más flexible. Puede durar solo unos segundos, acompañar un gesto preciso o un desplazamiento

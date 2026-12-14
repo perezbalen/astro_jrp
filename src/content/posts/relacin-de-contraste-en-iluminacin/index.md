@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "52f8d2f6-14ef-4367-a22c-ec18688ee888"
 title: "Relación de contraste en iluminación: ratios y control del dramatismo"
 date: 2026-01-18
 description: ""

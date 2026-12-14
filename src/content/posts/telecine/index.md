@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "874e36c3-f1cc-4c04-abaa-ffcb4c62a7f6"
 title: Telecine
 date: 2020-12-09
 description: El telecine es un proceso para convertir una imagen registrada en un soporte fotoquímico, una imagen sobre película cinematográfica, una imagen electrónica o una imagen de vídeo a un estándar de TV. También se le conoce como el equipamiento mecánico usado para este fin.

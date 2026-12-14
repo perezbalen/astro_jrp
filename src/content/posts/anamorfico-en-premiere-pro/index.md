@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "c88c64cf-faf4-496a-b68d-a1e4139e1849"
 title: Anamórfico en Premiere Pro
 date: 2026-04-26
 description: El cropping, o “recorte”, se refiere al proceso de ajustar la composición visual del vídeo para adaptarlo al nuevo formato deseado. Cuando pasamos de 16:9 a un formato anamórfico, estamos cambiando las proporciones de la imagen para lograr un aspecto más cinematográfico y expansivo.

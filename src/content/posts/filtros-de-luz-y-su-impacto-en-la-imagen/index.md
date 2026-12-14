@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "11c3bd86-ffd9-410f-aee6-1900151f5fdd"
 title: Filtros de luz y su impacto en la imagen
 date: 2026-01-18
 description: ""

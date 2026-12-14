@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "c79ce876-bcf8-4a0e-b05c-544bd63d43a9"
 title: "Relación de aspecto y formatos de exhibición: decisiones creativas para la sala"
 date: 2026-12-01
 description: ""

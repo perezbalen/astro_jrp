@@ -1,4 +1,7 @@
 ---
+lang: "en"
+sourceLang: "en"
+translationKey: "5d2fdab6-7a7d-4cc6-80e3-a3eabff7fa50"
 title: Puzzle Blueprint
 description: A web-based puzzle dependency chart editor for planning adventure-game puzzles, obstacles, clues, and rewards.
 date: 2026-09-13

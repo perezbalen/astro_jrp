@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "5baa1176-bfb2-4ce6-b9e5-28997088e527"
 title: "Dirección de la atención del espectador: guiar la mirada dentro del plano"
 date: 2026-01-18
 description: ""

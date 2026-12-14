@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "6575420d-adbd-4050-98db-0440254f7a5f"
 title: Edición de televisión en celuloide en los años 70
 date: 2026-01-18
 description: ""

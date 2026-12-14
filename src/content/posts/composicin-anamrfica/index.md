@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "d389c8ac-2a44-43aa-a90e-b5c7e2f7b1f7"
 title: Composición Anamórfica
 date: 2026-12-04
 description: La Ley de Tercios es una técnica ampliamente reconocida para enmarcar imágenes. Imagina el encuadre dividido en tres secciones iguales tanto horizontal como verticalmente, o simplemente utiliza la cuadrícula de tu cámara

@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "a2260e62-d1a0-4354-a9f8-386cf95e4e17"
 title: Cómo usar la Claqueta
 date: 2023-09-22
 description: "La claqueta es una herramienta icónica en el cine, pero también un instrumento técnico clave para organizar y sincronizar una producción. En cada golpe reúne información esencial: número de plano, toma, escena, fecha, producción y nombre de la cámara o del operador."

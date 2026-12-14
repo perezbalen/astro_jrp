@@ -7,8 +7,8 @@
   ],
   "theme": "system",
   "accentColor": "#3371b9",
-  "textFontFamily": "PF Tempesta Seven Small,Calluna",
+  "textFontFamily": "Inter,PF Tempesta Seven Small,Calluna",
   "monospaceFontFamily": "JetBrains Mono",
   "baseFontSize": 18,
-  "interfaceFontFamily": "PF Tempesta Seven Small"
+  "interfaceFontFamily": "SF Pro Text,Inter,PF Tempesta Seven Small"
 }

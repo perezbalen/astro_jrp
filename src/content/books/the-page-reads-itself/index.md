@@ -1,4 +1,7 @@
 ---
+lang: en
+sourceLang: en
+translationKey: 8af8ab27-89d8-408a-9d32-7ca47d4ab7ea
 title: "The Page Reads Itself: A Comic Book Writing Guide To Page-By-Page Pacing, Layout As Structure & Visual Storytelling"
 description: A practical guide to pacing, layout, and visual storytelling in comics.
 authors: Joseph Flint
@@ -8,7 +11,7 @@ imageAlt: Portada de The Page Reads Itself
 amazonUrl: https://www.amazon.com/dp/B0H7NCJQMQ
 category: colaboraciones
 publishDate: 2026-12-03
-draft: false
+draft: true
 ---
 
 ## Sinopsis

@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "5b626be8-fca6-46a3-ba3d-143bb5dbde17"
 title: Color de la luz del día y la noche
 date: 2022-04-17
 description: Entender el color de la luz del día y de la noche implica reconocer cómo cambia su temperatura y cómo esas variaciones afectan la atmósfera de una escena. La escala Kelvin, la diferencia entre tonos fríos y cálidos, y cómo se mezclan fuentes naturales y artificiales.

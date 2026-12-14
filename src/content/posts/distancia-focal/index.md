@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "3ae0d84d-6b43-40f2-991a-74a927738855"
 title: Distancia Focal
 date: 2026-01-18
 description: ""

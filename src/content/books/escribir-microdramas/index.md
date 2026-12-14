@@ -3,13 +3,16 @@ title: "Escribir microdramas: Cómo crear series verticales adictivas para telé
 description: Una guía de escritura y producción para series verticales de episodios breves.
 authors: Lina Zhou
 edition: Español e inglés · Kindle y tapa blanda
-image: books/escribir-microdramas/cover-en.webp
+image: books/escribir-microdramas/cover.webp
 imageAlt: Portada de Escribir microdramas
 amazonUrl: https://www.amazon.com/dp/B0H6419YB3
 category: colaboraciones
 publishDate: 2026-12-03
-draft: false
+draft: true
 thumbnail: posts/thumbnails/resized/189d849bcfb02121e10f47dfe5b885dd_86cf658e.webp
+sourceLang: es
+translationKey: 4260f48b-3078-4bb6-b5b5-1979b8939c61
+lang: es
 ---
 
 ## Sinopsis
@@ -20,9 +23,3 @@ Lina Zhou explica cómo escribir melodramas para teléfonos móviles, con escena
 
 - Español · [Kindle](https://www.amazon.com/dp/B0H6419YB3) · [Tapa blanda](https://www.amazon.com/dp/B0H64BFFDD)
 - Inglés, *Writing the Microdrama: The Vertical Drama Engine for Addictive Mobile Serials and Social Media Storytelling* · [Kindle](https://www.amazon.com/dp/B0H61R2ZV2) · [Tapa blanda](https://www.amazon.com/dp/B0H61JQN4N)
-
-## Synopsis in English
-
-Lina Zhou shows writers and producers how to build vertical dramas around episodes that turn on a single decisive reversal. The guide covers writing for phone screens, planning hooks across five episodes, shaping a sixty-episode season, and revising adaptations to keep viewers coming back.
-
-![Cover of Writing the Microdrama](./cover-en.webp)

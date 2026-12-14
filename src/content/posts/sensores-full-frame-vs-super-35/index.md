@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "8a72f813-f090-44fd-9db5-2dbe0ccd383c"
 title: "Sensores Full Frame vs Super 35: campo de visión, profundidad de campo y compatibilidad de lentes"
 date: 2026-01-18
 description: ""

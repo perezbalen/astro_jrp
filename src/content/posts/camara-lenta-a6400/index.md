@@ -1,4 +1,7 @@
 ---
+lang: "es"
+sourceLang: "es"
+translationKey: "f5fc30a4-e609-4a2d-89a4-90edf7d5f0b4"
 title: Cámara lenta A6400
 date: 2026-04-27
 description: ""
