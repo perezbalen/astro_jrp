@@ -2,7 +2,7 @@
 title: "Writing the Microdrama: The Vertical Drama Engine for Addictive Mobile Serials and Social Media Storytelling"
 description: A writing and production guide for short-episode vertical series.
 authors: Lina Zhou
-edition: Spanish and English · Kindle and paperback
+edition: Kindle and paperback
 image: books/escribir-microdramas/cover-en.webp
 imageAlt: Cover of Writing the Microdrama
 amazonUrl: https://www.amazon.com/dp/B0H61R2ZV2

@@ -5,7 +5,7 @@ translationKey: c9b76f9e-360c-4e7c-aa85-fc9610d2b2b9
 title: "LitRPG. Addictive by Design: How to Write a Compulsion Loop That Hooks Readers and Never Lets Go"
 description: A writing guide to progression, player choices, and rewards in LitRPG fiction.
 authors: Ryan Bose
-edition: Inglés · Kindle
+edition: Kindle
 image: "[[cover.jpg]]"
 imageAlt: Portada de LitRPG. Addictive by Design
 amazonUrl: https://www.amazon.com/dp/B0D894P2BB

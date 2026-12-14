@@ -2,7 +2,7 @@
 title: "La noche del fénix: A political thriller"
 description: After a senator is murdered in Bogotá, his aide has one night to find out who killed him and why someone is now after her.
 authors: José Rafael Pérez Balen
-edition: Español · Kindle · 2026
+edition: Spanish · Kindle
 image: "[[cover.jpg]]"
 imageAlt: Cover of La noche del fénix
 amazonUrl: https://www.amazon.com/dp/B0HVHJLFHG

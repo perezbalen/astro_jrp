@@ -5,7 +5,7 @@ translationKey: 4db22b64-8978-4fcf-afa0-2cf1b4d8d1f2
 title: ¡Bang! El goce en el cine de acción
 description: María Cuéllar y José Rafael Pérez Balen exploran el placer y el goce en la escena de acción contemporánea.
 authors: María Cuéllar y José Rafael Pérez Balen
-edition: Editorial Utadeo · 2017
+edition: " Tapa blanda"
 image: "[[bang-portada.webp]]"
 imageAlt: Portada de ¡Bang! El goce en el cine de acción
 amazonUrl: https://www.amazon.com/dp/9587252039

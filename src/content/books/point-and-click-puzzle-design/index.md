@@ -5,7 +5,7 @@ translationKey: c14234d4-bdf6-4fb4-91df-7647f1d9359b
 title: "Point-and-Click Puzzle Design: Storytelling Through Player-Friendly Puzzles in Adventure Games"
 description: A design guide to adventure-game puzzles that reward reasoning and advance the story.
 authors: Sara Schafer
-edition: Inglés · Kindle y tapa blanda
+edition: Kindle and paperback
 image: "[[cover.webp]]"
 imageAlt: Portada de Point-and-Click Puzzle Design
 amazonUrl: https://www.amazon.com/dp/B0GL51VWYY

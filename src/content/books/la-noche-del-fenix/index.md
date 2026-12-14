@@ -1,11 +1,11 @@
 ---
-lang: "es"
-sourceLang: "es"
-translationKey: "8e9f0403-d59d-4fc4-bb43-df612688c8a5"
+lang: es
+sourceLang: es
+translationKey: 8e9f0403-d59d-4fc4-bb43-df612688c8a5
 title: "La noche del fénix: Un thriller político"
 description: Tras el asesinato de un senador en Bogotá, su colaboradora tiene una noche para descubrir quién lo mató y por qué ahora la persiguen.
 authors: José Rafael Pérez Balen
-edition: Español · Kindle · 2026
+edition: Español · Kindle
 image: "[[cover.jpg]]"
 imageAlt: Portada de La noche del fénix
 amazonUrl: https://www.amazon.com/dp/B0HVHJLFHG
