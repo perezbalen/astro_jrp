@@ -8,7 +8,7 @@ authors: María Cuéllar y José Rafael Pérez Balen
 edition: Editorial Utadeo · 2017
 image: "[[bang-portada.webp]]"
 imageAlt: Portada de ¡Bang! El goce en el cine de acción
-amazonUrl: https://www.amazon.com.mx/BANG-EL-GOCE-CINE-ACCI%C3%93N/dp/9587252039
+amazonUrl: https://www.amazon.com/dp/9587252039
 category: propios
 publishDate: 2017-01-01
 draft: false
