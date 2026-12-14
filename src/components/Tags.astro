@@ -1,6 +1,8 @@
 ---
+import {topic} from '@/utils/locales';
 import { siteConfig } from '@/config';
-import Icon from './Icon.astro';
+import { context } from '@/utils/locales';
+const { lang, href } = await context(Astro.url.pathname);
 
 export interface Props {
   tags: string[];
@@ -9,42 +11,28 @@ export interface Props {
   variant?: 'default' | 'outline' | 'minimal';
 }
 
-const { tags, currentTag, showCount = false, variant = 'default' } = Astro.props;
+const { tags, currentTag, showCount = false } = Astro.props;
 
 // Sort tags alphabetically
 const sortedTags = [...tags].sort();
 
 const formatTagLabel = (tag: string) => {
-  const normalized = tag.replace(/[_-]+/g, ' ').trim();
+  const normalized = topic(tag,lang).replace(/[_-]+/g, ' ').trim();
   return normalized.charAt(0).toLocaleUpperCase('es-CO') + normalized.slice(1);
 };
 ---
 
 {siteConfig.postOptions.tags && sortedTags.length > 0 && (
-  <div class="tags-container p-4 bg-white dark:bg-primary-900 rounded-xl border border-primary-200 dark:border-primary-700 shadow-sm backdrop-blur-sm bg-opacity-95 dark:bg-opacity-95">
-    <h3 class="card-meta font-semibold text-primary-900 dark:text-primary-50 mb-3 flex items-center">
-      <Icon name="tag" class="w-4 h-4 mr-2" />
-      Temas
-    </h3>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-1 gap-1.5">
+  <nav class="index-menu" aria-label={lang === 'en' ? 'Topics' : 'Temas'}>
+    <h3>{lang === 'en' ? 'Topics' : 'Temas'} <span>{String(sortedTags.length).padStart(2, '0')}</span></h3>
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-1 gap-x-6">
       {sortedTags.map(tag => (
-        <a
-          href={`/posts/tag/${encodeURIComponent(tag)}`}
-          class={`tag-chip flex w-full items-center px-2.5 py-2 rounded-md text-sm font-medium leading-snug transition-colors duration-200 ${
-            currentTag === tag
-              ? 'bg-highlight-100 dark:bg-highlight-900/40 text-highlight-800 dark:text-highlight-200 ring-1 ring-highlight-300 dark:ring-highlight-700'
-              : 'border-b border-primary-200 dark:border-primary-700 text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-800 hover:text-primary-800 dark:hover:text-primary-200'
-          }`}
-        >
-          <span class="break-words">{formatTagLabel(tag)}</span>
-          {showCount && (
-            <span class="tag-count">
-              {/* This would be populated by JavaScript or server-side logic */}
-            </span>
-          )}
+        <a href={href(`/posts/tag/${encodeURIComponent(tag)}/`)}
+           aria-current={currentTag === tag ? 'page' : undefined}>
+          <span>{formatTagLabel(tag)}</span>
+          {showCount && <span class="tag-count" />}
         </a>
       ))}
     </div>
-  </div>
+  </nav>
 )}

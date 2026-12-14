@@ -1,19 +1,30 @@
 import type { APIRoute } from 'astro';
+import { config,isSibling } from '../../../scripts/i18n/site.mjs';
+import {read} from '../../../scripts/i18n/markdown.mjs';
+import {mediaPolicy} from '../../../scripts/i18n/media.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 // Recursively list all files under src/content
-function listAllFiles(dir: string): string[] {
+function listAllFiles(dir: string, visibility: ReturnType<typeof mediaPolicy>): string[] {
+  if (!fs.existsSync(dir)) return [];
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   const results: string[] = [];
   for (const entry of entries) {
     // Skip Obsidian internals
-    if (entry.name === '.obsidian') continue;
+    if (entry.name.startsWith('.') || isSibling(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      results.push(...listAllFiles(full));
+      results.push(...listAllFiles(full, visibility));
     } else if (entry.isFile()) {
-      results.push(full);
+      if (/\.mdx?$/.test(entry.name)) {
+        try {
+          const {data}=read(fs.readFileSync(full,'utf8'));
+          if(data.draft || data.private || data.publish===false || data.noIndex) continue;
+          if(full.includes(path.sep+'books'+path.sep) && !config.collections.books.eligible(data as any)) continue;
+        } catch { continue; }
+      }
+      if (visibility(full) === 'public') results.push(full);
     }
   }
   return results;
@@ -22,7 +33,8 @@ function listAllFiles(dir: string): string[] {
 export const GET: APIRoute = async () => {
   try {
     const contentRoot = path.join(process.cwd(), 'src', 'content');
-    const files = listAllFiles(contentRoot)
+    const visibility = mediaPolicy(contentRoot);
+    const files = Object.keys(config.collections).flatMap(kind=>listAllFiles(path.join(contentRoot,kind),visibility))
       .filter((p) => !p.includes(`${path.sep}bases${path.sep}`))
       .map((p) => {
         const base = path.basename(p);

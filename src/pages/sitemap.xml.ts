@@ -1,3 +1,5 @@
+import {localizedPages} from '@/utils/locales';
+import { puzzleBlueprintPaths } from '@/apps/puzzle-blueprint/paths';
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { siteConfig } from "../config";
@@ -180,6 +182,25 @@ export const GET: APIRoute = async () => {
     `);
   }
 
+  const seen=new Set(urls.map(row=>row.match(/<loc>(.*?)<\/loc>/)?.[1]));
+  function add(path:string){
+    const url=new URL(path,siteUrl).href.replaceAll('&','&amp;');
+    if(seen.has(url)) return;
+    seen.add(url);
+    urls.push('<url><loc>'+url+'</loc></url>');
+  }
+  for (const path of Object.values(puzzleBlueprintPaths)) add(path);
+  const tags=new Map<string,number>();
+  for(const post of visiblePosts) for(const tag of new Set(post.data.tags??[]))
+    tags.set(tag,(tags.get(tag)??0)+1);
+  for(const [tag,count] of tags) for(let n=1;n<=Math.ceil(count/postsPerPage);n++)
+    add('/posts/tag/'+encodeURIComponent(tag)+'/'+(n===1?'':n+'/'));
+  for(const page of await localizedPages()){
+    // The temporary language index is noindex until its vault home exists.
+    if (page.base === '/' && !page.entry) continue;
+    if(!page.original && !page.entry?.data.noIndex && page.base!=='/404.html')
+      add(page.path);
+  }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"

@@ -1,4 +1,6 @@
 ---
+import {context as localeContext} from '@/utils/locales';
+const {ui}=await localeContext(Astro.url.pathname);
 import type { PaginationInfo } from '@/types';
 import Icon from './Icon.astro';
 
@@ -53,99 +55,81 @@ const prevUrl = hasPrev
 ---
 
 {totalPages > 1 && (
-  <nav class="flex items-center justify-between py-8" aria-label="Pagination">
-    <!-- Previous page -->
-    <div class="flex-1 flex justify-start">
-      {hasPrev ? (
-        <a
-          href={prevUrl || `${baseUrl}/${currentPage - 1}`}
-          class="inline-flex items-center px-4 py-2 text-sm font-medium text-primary-600 dark:text-primary-300 bg-white dark:bg-primary-900 border border-primary-300 dark:border-primary-600 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-800 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
-        >
-          <Icon name="arrow-left" class="w-4 h-4 mr-2" />
-          Previous
+  <nav class="pagination" aria-label={ui.pagination}>
+    {hasPrev ? (
+      <a href={prevUrl} rel="prev"><Icon name="arrow-left" /> {ui.prev}</a>
+    ) : (
+      <span aria-disabled="true"><Icon name="arrow-left" /> {ui.prev}</span>
+    )}
+
+    <div class="hidden md:flex">
+      {pageNumbers.map(page => typeof page === 'number' ? (
+        <a href={page === 1 ? baseUrl : `${baseUrl}/${page}`}
+           aria-current={page === currentPage ? 'page' : undefined}>
+          {page}
         </a>
-      ) : (
-        <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-primary-400 dark:text-primary-500 bg-primary-100 dark:bg-primary-800 border border-primary-200 dark:border-primary-700 rounded-lg cursor-not-allowed">
-          <Icon name="arrow-left" class="w-4 h-4 mr-2" />
-          Previous
-        </span>
-      )}
+      ) : <span>{page}</span>)}
+    </div>
+    <div class="md:hidden" aria-label={`${ui.page} ${currentPage} ${ui.of} ${totalPages}`}>
+      <strong>{currentPage}</strong> / {totalPages}
     </div>
 
-    <!-- Page numbers -->
-    <div class="hidden md:flex items-center space-x-2">
-      {pageNumbers.map(page => (
-        typeof page === 'number' ? (
-          <a
-            href={page === 1 ? baseUrl : `${baseUrl}/${page}`}
-            class={`inline-flex items-center justify-center w-10 h-10 text-sm font-medium rounded-lg transition-colors ${
-              page === currentPage
-                ? 'btn-primary'
-                : 'text-primary-600 dark:text-primary-300 bg-white dark:bg-primary-900 border border-primary-300 dark:border-primary-600 hover:bg-primary-50 dark:hover:bg-primary-800 hover:text-primary-800 dark:hover:text-primary-200'
-            }`}
-            aria-current={page === currentPage ? 'page' : undefined}
-          >
-            {page}
-          </a>
-        ) : (
-          <span class="inline-flex items-center justify-center w-10 h-10 text-sm text-primary-400 dark:text-primary-500">
-            {page}
-          </span>
-        )
-      ))}
-    </div>
-
-    <!-- Mobile page indicator -->
-    <div class="md:hidden flex items-center space-x-2 text-sm text-primary-600 dark:text-primary-300">
-      <span>
-        Page {currentPage} of {totalPages}
-      </span>
-    </div>
-
-    <!-- Next page -->
-    <div class="flex-1 flex justify-end">
-      {hasNext ? (
-        <a
-          href={nextUrl || `${baseUrl}/${currentPage + 1}`}
-          class="inline-flex items-center px-4 py-2 text-sm font-medium text-primary-600 dark:text-primary-300 bg-white dark:bg-primary-900 border border-primary-300 dark:border-primary-600 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-800 hover:text-primary-800 dark:hover:text-primary-200 transition-colors"
-        >
-          Next
-          <Icon name="arrow-right" class="w-4 h-4 ml-2" />
-        </a>
-      ) : (
-        <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-primary-400 dark:text-primary-500 bg-primary-100 dark:bg-primary-800 border border-primary-200 dark:border-primary-700 rounded-lg cursor-not-allowed">
-          Next
-          <Icon name="arrow-right" class="w-4 h-4 ml-2" />
-        </span>
-      )}
-    </div>
+    {hasNext ? (
+      <a href={nextUrl} rel="next">{ui.next} <Icon name="arrow-right" /></a>
+    ) : (
+      <span aria-disabled="true">{ui.next} <Icon name="arrow-right" /></span>
+    )}
   </nav>
 )}
 
 <style>
-  /* Enhanced pagination styles */
-  nav[aria-label="Pagination"] {
-    @apply select-none;
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-top: 1px solid var(--rule);
+    padding-block: 1.25rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
   }
 
-  /* Smooth transitions for all interactive elements */
-  nav[aria-label="Pagination"] a,
-  nav[aria-label="Pagination"] span {
-    @apply transition-all duration-200;
+  .pagination :is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    gap: .5rem;
+    color: inherit;
+    text-decoration: none;
   }
 
-  /* Focus styles */
-  nav[aria-label="Pagination"] a:focus-visible {
-    @apply outline-none ring-2 ring-highlight-500 ring-offset-2;
+  .pagination > :first-child { justify-self: start; }
+  .pagination > :last-child { justify-self: end; }
+  .pagination [aria-disabled] { opacity: .55; }
+  .pagination :global(svg) { width: 1.25rem; height: 1.25rem; }
+
+  .pagination a :global(svg),
+  .pagination strong,
+  .pagination a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--signal);
   }
 
-  /* Active page enhancement */
-  nav[aria-label="Pagination"] [aria-current="page"] {
-    @apply shadow-lg;
+  .pagination a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .45em;
   }
 
-  /* Hover effects */
-  nav[aria-label="Pagination"] a:hover {
-    @apply transform scale-105;
+  .pagination a:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 400px) {
+    .pagination { font-size: .8125rem; }
+    .pagination :is(a, span) { gap: .25rem; }
   }
 </style>

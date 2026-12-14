@@ -1,0 +1,60 @@
+---
+import {siteConfig} from '@/config';
+import NotFound from '@/pages/404.astro';
+import Books from '@/pages/libros/index.astro';
+import Projects from '@/pages/projects/index.astro';
+import Posts from '@/pages/posts/index.astro';
+import PostCard from './PostCard.astro';
+import SectionIntro from './SectionIntro.astro';
+import Home from '@/pages/index.astro';
+import PostLayout from '@/layouts/PostLayout.astro';
+import ProjectLayout from '@/layouts/ProjectLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import BooksLayout from '@/layouts/BooksLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {context,topic,type LocalPage} from '@/utils/locales';
+
+interface Props { page:LocalPage }
+const {page}=Astro.props;
+const {entry,kind,base,tag}=page;
+const {ui,local,href}=await context(page.path);
+const section=page.archive??base;
+const number=page.number??1;
+const size=siteConfig.postOptions.postsPerPage;
+const title=(tag?topic(tag,page.lang):entry?.data.title??ui[section])+(number>1?' · '+number:'');
+const description=entry?.data.description??title;
+const items=local.filter(p=>p.kind!=='special' && (tag ? p.kind==='posts' && p.entry.data.tags?.includes(tag) :
+  base==='/' || (base==='/libros/'?'books':section.split('/')[1])===p.kind))
+  .sort((a,b)=>Number(b.entry.data.date??0)-Number(a.entry.data.date??0));
+---
+{kind==='posts' && <PostLayout post={entry} />}
+{kind==='pages' && <PageLayout page={entry} />}
+{kind==='projects' && <ProjectLayout project={entry} />}
+{kind==='books' && <BooksLayout book={entry} />}
+{base==='/' && entry && <Home />}
+{base==='/' && !entry && <BaseLayout seoData={{title:ui.explore,description:ui.explore,canonical:Astro.url.href,ogType:'website',noIndex:true}}>
+  <SectionIntro title={ui.explore} />
+  <nav aria-label={ui.explore} class="grid gap-6 py-8">
+    {items.map(item => <div>
+      <p class="section-label">{ui[item.kind==='pages'?item.base:item.kind==='books'?'/libros/':'/'+item.kind+'/'] ?? ui.pages}</p>
+      <a class="section-link text-xl" href={item.path}>{item.entry.data.title}</a>
+    </div>)}
+  </nav>
+</BaseLayout>}
+{base==='/404.html' && <NotFound />}
+{base==='/libros/' && <Books />}
+{base==='/projects/' && <Projects />}
+{kind==='special' && section==='/posts/' && <Posts pageNumber={number} />}
+{kind==='special' && section!=='/posts/' && !['/404.html','/','/projects/','/libros/'].includes(base) && <BaseLayout seoData={{title,description,canonical:Astro.url.href,ogType:'website'}}>
+  <section class="px-4 py-8">
+    <SectionIntro title={title} field="resourcesIntro" />
+    {description!==title && <p class="mt-4">{description}</p>}
+    <div class="grid gap-6 py-6">
+      {items.slice((number-1)*size,number*size).map(({entry})=><PostCard post={entry} context={tag?'tags':'posts'} />)}
+    </div>
+    {tag && <nav aria-label={ui.pagination}>
+      {number>1 && <a class="mr-4" rel="prev" href={href(number===2?section:section+(number-1)+'/')}>{ui.prev}</a>}
+      {items.length>number*size && <a rel="next" href={href(section+(number+1)+'/')}>{ui.next}</a>}
+    </nav>}
+  </section>
+</BaseLayout>}

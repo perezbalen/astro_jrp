@@ -23,8 +23,7 @@ const {
   ...rest
 } = Astro.props;
 
-// Base button classes
-const baseClasses = 'btn inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background cursor-pointer border no-underline';
+const baseClasses = 'btn';
 
 // Size variations
 const sizeClasses = {
@@ -67,39 +66,3 @@ const Element = href ? 'a' : 'button';
     <slot />
   </button>
 )}
-
-<style>
-  /* Ensure buttons work well in prose content */
-  .btn {
-    text-decoration: none !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    user-select: none;
-    vertical-align: middle;
-  }
-
-  .btn:hover {
-    text-decoration: none !important;
-  }
-
-  .btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  /* Special handling for buttons in prose/markdown content */
-  .prose .btn {
-    margin: 0.25rem 0.125rem;
-    font-weight: 500;
-  }
-
-  /* Ensure proper focus states */
-  .btn:focus-visible {
-    outline: none;
-    ring: 2px;
-    ring-offset: 2px;
-  }
-</style>

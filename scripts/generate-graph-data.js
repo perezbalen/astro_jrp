@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {read as readNote} from './i18n/markdown.mjs';
+import { isSibling } from './i18n/site.mjs';
 
 /**
  * Graph Data Generation Script
@@ -298,7 +300,7 @@ function readContentFiles(dirPath) {
             posts.push(parsed);
           }
         }
-      } else if (item.endsWith(".md")) {
+      } else if (item.endsWith(".md") && !isSibling(item)) {
         // Handle single-file posts
         const content = readFileSync(itemPath, "utf-8");
         const slug = item.replace(".md", "");
@@ -320,6 +322,8 @@ function readContentFiles(dirPath) {
  */
 function parseMarkdownFile(content, slug) {
   try {
+    const {data:policy}=readNote(content);
+    if(policy.private || policy.publish===false || policy.draft) return null;
     // Extract frontmatter (handle both \n and \r\n line endings)
     const frontmatterMatch = content.match(
       /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/
@@ -371,7 +375,7 @@ function parseMarkdownFile(content, slug) {
           // Single value
           if (key === "date") {
             data[key] = new Date(value);
-          } else if (key === "draft") {
+          } else if (["draft","private","publish"].includes(key)) {
             data[key] = value === "true";
           } else if (
             key === "imageOG" ||
@@ -426,7 +430,7 @@ async function generateGraphData() {
 
     // Filter out draft posts in production
     const isDev = process.env.NODE_ENV !== "production";
-    const visiblePosts = posts.filter((post) => isDev || !post.data.draft);
+    const visiblePosts = posts.filter((post) => !post.data.private && post.data.publish !== false && (isDev || !post.data.draft));
 
     log.info(`📄 Processing ${visiblePosts.length} visible posts`);
 

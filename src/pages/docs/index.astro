@@ -20,11 +20,11 @@ if (!siteConfig.optionalContentTypes.docs) {
     if (fallbackPage) {
       // PageLayout will handle the rendering
     } else {
-      return Astro.redirect('/404');
+      return Astro.redirect('/404.html');
     }
   } catch (error) {
     // No fallback page found, redirect to 404
-    return Astro.redirect('/404');
+    return Astro.redirect('/404.html');
   }
 }
 
@@ -42,6 +42,7 @@ let DocsPageContent = null;
 
 try {
   docsPageContent = await getEntry('special', 'docs');
+  if (docsPageContent && !shouldShowContent(docsPageContent, false)) docsPageContent = null;
   if (docsPageContent) {
     const { Content } = await render(docsPageContent);
     DocsPageContent = Content;

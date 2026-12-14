@@ -1,4 +1,6 @@
 ---
+import {context as localeContext} from '@/utils/locales';
+const {ui}=await localeContext(Astro.url.pathname);
 import { siteConfig, getThemeDisplayName } from '../config';
 import Icon from './Icon.astro';
 ---
@@ -24,12 +26,12 @@ import Icon from './Icon.astro';
       <!-- Header -->
       <div class="flex items-center justify-between p-4 border-b border-primary-200 dark:border-primary-700">
         <h2 id="command-palette-title" class="text-lg font-semibold text-primary-900 dark:text-primary-50">
-          Command Palette
+          {ui.commands}
         </h2>
         <button 
           id="command-palette-close"
           class="p-1 text-primary-500 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-200 transition-colors"
-          aria-label="Close command palette"
+          aria-label={ui.closePalette}
         >
           <Icon name="x" class="w-5 h-5" />
         </button>
@@ -41,7 +43,7 @@ import Icon from './Icon.astro';
           <input
             id="command-palette-input"
             type="text"
-            placeholder={siteConfig.commandPalette.placeholder}
+            placeholder={ui.search} aria-label={ui.search} data-labels={JSON.stringify(ui)}
             class="w-full pl-4 pr-10 py-3 bg-primary-50 dark:bg-primary-800 border border-primary-200 dark:border-primary-600 rounded-lg text-primary-900 dark:text-primary-50 placeholder-primary-500 dark:placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-highlight-500 focus:border-transparent"
             autocomplete="off"
             spellcheck="false"
@@ -62,7 +64,7 @@ import Icon from './Icon.astro';
         <!-- Loading state -->
         <div id="command-palette-loading" class="hidden p-4 text-center">
           <div class="inline-flex items-center justify-center space-x-2 text-primary-500 dark:text-primary-400">
-            <span>Searching...</span>
+            <span>{ui.searching}</span>
             <div class="animate-spin rounded-full h-4 w-4 border-2 border-primary-300 dark:border-primary-600 border-t-highlight-500"></div>
           </div>
         </div>
@@ -70,8 +72,8 @@ import Icon from './Icon.astro';
         <!-- No results -->
         <div id="command-palette-no-results" class="hidden p-8 text-center">
           <Icon name="search-x" class="w-8 h-8 text-primary-400 dark:text-primary-500 mx-auto mb-2" />
-          <p class="text-primary-600 dark:text-primary-300">No results found</p>
-          <p class="text-sm text-primary-500 dark:text-primary-400 mt-1">Try a different search term</p>
+          <p class="text-primary-600 dark:text-primary-300">{ui.empty}</p>
+          <p class="text-sm text-primary-500 dark:text-primary-400 mt-1">{ui.retry}</p>
         </div>
 
         <!-- Default items (shown when no search) -->
@@ -83,7 +85,7 @@ import Icon from './Icon.astro';
             siteConfig.commandPalette.quickActions.changeTheme) && (
             <div class="p-2">
               <div class="px-3 py-2 text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide">
-                Quick Actions
+                {ui.actions}
               </div>
               {siteConfig.commandPalette.quickActions.toggleMode && (
                 <button 
@@ -91,7 +93,7 @@ import Icon from './Icon.astro';
                   class="w-full flex items-center space-x-3 px-3 py-2 text-left hover:bg-primary-50 dark:hover:bg-primary-800 rounded-lg transition-colors group"
                 >
                   <Icon name="sun-moon" class="w-4 h-4 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500" />
-                  <span class="text-primary-900 dark:text-primary-50">Toggle Light/Dark Mode</span>
+                  <span class="text-primary-900 dark:text-primary-50">{ui.mode}</span>
                 </button>
               )}
               
@@ -101,7 +103,7 @@ import Icon from './Icon.astro';
                   class="w-full flex items-center space-x-3 px-3 py-2 text-left hover:bg-primary-50 dark:hover:bg-primary-800 rounded-lg transition-colors group"
                 >
                   <Icon name="git-fork" class="w-4 h-4 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500" />
-                  <span class="text-primary-900 dark:text-primary-50">Graph View</span>
+                  <span class="text-primary-900 dark:text-primary-50">{ui.graph}</span>
                 </button>
               )}
               
@@ -111,7 +113,7 @@ import Icon from './Icon.astro';
                   class="w-full flex items-center space-x-3 px-3 py-2 text-left hover:bg-primary-50 dark:hover:bg-primary-800 rounded-lg transition-colors group"
                 >
                   <Icon name="palette" class="w-4 h-4 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500" />
-                  <span class="text-primary-900 dark:text-primary-50">Change Theme</span>
+                  <span class="text-primary-900 dark:text-primary-50">{ui.theme}</span>
                 </button>
               )}
             </div>
@@ -121,7 +123,7 @@ import Icon from './Icon.astro';
           {siteConfig.commandPalette.sections.pages && siteConfig.navigation.pages.length > 0 && (
             <div class="p-2">
               <div class="px-3 py-2 text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide">
-                Pages
+                {ui.pages}
               </div>
               {siteConfig.navigation.pages.map(page => {
                 const hasChildren = page.children && page.children.length > 0;
@@ -139,7 +141,7 @@ import Icon from './Icon.astro';
                           target={page.url!.startsWith('http') ? '_blank' : undefined}
                         >
                           <Icon name="file-text" class="w-4 h-4 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500" />
-                          <span class="text-primary-900 dark:text-primary-50 font-medium">{page.title}</span>
+                          <span class="text-primary-900 dark:text-primary-50 font-medium">{ui[page.url??'']??page.title}</span>
                           {page.url!.startsWith('http') && (
                             <Icon name="external-link" class="w-3 h-3 text-primary-400 dark:text-primary-500 ml-auto" />
                           )}
@@ -147,7 +149,7 @@ import Icon from './Icon.astro';
                       ) : (
                         <div class="w-full flex items-center space-x-3 px-3 py-2 text-primary-700 dark:text-primary-300">
                           <Icon name="folder" class="w-4 h-4 text-primary-500 dark:text-primary-400" />
-                          <span class="text-primary-900 dark:text-primary-50 font-medium">{page.title}</span>
+                          <span class="text-primary-900 dark:text-primary-50 font-medium">{ui[page.url??'']??page.title}</span>
                         </div>
                       )}
                       {/* Children items (indented) */}
@@ -175,7 +177,7 @@ import Icon from './Icon.astro';
                       target={page.url?.startsWith('http') ? '_blank' : undefined}
                     >
                       <Icon name="file-text" class="w-4 h-4 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500" />
-                      <span class="text-primary-900 dark:text-primary-50">{page.title}</span>
+                      <span class="text-primary-900 dark:text-primary-50">{ui[page.url??'']??page.title}</span>
                       {page.url?.startsWith('http') && (
                         <Icon name="external-link" class="w-3 h-3 text-primary-400 dark:text-primary-500 ml-auto" />
                       )}
@@ -190,7 +192,7 @@ import Icon from './Icon.astro';
           {siteConfig.commandPalette.sections.social && (siteConfig.navigation.social || []).filter((social) => social && social.url && social.icon).length > 0 && (
             <div class="p-2">
               <div class="px-3 py-2 text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide">
-                Social
+                {ui.social}
               </div>
               {(siteConfig.navigation.social || []).filter((social) => social && social.url && social.icon).map(social => (
                 <a 
@@ -215,7 +217,7 @@ import Icon from './Icon.astro';
         <div id="command-palette-theme-selection" class="hidden divide-y divide-primary-200 dark:divide-primary-700">
           <div class="p-2">
             <div class="px-3 py-2 text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide">
-              Choose Theme
+              {ui.choose}
             </div>
             <div id="theme-list" class="space-y-1">
               <!-- Themes will be populated here -->
@@ -227,7 +229,7 @@ import Icon from './Icon.astro';
       <!-- Footer -->
       <div class="p-3 border-t border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-800 rounded-b-xl">
         <div class="flex items-center justify-between text-xs text-primary-500 dark:text-primary-400">
-          <span>Use ↑↓ to navigate, ↵ to select, ESC to close</span>
+          <span>{ui.keys}</span>
           <!-- <span>Press <kbd class="px-1 py-0.5 bg-white dark:bg-primary-700 rounded border">{siteConfig.commandPalette.shortcut.replace('ctrl', '⌘').replace('+', '').toUpperCase()}</kbd> to return</span> -->
         </div>
       </div>
@@ -245,6 +247,7 @@ import Icon from './Icon.astro';
     type: 'post' | 'page' | 'project' | 'documentation' | 'docs' | 'action';
     score?: number; // Score for search relevance
     tags?: string[]; // Tags for posts
+    categories?: string[];
   }
 
   // Command Palette Class Definition
@@ -398,10 +401,12 @@ import Icon from './Icon.astro';
         const allItems = [];
         const promises = [];
 
+        const locale = document.documentElement.dataset.locale;
+        const api = locale ? '/api/' + locale + '/' : '/api/';
         // Load posts if enabled in search config
         if (searchConfig.posts) {
           promises.push(
-            fetch('/api/posts.json').then(response => 
+            fetch(api + 'posts.json').then(response =>
               response.ok ? response.json() : []
             )
           );
@@ -412,7 +417,7 @@ import Icon from './Icon.astro';
         // Load pages if enabled in search config
         if (searchConfig.pages) {
           promises.push(
-            fetch('/api/pages.json').then(response => {
+            fetch(api + 'pages.json').then(response => {
               return response.ok ? response.json() : [];
             }).catch(error => {
               return [];
@@ -425,7 +430,7 @@ import Icon from './Icon.astro';
         // Load projects if enabled in search config AND projects content type is enabled
         if (searchConfig.projects && optionalContentTypes.projects) {
           promises.push(
-            fetch('/api/projects.json').then(response => 
+            fetch(api + 'projects.json').then(response =>
               response.ok ? response.json() : []
             )
           );
@@ -436,7 +441,7 @@ import Icon from './Icon.astro';
         // Load documentation if enabled in search config AND docs content type is enabled
         if (searchConfig.docs && optionalContentTypes.docs) {
           promises.push(
-            fetch('/api/docs.json').then(response => {
+            fetch(api + 'docs.json').then(response => {
               return response.ok ? response.json() : [];
             }).catch(error => {
               return [];
@@ -474,7 +479,8 @@ import Icon from './Icon.astro';
             keys: [
               { name: 'title', weight: 0.5 },
               { name: 'description', weight: 0.2 },
-              { name: 'tags', weight: 0.3 }
+              { name: 'tags', weight: 0.3 },
+              { name: 'categories', weight: 0.3 }
             ],
             threshold: 0.3, // Lower threshold for more fuzzy matching
             includeScore: true,
@@ -530,7 +536,7 @@ import Icon from './Icon.astro';
         .map(item => {
           const title = item.title.toLowerCase();
           const description = (item.description || '').toLowerCase();
-          const tags = (item.tags || []).join(' ').toLowerCase();
+          const tags = [...(item.tags ?? []), ...(item.categories ?? [])].join(' ').toLowerCase();
 
           let score = 0;
 
@@ -879,12 +885,7 @@ import Icon from './Icon.astro';
           header.className = 'px-3 py-2 text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide';
           
           // Format section titles
-          const sectionTitles = {
-            posts: 'Posts',
-            pages: 'Pages', 
-            projects: 'Projects',
-            docs: 'Documentation'
-          };
+          const sectionTitles:Record<string,string> = JSON.parse(document.querySelector('[data-labels]')?.getAttribute('data-labels') || '{}');
           
           header.textContent = `${sectionTitles[type as keyof typeof sectionTitles]} (${items.length})`;
           container.appendChild(header);

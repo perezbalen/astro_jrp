@@ -1,3 +1,4 @@
+import { isSibling } from "../../scripts/i18n/site.mjs";
 import type { Post, WikilinkMatch } from "@/types";
 import { visit } from "unist-util-visit";
 
@@ -77,7 +78,7 @@ function decodeAnchorText(encodedText: string): string {
 function createAnchorSlug(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}_\s-]/gu, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
@@ -507,7 +508,7 @@ export function remarkWikilinks() {
                 ? postPath.replace("/index", "")
                 : postPath;
             url = `/posts/${cleanPath}`;
-            wikilinkData = cleanPath;
+            wikilinkData = link;
           } else if (link.includes("/")) {
             // Handle folder-based post format: folder-name/index
             // In Astro v6, folder-based posts have IDs like 'folder-name' (not 'folder-name/index')
@@ -518,9 +519,11 @@ export function remarkWikilinks() {
               url = `/posts/${folderName}`;
               wikilinkData = folderName;
             } else {
-              // Other paths with slashes that don't start with posts/ are not valid for wikilinks
-            // Skip processing - this would not work in Obsidian
-            return;
+              const match = /^(pages|books|projects|posts)\/(.+)$/.exec(link);
+              if (!match || match[2].split('/').some(part => !part || part === '..' || part === '.')) return;
+              const prefix = match[1] === 'pages' ? '' : match[1] === 'books' ? 'libros/' : match[1] + '/';
+              url = '/' + prefix + match[2].replace(/\.md$/, '').replace(/\/index$/, '') + '/';
+              wikilinkData = link;
             }
           } else {
             // Handle simple slug format - ASSUMES POSTS COLLECTION
@@ -723,6 +726,13 @@ export function remarkStandardLinks() {
     // Process existing link nodes to add wikilink data attributes for internal links
     visit(tree, "link", (node: any) => {
       if (!node.url) return;
+
+      // Preserve relative note destinations before the starter maps them to post URLs.
+      if (/^(?:\.\.?\/)+[^?#]+\.md(?:[?#]|$)/i.test(node.url)) {
+        node.data ??= {};
+        node.data.hProperties ??= {};
+        node.data.hProperties["data-vault-link"] = node.url;
+      }
 
       // Handle same-page anchor links (e.g., #Choose%20Your%20Workflow)
       // These need to be decoded and slugified to match heading IDs
@@ -1723,7 +1733,8 @@ export function remarkFolderImages() {
 
       if (file.path) {
         // Normalize path separators (Windows uses backslashes, Unix uses forward slashes)
-        const normalizedPath = file.path.replace(/\\/g, "/");
+        const original = file.path.replace(/\\/g, "/");
+        const normalizedPath = isSibling(original) ? original.replace(/\/index\.[^.\/]+\.md$/, "/index.md") : original;
         const pathParts = normalizedPath.split("/");
         
         // Check for posts

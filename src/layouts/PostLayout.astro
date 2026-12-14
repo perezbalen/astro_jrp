@@ -1,8 +1,10 @@
 ---
+import {topic} from '@/utils/locales';
+import {context} from '@/utils/locales';
 import type { Post, Heading } from '@/types';
 import { siteConfig } from '@/config';
 import { generatePostSEO } from '@/utils/seo';
-import { optimizePostImagePath, getOptimizedFormat } from '@/utils/images';
+import { optimizePostImagePath } from '@/utils/images';
 import { processWikilinksInHTML } from '@/utils/internallinks';
 import { getCollection } from 'astro:content';
 import { shouldShowPost, processPost, calculateReadingTime, generateTOC, getAdjacentPosts } from '@/utils/markdown';
@@ -12,8 +14,8 @@ import LinkedMentions from '@/components/LinkedMentions.astro';
 import LocalGraph from '@/components/LocalGraph.astro';
 import GiscusComments from '@/components/GiscusComments.astro';
 import Lightbox from '@/components/Lightbox.astro';
-import Icon from '@/components/Icon.astro';
-import ImageWrapper from '@/components/ImageWrapper.astro';
+import DetailHero from '@/components/DetailHero.astro';
+import AdjacentNavigation from '@/components/AdjacentNavigation.astro';
 import { devConfig } from '@/config/dev';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -22,19 +24,20 @@ export interface Props {
   post: Post;
 }
 
+const {current,format,local,href,ui}=await context(Astro.url.pathname);
 const { post } = Astro.props;
 
 // Check if we're in development mode
 const isDev = import.meta.env.DEV;
 
 // Generate SEO data
-const seoData = generatePostSEO(post, import.meta.env.SITE || '');
+const seoData = generatePostSEO(post, new URL(Astro.url.pathname,siteConfig.site).href);
 
 
 
 // Generate structured data for the post
 const structuredData = {
-  "@context": "https://schema.schema.org",
+  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": post.data.title,
   "description": post.data.description,
@@ -54,21 +57,21 @@ const structuredData = {
   "dateModified": post.data.date.toISOString(),
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": Astro.url.href
+    "@id": new URL(Astro.url.pathname,siteConfig.site).href
   }
 };
 
 // Get all posts for wikilink resolution
-const allPosts = await getCollection('posts');
+const allPosts = current ? local.filter(p=>p.kind==='posts').map(p=>p.entry) : await getCollection('posts');
 const visiblePosts = allPosts.filter(p => shouldShowPost(p, isDev));
 
 // Process the post content and get processed data including word count
 const { Content, headings, wordCount, remarkPluginFrontmatter } = await processPost(post);
 const readingTime = calculateReadingTime(post.body ?? '');
-const articleDate = new Intl.DateTimeFormat(siteConfig.language, {
+const articleDate = new Intl.DateTimeFormat(format, {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(post.data.date);
-const formatCount = new Intl.NumberFormat(siteConfig.language);
+const formatCount = new Intl.NumberFormat(format);
 
 // Generate table of contents if enabled
 const hideTOC = post.data.hideTOC === true;
@@ -136,126 +139,29 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
     )}
   </Fragment>
 
-  <div class="py-8 relative">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 relative" style={`max-width: ${siteConfig.layout.contentWidth}`}>
-      {/* Main content with optional cover image */}
-      {(() => {
-
-
-        return (
-      <article class={`bg-primary-50 dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-700 shadow-sm ${showCoverImage ? 'overflow-hidden' : ''}`}>
-        {/* Cover image - shown if global config allows and not hidden by frontmatter */}
-        {showCoverImage && (() => {
-          // Process image path similar to PostCard
-          let rawImage = post.data.image;
-          if (Array.isArray(rawImage)) {
-            rawImage = rawImage[0];
-          }
-          
-          // Clean Obsidian brackets
-          let cleanImagePath = typeof rawImage === 'string' ? rawImage : '';
-          if (cleanImagePath.startsWith('[[') && cleanImagePath.endsWith(']]')) {
-            cleanImagePath = cleanImagePath.slice(2, -2);
-          }
-          
-          // Determine src and basePath for ImageWrapper
-          let imageSrc = cleanImagePath;
-          let imageBasePath = '';
-          
-          if (typeof cleanImagePath === 'string' && cleanImagePath.startsWith('http')) {
-            // External URL - pass as-is
-            imageSrc = cleanImagePath;
-            imageBasePath = '';
-          } else {
-            // Detect folder-based vs file-based: if image path starts with 'attachments/',
-            // it's a single-file post (shared attachments folder)
-            const isFileBased = typeof cleanImagePath === 'string' && cleanImagePath.startsWith('attachments/');
-            
-            if (isFileBased) {
-              // Single-file post - remove attachments/ prefix
-              imageSrc = cleanImagePath.replace('attachments/', '');
-              imageBasePath = '/posts/attachments/';
-            } else {
-              // Folder-based post - sync script copies images to post folder root
-              // Remove 'images/' or 'attachments/' prefixes if present (sync script removes them)
-              if (cleanImagePath.startsWith('images/') || cleanImagePath.startsWith('attachments/')) {
-                imageSrc = cleanImagePath.replace(/^(images|attachments)\//, '');
-              } else {
-                imageSrc = cleanImagePath;
-              }
-              // Safety check: ensure post.id exists before using it
-              if (post.id) {
-                imageBasePath = `/posts/${post.id}/`;
-              } else {
-                // Fallback to attachments directory if post.id is undefined
-                imageBasePath = '/posts/attachments/';
-              }
-            }
-          }
-          
-          // Convert to WebP if applicable (sync-images.js creates WebP versions)
-          imageSrc = getOptimizedFormat(imageSrc);
-          
-          return (
-            <div class="relative aspect-[16/9] sm:aspect-[2/1] lg:aspect-[2.25/1] overflow-hidden rounded-t-lg bg-primary-100 dark:bg-primary-800">
-              <ImageWrapper
-                src={imageSrc}
-                basePath={imageBasePath}
-                alt={post.data.imageAlt || `Featured image for post: ${post.data.title}`}
-                class="w-full h-full object-cover"
-                width={800}
-                height={450}
-                format="webp"
-                quality={85}
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-          );
-        })()}
-
-        <!-- Post content wrapper -->
-        <div class={`p-6 ${showCoverImage ? 'rounded-b-lg' : 'rounded-lg'}`}>
-          <!-- Post header -->
-          <header class="mb-4 pt-4 sm:pt-6 relative">
-          <h1 class="article-title text-3xl sm:text-4xl md:text-5xl font-semibold text-primary-900 dark:text-primary-50 mb-6">
-            {post.data.title}
-          </h1>
-
-          <div class="card-meta flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-300 mb-6">
-            <time datetime={post.data.date.toISOString()} class="font-medium">{articleDate}</time>
-
-            {siteConfig.postOptions.readingTime && readingTime && (
-              <>
-                <span class="text-primary-300 dark:text-primary-600 hidden sm:inline">•</span>
-                <span class="text-primary-300 dark:text-primary-600 sm:hidden">•</span>
-                <span>{formatCount.format(readingTime.minutes)} min de lectura</span>
-              </>
-            )}
-
-            {siteConfig.postOptions.wordCount && wordCount !== undefined && (
-              <>
-                <span class="text-primary-300 dark:text-primary-600 hidden sm:inline">•</span>
-                <span class="text-primary-300 dark:text-primary-600 sm:hidden">•</span>
-                <span>{formatCount.format(wordCount)} {wordCount === 1 ? 'palabra' : 'palabras'}</span>
-              </>
-            )}
-          </div>
-
-          {siteConfig.postOptions.tags && post.data.tags && post.data.tags.length > 0 && (
-            <div class="flex flex-wrap gap-2 mb-8">
-              {post.data.tags.map(tag => (
-                <a
-                  href={`/posts/tag/${encodeURIComponent(tag)}`}
-                  class="tag-chip text-xs text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-800 px-2.5 py-1 rounded-full border border-primary-200 dark:border-primary-700 transition-colors hover:bg-highlight-100 dark:hover:bg-highlight-800"
-                >
-                  {tag}
-                </a>
-              ))}
-            </div>
+  <article class="editorial post-detail pb-8">
+    <DetailHero entry={post} showImage={Boolean(showCoverImage)}>
+      <div class="card-meta flex flex-wrap items-center gap-x-4 gap-y-1">
+        <time datetime={post.data.date.toISOString()}>{articleDate}</time>
+        <span class="hero-stats">
+          {siteConfig.postOptions.readingTime && readingTime && (
+            <span>{formatCount.format(readingTime.minutes)} {ui.minutes}</span>
           )}
-        </header>
-
+          {siteConfig.postOptions.wordCount && wordCount !== undefined && (
+            <span>{formatCount.format(wordCount)} {wordCount === 1 ? ui.word : ui.words}</span>
+          )}
+        </span>
+      </div>
+      {siteConfig.postOptions.tags && post.data.tags && post.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          {post.data.tags.map(tag => (
+            <a href={href(`/posts/tag/${encodeURIComponent(tag)}/`)} class="post-topic">{topic(tag,current?.lang??'es')}</a>
+          ))}
+        </div>
+      )}
+    </DetailHero>
+    <div class="detail-body mx-auto relative">
+      <div class="min-w-0">
         <!-- Article content -->
         <div class="prose reading-column dark:prose-dark max-w-none" id="post-content">
           <Content />
@@ -267,41 +173,11 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
 
         <!-- Post navigation -->
         {siteConfig.postOptions.postNavigation && (prevPost || nextPost) && (
-          <nav class={`mt-8 pt-8 ${siteConfig.postOptions.linkedMentions.enabled ? '' : 'border-t border-primary-200 dark:border-primary-700'}`}>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {prevPost && (
-                <div class="text-left">
-                  <a
-                    href={`/posts/${prevPost.id}`}
-                    class="group block p-4 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-highlight-300 dark:hover:border-highlight-600 transition-all duration-200 hover:shadow-md"
-                  >
-                    <h3 class="font-semibold text-primary-900 dark:text-primary-50 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors">
-                      {prevPost.data.title}
-                    </h3>
-                    <div class="flex justify-start mt-2">
-                      <Icon name="arrow-left" class="w-5 h-5 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500 dark:group-hover:text-highlight-400 transition-colors" />
-                    </div>
-                  </a>
-                </div>
-              )}
-
-              {nextPost && (
-                <div class={`text-right ${!prevPost ? 'md:col-start-2' : ''}`}>
-                  <a
-                    href={`/posts/${nextPost.id}`}
-                    class="group block p-4 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-highlight-300 dark:hover:border-highlight-600 transition-all duration-200 hover:shadow-md"
-                  >
-                    <h3 class="font-semibold text-primary-900 dark:text-primary-50 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors">
-                      {nextPost.data.title}
-                    </h3>
-                    <div class="flex justify-end mt-2">
-                      <Icon name="arrow-right" class="w-5 h-5 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500 dark:group-hover:text-highlight-400 transition-colors" />
-                    </div>
-                  </a>
-                </div>
-              )}
-            </div>
-          </nav>
+          <AdjacentNavigation
+            labels={{ prev: ui.prev, next: ui.next }}
+            previous={prevPost ? { href: href(`/posts/${prevPost.id}/`), title: prevPost.data.title } : undefined}
+            next={nextPost ? { href: href(`/posts/${nextPost.id}/`), title: nextPost.data.title } : undefined}
+          />
         )}
 
         <!-- Giscus Comments -->
@@ -315,9 +191,6 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
           </div>
         )}
         </div>
-      </article>
-        );
-      })()}
 
       <!-- Desktop Sidebar - floats to the right of the content container -->
       <div class="hidden xl:block absolute top-0 left-full ml-1 w-[280px]">
@@ -337,7 +210,7 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
         </div>
       </div>
     </div>
-  </div>
+  </article>
 
   <Fragment slot="scripts">
     <script define:vars={{ posts: visiblePosts, commentsEnabled: siteConfig.postOptions.comments.enabled, postTitle: post.data.title, postSlug: post.id }}>
@@ -347,6 +220,7 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
         const wikilinks = document.querySelectorAll('.wikilink[data-wikilink]');
 
         wikilinks.forEach(link => {
+          if(link.hasAttribute('data-localized')) return;
           const linkText = link.dataset.wikilink;
           
           // Skip same-page anchors (empty data-wikilink) - they're already properly formatted

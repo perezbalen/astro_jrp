@@ -1,4 +1,6 @@
 ---
+import {context,visible} from '@/utils/locales';
+const {current,ui,href}=await context(Astro.url.pathname);
 import { getCollection, render } from 'astro:content';
 import { siteConfig } from '@/config';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -8,8 +10,8 @@ import Icon from '@/components/Icon.astro';
 let pageContent = null;
 try {
   const specialPages = await getCollection('special');
-  const notFoundPage = specialPages.find(page => page.id === '404');
-  if (notFoundPage) {
+  const notFoundPage = current?.entry ?? specialPages.find(page => page.id === '404' && visible(page));
+  if (notFoundPage?.body?.trim()) {
     pageContent = await render(notFoundPage);
   }
 } catch (error) {
@@ -17,14 +19,14 @@ try {
 
 // SEO data for 404 page
 const seoData = {
-  title: `Page Not Found | ${siteConfig.title}`,
-  description: 'The page you are looking for could not be found.',
-  canonical: Astro.url.href,
+  title: `${ui.missing} | ${siteConfig.title}`,
+  description: ui.lost, noIndex:true,
+  canonical: new URL(current?.path??'/404.html',siteConfig.site).href,
   ogType: 'website' as const
 };
 
 // Set proper status code
-Astro.response.status = 404;
+if(!current || current.original) Astro.response.status = 404;
 ---
 
 <BaseLayout seoData={seoData}>
@@ -41,7 +43,7 @@ Astro.response.status = 404;
       </h1>
       
       <h2 class="font-semibold text-primary-700 dark:text-primary-300 mb-6">
-        Page Not Found
+        {ui.missing}
       </h2>
       
       {pageContent ? (
@@ -53,11 +55,9 @@ Astro.response.status = 404;
         <!-- Default 404 content -->
         <div class="mb-8">
           <p class="text-lg text-primary-600 dark:text-primary-300 mb-4">
-            Sorry, we couldn't find the page you're looking for. The page may have been moved, deleted, or the URL might be incorrect.
-          </p>
+            {ui.lost}</p>
           <p class="text-primary-500 dark:text-primary-400">
-            Don't worry though, there's plenty of other content to explore!
-          </p>
+            <a href={href("/")}>{ui["/"]}</a></p>
         </div>
       )}
     </div>
@@ -77,23 +77,3 @@ Astro.response.status = 404;
     }
   });
 </script>
-
-<style>
-  .btn-primary {
-    @apply inline-flex items-center px-6 py-3 font-medium rounded-lg transition-all duration-200 hover:shadow-lg transform hover:scale-105;
-  }
-  
-  .btn-secondary {
-    @apply inline-flex items-center px-6 py-3 bg-primary-100 dark:bg-primary-800 text-primary-900 dark:text-primary-100 font-medium rounded-lg hover:bg-primary-200 dark:hover:bg-primary-700 transition-all duration-200 hover:shadow-md;
-  }
-  
-  .btn-outline {
-    @apply inline-flex items-center px-6 py-3 border border-primary-300 dark:border-primary-600 text-primary-900 dark:text-primary-100 font-medium rounded-lg hover:bg-primary-50 dark:hover:bg-primary-800 transition-all duration-200;
-  }
-  
-  .btn-primary:focus-visible,
-  .btn-secondary:focus-visible,
-  .btn-outline:focus-visible {
-    @apply outline-none ring-2 ring-highlight-500 ring-offset-2;
-  }
-</style>

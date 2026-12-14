@@ -108,11 +108,13 @@ async function publish() {
   checkState(head);
   const ahead = git('log', '--oneline', 'origin/main..HEAD');
   if (ahead) console.info('Already committed locally (will also be pushed)\n' + ahead);
-  const before = snapshot();
+  let before = snapshot();
   if (!before.changed.length && !ahead) {
     console.info('No site changes to publish.', before.skipped);
     return;
   }
+  run(process.execPath, ['scripts/i18n/publish.mjs', args[0] === '--dry-run' ? 'preview' : 'local'], {stdio:'inherit'});
+  before = snapshot();
   console.info('Checking site with pnpm run verify...');
   if (process.platform === 'win32') {
     run('cmd.exe', ['/d', '/c', 'pnpm.cmd run verify'], { stdio: 'inherit' });

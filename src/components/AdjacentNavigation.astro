@@ -1,0 +1,31 @@
+---
+import Icon from '@/components/Icon.astro';
+
+interface Destination {
+  href: string;
+  title: string;
+}
+
+interface Props {
+  previous?: Destination;
+  next?: Destination;
+  labels: { prev: string; next: string };
+}
+
+const { previous, next, labels } = Astro.props;
+---
+
+<nav class="adjacent-navigation" aria-label={`${labels.prev} / ${labels.next}`}>
+  {previous && (
+    <a class="previous" href={previous.href} rel="prev">
+      <span class="arrow" aria-hidden="true"><Icon name="arrow-left" size={20} /></span>
+      <span><span class="direction">{labels.prev}</span>{previous.title}</span>
+    </a>
+  )}
+  {next && (
+    <a class="next" href={next.href} rel="next">
+      <span><span class="direction">{labels.next}</span>{next.title}</span>
+      <span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></span>
+    </a>
+  )}
+</nav>

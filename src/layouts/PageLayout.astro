@@ -1,5 +1,6 @@
 
 ---
+import SectionIntro from '@/components/SectionIntro.astro';
 import type { Page } from '@/types';
 import { siteConfig } from '@/config';
 import { render } from 'astro:content';
@@ -16,7 +17,8 @@ export interface Props {
 }
 
 const { page } = Astro.props;
-const hasStaticLeadImage = page.collection === 'pages' && page.id === 'about';
+const isContact = ['pages','pageVersions'].includes(page.collection) && page.id === 'contact';
+const hasStaticLeadImage = ['pages','pageVersions'].includes(page.collection) && page.id === 'about';
 
 // No need for dynamic image import - ImageWrapper handles this
 
@@ -74,10 +76,17 @@ const structuredData = {
     })()}
   </Fragment>
 
-  <div class="py-8 relative">
+  <div class="pb-8 relative">
+    {(hasStaticLeadImage || isContact) && (
+      <div class="px-4 sm:px-6 lg:px-8">
+        <SectionIntro title={page.data.title} intro={page.data.intro}>
+          {isContact && <div id="page-content"><Content /></div>}
+        </SectionIntro>
+      </div>
+    )}
     <div class="mx-auto px-4 sm:px-6 lg:px-8 relative" style={`max-width: ${siteConfig.layout.contentWidth}`}>
       <!-- Page content -->
-      <article class={`bg-primary-50 dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-700 shadow-sm ${page.data.image ? 'overflow-hidden' : ''}`}>
+      <article class={`editorial page-detail bg-primary-50 dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-700 shadow-sm ${page.data.image ? 'overflow-hidden' : ''}`}>
         {page.data.image && (() => {
           // Process image path similar to PostLayout
           let rawImage = page.data.image;
@@ -150,17 +159,17 @@ const structuredData = {
         <!-- Page content wrapper -->
         <div class={`p-6 ${page.data.image ? 'rounded-b-lg' : 'rounded-lg'}`}>
           <!-- Page header -->
-          <header class="mb-4">
+          {!hasStaticLeadImage && !isContact && <header class="mb-4">
             <h1 class="text-xl font-bold text-primary-900 dark:text-primary-50 mb-6 leading-tight">
               {page.data.title}
             </h1>
-          </header>
+          </header>}
 
           <!-- Page content -->
-          <div class="prose reading-column dark:prose-dark max-w-none" id="page-content" data-static-lead-image={hasStaticLeadImage || undefined}>
+          {!isContact && <div class="prose reading-column dark:prose-dark max-w-none" id="page-content" data-static-lead-image={hasStaticLeadImage || undefined}>
             <Content />
-          </div>
-          {page.id === 'contact' && <ContactForm {...page.data} />}
+          </div>}
+          {isContact && <ContactForm {...page.data} />}
         </div>
       </article>
 

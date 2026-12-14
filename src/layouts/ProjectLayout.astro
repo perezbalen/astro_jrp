@@ -1,4 +1,5 @@
 ---
+import {context} from '@/utils/locales';
 import type { CollectionEntry } from 'astro:content';
 import type { Heading } from '@/types';
 import { siteConfig } from '@/config';
@@ -17,13 +18,14 @@ import Lightbox from '@/components/Lightbox.astro';
 import Icon from '@/components/Icon.astro';
 import { Image } from 'astro:assets';
 import { devConfig } from '@/config/dev';
-import { getOptimizedFormat } from '@/utils/images';
-import ImageWrapper from '@/components/ImageWrapper.astro';
+import DetailHero from '@/components/DetailHero.astro';
+import AdjacentNavigation from '@/components/AdjacentNavigation.astro';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
 }
 
+const {current,local,href,format,ui}=await context(Astro.url.pathname);
 const { project } = Astro.props;
 
 // Normalize status for consistent handling
@@ -48,13 +50,13 @@ const getRepositoryIcon = (repositoryUrl: string) => {
 const isDev = import.meta.env.DEV;
 
 // Generate SEO data
-const seoData = generateProjectSEO(project, import.meta.env.SITE || '');
+const seoData = generateProjectSEO(project, new URL(Astro.url.pathname,siteConfig.site).href);
 
 // Image handling is now done by ImageWrapper component
 
 // Generate structured data for the project
 const structuredData = {
-  "@context": "https://schema.schema.org",
+  "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": project.data.title,
   "description": project.data.description,
@@ -85,7 +87,7 @@ const allPosts = await getCollection('posts');
 const visiblePosts = allPosts.filter(p => shouldShowPost(p as any, isDev));
 
 // Get all projects to check if any have categories
-const allProjectsForCategories = await getCollection('projects');
+const allProjectsForCategories = current ? local.filter(p=>p.kind==='projects').map(p=>p.entry) : await getCollection('projects');
 const visibleProjectsForCategories = allProjectsForCategories.filter(p => shouldShowPost(p as any, isDev));
 const projectsHaveCategories = hasProjectCategories(allProjectsForCategories);
 
@@ -129,162 +131,78 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
     )}
   </Fragment>
 
-  <div class="py-8 relative">
-    <div class="mx-auto px-4 sm:px-6 lg:px-8 relative" style={`max-width: ${siteConfig.layout.contentWidth}`}>
-      <!-- Main content -->
-      <article class={`bg-primary-50 dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-700 shadow-sm ${project.data.image && project.data.hideCoverImage !== true ? 'overflow-hidden' : ''}`}>
-        {/* Cover image */}
-        {project.data.image && project.data.hideCoverImage !== true && (() => {
-          // Process image path similar to ProjectCard
-          let rawImage = project.data.image;
-          if (Array.isArray(rawImage)) {
-            rawImage = rawImage[0];
-          }
-          
-          // Clean Obsidian brackets
-          let cleanImagePath = typeof rawImage === 'string' ? rawImage : '';
-          if (cleanImagePath.startsWith('[[') && cleanImagePath.endsWith(']]')) {
-            cleanImagePath = cleanImagePath.slice(2, -2);
-          }
-          
-          // Determine src and basePath for ImageWrapper
-          let imageSrc = cleanImagePath;
-          let imageBasePath = '';
-          
-          if (typeof cleanImagePath === 'string' && cleanImagePath.startsWith('http')) {
-            // External URL - pass as-is
-            imageSrc = cleanImagePath;
-            imageBasePath = '';
-          } else {
-            // Detect folder-based vs file-based: if image path starts with 'attachments/',
-            // it's a single-file project (shared attachments folder)
-            const isFileBased = typeof cleanImagePath === 'string' && cleanImagePath.startsWith('attachments/');
-            
-            if (isFileBased) {
-              // Single-file project - remove attachments/ prefix
-              imageSrc = cleanImagePath.replace('attachments/', '');
-              imageBasePath = '/projects/attachments/';
-            } else {
-              // Folder-based project - sync script copies images to project folder root
-              // Remove 'images/' or 'attachments/' prefixes if present (sync script removes them)
-              if (cleanImagePath.startsWith('images/') || cleanImagePath.startsWith('attachments/')) {
-                imageSrc = cleanImagePath.replace(/^(images|attachments)\//, '');
-              } else {
-                imageSrc = cleanImagePath;
-              }
-              // Safety check: ensure project.id exists before using it
-              if (project.id) {
-                imageBasePath = `/projects/${project.id}/`;
-              } else {
-                // Fallback to attachments directory if project.id is undefined
-                imageBasePath = '/projects/attachments/';
-              }
-            }
-          }
-          
-          // Convert to WebP if applicable (sync-images.js creates WebP versions)
-          imageSrc = getOptimizedFormat(imageSrc);
-          
-          return (
-            <div class="relative h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden rounded-t-lg bg-primary-100 dark:bg-primary-800">
-              <ImageWrapper
-                src={imageSrc}
-                basePath={imageBasePath}
-                alt={project.data.imageAlt || `Featured image for project: ${project.data.title}`}
-                class="w-full h-full"
-                width={800}
-                height={450}
-                format="webp"
-                quality={85}
-                loading="eager"
-                fetchpriority="high"
-              />
-              <div
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/70 to-primary-950/5"
-                aria-hidden="true"
-              ></div>
-            </div>
-          );
-        })()}
-
-        <!-- Project content wrapper -->
-        <div class={`p-6 ${project.data.image && project.data.hideCoverImage !== true ? 'rounded-b-lg' : 'rounded-lg'}`}>
-          <!-- Project header -->
-          <header class={`relative flex gap-4 ${project.data.image && project.data.hideCoverImage !== true ? '-mt-40 sm:-mt-48 min-h-32 sm:min-h-40 flex-col sm:flex-row items-start sm:items-end justify-end sm:justify-between mb-8' : 'items-start justify-between mb-6'}`}>
-            <h1 class={`${project.data.image && project.data.hideCoverImage !== true ? 'project-hero-title max-w-2xl text-4xl sm:text-5xl md:text-6xl font-bold text-primary-50' : 'text-xl font-bold text-primary-900 dark:text-primary-50'} leading-tight`}>
-              {project.data.title}
-            </h1>
-
-            <!-- Floating Action Buttons -->
-            <div class={`flex shrink-0 gap-2 ${project.data.image && project.data.hideCoverImage !== true ? 'self-end sm:self-auto pb-1' : ''}`}>
-              {project.data.repositoryUrl && (
-                <a
-                  href={project.data.repositoryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center px-2 py-2 text-sm text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-800 rounded-lg border border-primary-200 dark:border-primary-700 hover:bg-highlight-100 dark:hover:bg-highlight-800 hover:text-highlight-700 dark:hover:text-highlight-300 transition-all duration-200 hover:shadow-md"
-                  title="View Repository"
-                >
-                  <Icon name={getRepositoryIcon(project.data.repositoryUrl)} class="w-4 h-4" />
-                </a>
-              )}
-              {project.data.projectUrl && (
-                <a
-                  href={project.data.projectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3 py-2 text-sm bg-highlight-600 dark:bg-highlight-400 text-white dark:text-primary-950 border-highlight-600 dark:border-highlight-400 rounded-lg hover:opacity-90 transition-all duration-200"
-                  title="View Project"
-                >
-                  <span class="hidden sm:inline">View</span>
-                  <span class="sm:hidden">View</span>
-                  <Icon name="external-link" class="w-4 h-4" />
-                </a>
-              )}
-            </div>
-          </header>
-
-          <div class="card-meta flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-300 mb-6">
-              {isValidDate(project.data.date) && (
-                <time datetime={project.data.date.toISOString()} class="font-medium">
-                  <span class="hidden sm:inline">
-                    {formatDate(project.data.date)}
-                  </span>
-                  <span class="sm:hidden">
-                    {formatDateMobile(project.data.date)}
-                  </span>
-                </time>
-              )}
-
-              {isValidDate(project.data.date) && status && hasStatusStyling(status) && (
-                <>
-                  <span class="text-primary-300 dark:text-primary-600 hidden sm:inline">•</span>
-                  <span class="text-primary-300 dark:text-primary-600 sm:hidden">•</span>
-                </>
-              )}
-
-              {status && (
-                <span class={`px-2 py-1 rounded-full text-xs font-medium ${getStatusClasses(status)}`}>
-                  {getStatusDisplayText(status)}
-                </span>
-              )}
-
-          </div>
-
-          <!-- Categories -->
-          {projectsHaveCategories && project.data.categories && project.data.categories.length > 0 && (
-            <div class="flex flex-wrap gap-2 mb-8">
-              {project.data.categories.map((category: string) => (
-                <span
-                  class="tag-chip text-xs text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-800 px-2.5 py-1 rounded-full border border-primary-200 dark:border-primary-700"
-                >
-                  {category}
-                </span>
-              ))}
-            </div>
+  <article class="editorial project-detail pb-8">
+    <DetailHero entry={project} showImage={project.data.hideCoverImage !== true}>
+      <div class="card-meta flex flex-wrap items-center gap-x-3 gap-y-1">
+          {isValidDate(project.data.date) && (
+            <time datetime={project.data.date.toISOString()} class="font-medium">
+              <span class="hidden sm:inline">
+                {current ? new Intl.DateTimeFormat(format,{timeZone:'UTC',dateStyle:'medium'}).format(project.data.date) : formatDate(project.data.date)}
+              </span>
+              <span class="sm:hidden">
+                {current ? new Intl.DateTimeFormat(format,{timeZone:'UTC',dateStyle:'medium'}).format(project.data.date) : formatDateMobile(project.data.date)}
+              </span>
+            </time>
           )}
 
-          <!-- Article content -->
+          {isValidDate(project.data.date) && status && hasStatusStyling(status) && (
+            <>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+
+          {status && (
+            <span class={`px-2 py-1 rounded-full text-xs font-medium ${getStatusClasses(status)}`}>
+              {status==='completed'?ui.completed:status==='in-progress'?ui.progress:getStatusDisplayText(status)}
+            </span>
+          )}
+
+      </div>
+
+      <!-- Categories -->
+      {projectsHaveCategories && project.data.categories && project.data.categories.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {project.data.categories.map((category: string) => (
+            <span
+              class="post-topic"
+            >
+              {category==='videogames'?ui.videogames:category}
+            </span>
+          ))}
+        </div>
+      )}
+      <Fragment slot="actions">
+        {(project.data.repositoryUrl || project.data.projectUrl) && (
+          <div class="flex items-center gap-5">
+            {project.data.repositoryUrl && (
+              <a
+                href={project.data.repositoryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost" aria-label={ui.repository}
+                title={ui.repository}
+              >
+                <Icon name={getRepositoryIcon(project.data.repositoryUrl)} class="w-4 h-4" />
+              </a>
+            )}
+            {project.data.projectUrl && (
+              <a
+                href={project.data.projectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                title={ui.view}
+              >
+                {ui.view}
+              </a>
+            )}
+          </div>
+        )}
+      </Fragment>
+    </DetailHero>
+    <div class="detail-body mx-auto relative">
+      <div class="min-w-0">
+        <!-- Article content -->
           <div class="prose reading-column dark:prose-dark max-w-none" id="project-content">
             <Content />
           </div>
@@ -295,41 +213,11 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
 
           <!-- Project navigation -->
           {siteConfig.postOptions.postNavigation && (prevProject || nextProject) && (
-            <nav class="mt-8 pt-8 border-t border-primary-200 dark:border-primary-700">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {prevProject && (
-                  <div class="text-left">
-                    <a
-                      href={`/projects/${prevProject.id}`}
-                      class="group block p-4 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-highlight-300 dark:hover:border-highlight-600 transition-all duration-200 hover:shadow-md"
-                    >
-                      <h3 class="font-semibold text-primary-900 dark:text-primary-50 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors">
-                        {prevProject.data.title}
-                      </h3>
-                      <div class="flex justify-start mt-2">
-                        <Icon name="arrow-left" class="w-5 h-5 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500 dark:group-hover:text-highlight-400 transition-colors" />
-                      </div>
-                    </a>
-                  </div>
-                )}
-
-                {nextProject && (
-                  <div class={`text-right ${!prevProject ? 'md:col-start-2' : ''}`}>
-                    <a
-                      href={`/projects/${nextProject.id}`}
-                      class="group block p-4 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-highlight-300 dark:hover:border-highlight-600 transition-all duration-200 hover:shadow-md"
-                    >
-                      <h3 class="font-semibold text-primary-900 dark:text-primary-50 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors">
-                        {nextProject.data.title}
-                      </h3>
-                      <div class="flex justify-end mt-2">
-                        <Icon name="arrow-right" class="w-5 h-5 text-primary-500 dark:text-primary-400 group-hover:text-highlight-500 dark:group-hover:text-highlight-400 transition-colors" />
-                      </div>
-                    </a>
-                  </div>
-                )}
-              </div>
-            </nav>
+            <AdjacentNavigation
+              labels={{ prev: ui.prev, next: ui.next }}
+              previous={prevProject ? { href: href(`/projects/${prevProject.id}/`), title: prevProject.data.title } : undefined}
+              next={nextProject ? { href: href(`/projects/${nextProject.id}/`), title: nextProject.data.title } : undefined}
+            />
           )}
 
           <!-- Giscus Comments -->
@@ -344,7 +232,6 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
           )}
           </div>
         </div>
-      </article>
 
       <!-- Desktop TOC - floats to the right of the content container -->
       {shouldShowTOC && (
@@ -355,7 +242,7 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
         </div>
       )}
     </div>
-  </div>
+  </article>
 
   <Fragment slot="scripts">
     <script define:vars={{ posts: visiblePosts, commentsEnabled: siteConfig.postOptions.comments.enabled, postTitle: project.data.title, postSlug: project.id }}>

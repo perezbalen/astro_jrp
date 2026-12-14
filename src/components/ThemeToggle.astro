@@ -1,11 +1,13 @@
 ---
+import {context} from '@/utils/locales';
+const {ui}=await context(Astro.url.pathname);
 import Icon from './Icon.astro';
 ---
 <!-- Theme toggle component -->
 <button
   id="theme-toggle"
   class="p-2 text-primary-500 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-800 rounded-lg transition-colors duration-200"
-  aria-label="Toggle between light and dark theme"
+  aria-label={ui.mode}
 >
   <Icon name="sun" class="w-5 h-5 dark:hidden" />
   <Icon name="moon" class="w-5 h-5 hidden dark:block" />

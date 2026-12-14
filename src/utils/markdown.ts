@@ -236,6 +236,7 @@ function isDevelopmentMode(): boolean {
 
 // Check if a post should be shown in production
 export function shouldShowPost(post: Post, isDev: boolean | undefined = undefined): boolean {
+  if (('private' in post.data && post.data.private) || ('publish' in post.data && post.data.publish === false)) return false;
   const { draft, title, date } = post.data;
 
   // Always require title and date
@@ -265,6 +266,7 @@ export function shouldShowContent(
   item: { data: { title: string; draft?: boolean } },
   isDev: boolean | undefined = undefined
 ): boolean {
+  if (('private' in item.data && item.data.private) || ('publish' in item.data && item.data.publish === false)) return false;
   const { draft, title } = item.data;
 
   // Always require title

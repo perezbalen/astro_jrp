@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isSibling } from './i18n/site.mjs';
 
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -206,7 +207,8 @@ async function processMarkdownFile(filePath) {
     const content = await fs.readFile(filePath, 'utf-8');
     const { frontmatter, content: body } = parseFrontmatter(content);
     
-    if (!frontmatter || !frontmatter.aliases) {
+    if (!frontmatter || !frontmatter.aliases || String(frontmatter.draft)==='true' ||
+        String(frontmatter.private)==='true' || String(frontmatter.publish)==='false') {
       return false; // No aliases to process
     }
     
@@ -281,7 +283,7 @@ async function processDirectory(dirPath) {
         } catch (error) {
           // index.md doesn't exist in this folder, skip
         }
-      } else if (file.isFile() && file.name.endsWith('.md')) {
+      } else if (file.isFile() && file.name.endsWith('.md') && !isSibling(file.name)) {
         // Handle single-file content
         const filePath = path.join(dirPath, file.name);
         const result = await processMarkdownFile(filePath);

@@ -1,0 +1,23 @@
+{
+  "es": {
+    "voz": "Escriba en español latinoamericano con la naturalidad de un autor bogotano. Trate al lector de usted, con calidez y cercanía. Use verbos en tercera persona singular, imperativos como «pruebe» y posesivos como «su». Omita el pronombre «usted» cuando se sobreentienda. Evite el tuteo, el voseo y el tono burocrático. Conserve la primera persona del autor y respete el tratamiento propio de los diálogos y las citas.",
+    "terminos": [
+      {
+        "original": "puzzle",
+        "traduccion": "acertijo",
+        "contexto": "Como sustantivo común, también en diseño de videojuegos. En plural, puzzles se traduce como acertijos. Evite puzle y puzles."
+      },
+      {
+        "original": "Puzzle Blueprint",
+        "traduccion": "Puzzle Blueprint",
+        "contexto": "Nombre de la aplicación. Consérvelo intacto."
+      },
+      {
+        "original": "Puzzle Dependency Charts",
+        "traduccion": "Puzzle Dependency Charts",
+        "contexto": "Título del artículo de Ron Gilbert o nombre original del método. Como término genérico, use «diagrama de dependencias de un acertijo» o «diagrama de dependencias» si el contexto es claro."
+      }
+    ],
+    "cursiva": "Use cursiva para los extranjerismos crudos, incluidos los anglicismos sin adaptar, como bugs, staging o sound cue. Mantenga en redonda las palabras adaptadas, las siglas, las marcas y los nombres propios como Puzzle Blueprint y LucasArts. Respete el formato de las citas y los títulos. No introduzca marcas de formato en el texto."
+  }
+}

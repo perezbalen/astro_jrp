@@ -1,4 +1,5 @@
 ---
+import {context,defaultList,visible} from '@/utils/locales';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import { isValidDate } from '@/utils/markdown';
 import { siteConfig } from '@/config';
@@ -15,9 +16,11 @@ import { getBookCover } from '@/utils/book-cover';
 import { booksCatalog, bookUrl, compareBookPublication, getVisibleBooks } from '@/utils/books';
 
 // Get all posts and filter by visibility
-const allPosts = await getCollection('posts');
-const resourcesPage = await getEntry('special', 'posts');
-const latestBooks = (await getVisibleBooks()).sort(compareBookPublication).slice(0, 2);
+const {current,lang,local}=await context(Astro.url.pathname);
+const allPosts = await defaultList('posts',await getCollection('posts'),lang);
+const resourceNote=current?local.find(p=>p.base==='/posts/')?.entry:await getEntry('special','posts');
+const resourcesPage=resourceNote && visible(resourceNote)?resourceNote:undefined;
+const latestBooks = (await defaultList('books',await getVisibleBooks(),lang)).sort(compareBookPublication).slice(0, 2);
 const featuredBooks = await Promise.all(latestBooks.map(async book => ({
   book,
   cover: await getBookCover(book, 400),
@@ -51,7 +54,7 @@ const previewPosts = featuredPost
 let featuredProjects: any[] = [];
 let projectsHaveCategories = false;
 if (siteConfig.homeOptions.projects.enabled && siteConfig.optionalContentTypes.projects) {
-  const allProjects = await getCollection('projects');
+  const allProjects = await defaultList('projects',await getCollection('projects'),lang);
   const visibleProjects = allProjects.filter(project => shouldShowContent(project, isDev));
 
   // Check if any projects have categories
@@ -120,7 +123,8 @@ let HomeBlurbContent = null;
 
 if (siteConfig.homeOptions.blurb.placement !== 'none') {
   try {
-    homeBlurbContent = await getEntry('special', 'home');
+    homeBlurbContent = current?.entry ?? await getEntry('special', 'home');
+    if(homeBlurbContent && !visible(homeBlurbContent)) homeBlurbContent=null;
     if (homeBlurbContent) {
       const { Content } = await render(homeBlurbContent);
       HomeBlurbContent = Content;

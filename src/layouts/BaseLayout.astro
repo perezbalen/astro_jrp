@@ -1,4 +1,5 @@
 ---
+import { context } from '@/utils/locales';
 import { siteConfig, getFontFamily, getGoogleFontsUrl, shouldLoadLocalFonts, shouldLoadCdnFonts, getFontDisplay, getThemeDisplayName } from '@/config';
 import type { SEOData } from '@/types';
 import Header from '@/components/Header.astro';
@@ -11,11 +12,18 @@ import Lightbox from '@/components/Lightbox.astro';
 import ImageGalleryManager from '@/components/ImageGalleryManager.astro';
 import CategoryFilter from '@/components/CategoryFilter.astro';
 import '@/styles/global.css';
+import '@/styles/afterimage.css';
+import { customTheme as afterimage } from '@/themes/custom/afterimage';
+import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import interBold from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
 
 // Import local fonts if configured
+const loadLocalInter = shouldLoadLocalFonts() &&
+  (siteConfig.fonts.families.body === 'Inter' || siteConfig.fonts.families.heading === 'Inter');
+
 if (shouldLoadLocalFonts()) {
   // Import Inter font
-  if (siteConfig.fonts.families.body === 'Inter' || siteConfig.fonts.families.heading === 'Inter') {
+  if (loadLocalInter) {
     import('@fontsource/inter/300.css');
     import('@fontsource/inter/400.css');
     import('@fontsource/inter/500.css');
@@ -38,24 +46,36 @@ export interface Props {
   bodyClass?: string;
 }
 
-const { seoData, bodyClass = '' } = Astro.props;
+const { current, alternates, format,feeds } = await context(Astro.url.pathname);
+const { bodyClass = '' } = Astro.props;
+const seoData = current ? {...Astro.props.seoData,noIndex:Astro.props.seoData.noIndex || current.entry?.data.noIndex,canonical:new URL(current.path, siteConfig.site).href} : Astro.props.seoData;
 
 // Determine scrollbar class based on configuration
 const scrollbarClass = siteConfig.hideScrollBar ? '' : 'show-scrollbars';
 ---
 
 <!DOCTYPE html>
-<html lang={siteConfig.language} class={`scrollbar-hide ${scrollbarClass}`} data-theme-config={siteConfig.theme} data-custom-theme-file={siteConfig.customThemeFile} data-available-themes={JSON.stringify(siteConfig.availableThemes)} data-command-palette-enabled={siteConfig.commandPalette.enabled} data-command-palette-change-theme={siteConfig.commandPalette.quickActions.changeTheme} data-feature-button={siteConfig.featureButton} data-favicon-theme-adaptive={siteConfig.faviconThemeAdaptive}>
+<html data-locale={current?.lang} data-afterimage={JSON.stringify(afterimage)} lang={current ? format : siteConfig.language} class={`scrollbar-hide ${scrollbarClass}`} data-theme-config={siteConfig.theme} data-custom-theme-file={siteConfig.customThemeFile} data-available-themes={JSON.stringify(siteConfig.availableThemes)} data-command-palette-enabled={siteConfig.commandPalette.enabled} data-command-palette-change-theme={siteConfig.commandPalette.quickActions.changeTheme} data-feature-button={siteConfig.featureButton} data-favicon-theme-adaptive={siteConfig.faviconThemeAdaptive}>
 <head>
   <meta charset="UTF-8">
   {process.env.GITHUB_SHA && <meta name="site-revision" content={process.env.GITHUB_SHA} />}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {loadLocalInter && <>
+    <link rel="preload" href={interRegular} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={interBold} as="font" type="font/woff2" crossorigin="anonymous" />
+  </>}
 
   <!-- SEO Meta Tags -->
   <title>{seoData.title}</title>
   <meta name="description" content={seoData.description}>
   <link rel="canonical" href={seoData.canonical}>
+  {!seoData.noIndex && alternates.length>1 && alternates.filter(p=>!p.entry?.data.noIndex).map(p=><link rel="alternate" hreflang={p.lang} href={new URL(p.path,siteConfig.site).href} />)}
 
+  {current && feeds && <>
+  <link rel="alternate" type="application/rss+xml" href={`/${current.lang}/rss.xml`} />
+  <link rel="alternate" type="application/atom+xml" href={`/${current.lang}/feed.xml`} />
+  </>}
+  <meta property="og:locale" content={format.replace("-", "_")} />
   <!-- Robots meta tag -->
   {seoData.noIndex && (
     <meta name="robots" content="noindex, nofollow">
@@ -359,7 +379,7 @@ const scrollbarClass = siteConfig.hideScrollBar ? '' : 'show-scrollbars';
       // Handle dark/light mode
       const storedMode = localStorage.getItem('theme');
       const systemMode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const mode = storedMode || systemMode;
+      const mode = storedMode || (window.siteConfig.customThemeFile === 'afterimage' && window.siteConfig.theme === 'custom' ? 'dark' : systemMode);
 
       document.documentElement.classList.remove('light', 'dark');
       document.documentElement.classList.add(mode);
@@ -742,7 +762,9 @@ const scrollbarClass = siteConfig.hideScrollBar ? '' : 'show-scrollbars';
         // Try to load the custom theme
         try {
           // Import the custom theme dynamically
-          const customThemeModule = await import(`/src/themes/custom/${customThemeFile}.ts`);
+          const customThemeModule = customThemeFile === 'afterimage'
+            ? { customTheme: JSON.parse(document.documentElement.dataset.afterimage) }
+            : await import(`/src/themes/custom/${customThemeFile}.ts`);
 
           // Look for the theme export - try different possible export names
           let themeData = null;

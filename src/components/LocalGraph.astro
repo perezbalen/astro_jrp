@@ -1,4 +1,5 @@
 ---
+import {context} from '@/utils/locales';
 import type { Post } from '@/types';
 import { getCollection } from 'astro:content';
 import { shouldShowPost } from '@/utils/markdown';
@@ -16,7 +17,8 @@ export interface LocalGraphData {
 const { currentSlug } = Astro.props;
 
 // Get all posts for graph data
-const allPosts = await getCollection('posts');
+const {current,local}=await context(Astro.url.pathname);
+const allPosts=current?local.filter(p=>p.kind==='posts').map(p=>p.entry):await getCollection('posts');
 const isDev = import.meta.env.DEV;
 const visiblePosts = allPosts.filter(p => shouldShowPost(p, isDev));
 

@@ -3,6 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '@/config';
 import { shouldShowContent } from '@/utils/markdown';
+import { localizedPages } from '@/utils/locales';
+import LocalizedPage from '@/components/LocalizedPage.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -35,7 +37,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const specialPaths = specialPages
     .filter(page => {
       // Always exclude home and 404
-      if (['home', '404'].includes(page.id)) {
+      if (!shouldShowContent(page,isDev) || ['home', '404','posts'].includes(page.id)) {
         return false;
       }
 
@@ -56,11 +58,15 @@ export const getStaticPaths: GetStaticPaths = async () => {
       props: { page }
     }));
 
-  return [...pagePaths, ...specialPaths];
+  const localized = (await localizedPages()).filter(p=>!p.original).map(p=>({
+    params:{slug:decodeURIComponent(p.path.slice(1,-1))}, props:{page:p,localized:true}
+  }));
+  return [...pagePaths, ...specialPaths,...localized];
 };
 
 export interface Props {
   page: any;
+  localized?: boolean;
 }
 
 const { page } = Astro.props;
@@ -72,9 +78,9 @@ if (!page) {
 
 // Check if page should be visible (handles drafts in production)
 const isDev = import.meta.env.DEV;
-if (!shouldShowContent(page, isDev)) {
+if (!Astro.props.localized && !shouldShowContent(page, isDev)) {
   return Astro.redirect('/404');
 }
 ---
 
-<PageLayout page={page} />
+{Astro.props.localized ? <LocalizedPage page={page} /> : <PageLayout page={page} />}

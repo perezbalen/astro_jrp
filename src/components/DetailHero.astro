@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ImageWrapper from './ImageWrapper.astro';
+import { getOptimizedFormat } from '@/utils/images';
+
+interface Props {
+  entry: CollectionEntry<'posts' | 'postVersions' | 'projects' | 'projectVersions'>;
+  showImage: boolean;
+}
+
+const { entry, showImage } = Astro.props;
+const { image, imageAlt, title } = entry.data;
+const raw = Array.isArray(image) ? image[0] : image;
+const path = showImage && typeof raw === 'string' ? raw.replace(/^\[\[(.*)\]\]$/, '$1') : '';
+const external = /^https?:\/\//i.test(path);
+const folder = path.startsWith('attachments/') ? 'attachments' : entry.id;
+const src = external ? path : getOptimizedFormat(path.replace(/^(images|attachments)\//, ''));
+const kind = entry.collection === 'posts' || entry.collection === 'postVersions' ? 'post' : 'project';
+const assetCollection = kind === 'post' ? 'posts' : 'projects';
+---
+<header class="detail-hero">
+  {src && (
+    <div class="hero-art">
+      <ImageWrapper src={src} basePath={external ? '' : `/${assetCollection}/${folder}/`}
+        alt={imageAlt || `Featured image for ${kind}: ${title}`}
+        class="w-full h-full" position="50% 30%" loading="eager" fetchpriority="high"
+        widths={[640, 960, 1440, 1920]} sizes="100vw" />
+    </div>
+  )}
+  <div class="hero-copy">
+    <div class="hero-meta"><slot /></div>
+    <div class="hero-heading">
+      <h1>{title}{!/[.!?…]$/.test(title.trim()) && <span aria-hidden="true">.</span>}</h1>
+      <slot name="actions" />
+    </div>
+  </div>
+</header>

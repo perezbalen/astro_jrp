@@ -19,6 +19,8 @@ interface Props {
   decoding?: "async" | "sync" | "auto";
   fetchpriority?: "high" | "low" | "auto";
   densities?: number[];
+  widths?: number[];
+  sizes?: string;
 }
 
 const { 
@@ -156,7 +158,9 @@ const imageStyle = `object-position: ${position}`;
       loading={loading}
       decoding={decoding}
       fetchpriority={fetchpriority}
-      densities={densities}
+      {...(Astro.props.widths
+        ? { widths: Astro.props.widths, sizes: Astro.props.sizes ?? '100vw' }
+        : { densities })}
     />
   ) : isPublic ? (
     <img 

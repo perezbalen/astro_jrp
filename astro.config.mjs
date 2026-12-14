@@ -22,6 +22,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { siteConfig } from './src/config.ts';
 import swup from '@swup/astro';
+import {readFileSync,existsSync} from 'node:fs';
 import { fileURLToPath } from 'url';
 
 // Deployment platform configuration
@@ -64,12 +65,19 @@ image: {
   },
   integrations: [
     tailwind(),
-    sitemap(),
+    sitemap({
+      filter(url) {
+        const path=decodeURI(new URL(url).pathname);
+        if (/\/404(?:\.html|\/)$/.test(path)) return false;
+        const file=fileURLToPath(new URL('./dist'+path.replace(/\/?$/, '/')+'index.html',import.meta.url));
+        return existsSync(file) && !/<meta name="robots" content="[^"]*noindex/i.test(readFileSync(file,'utf8'));
+      },
+    }),
     mdx(),
     swup({
       theme: false,
       animationClass: 'transition-swup-',
-      containers: ['#swup-container'],
+      containers: ['#swup-container', '#language-switcher'],
       smoothScrolling: false,
       cache: true,
       preload: true, 

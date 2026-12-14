@@ -1,8 +1,20 @@
 #!/usr/bin/env node
 
-import { promises as fs } from 'fs';
+import { promises as fs, existsSync } from 'fs';
 import path from 'path';
 import sharp from 'sharp';
+import { mediaPolicy } from './i18n/media.mjs';
+
+const visibility = mediaPolicy();
+function mayCopy(source, target) {
+  const status = visibility(source);
+  if (status === 'blocked') {
+    for (const file of new Set([target, target.replace(/\.[^.]+$/, '.webp')])) {
+      if (existsSync(file)) throw Error('Review previously published private media: ' + file);
+    }
+  }
+  return status === 'public';
+}
 
 // Simple logging utility
 const isDev = process.env.NODE_ENV !== 'production';
@@ -46,12 +58,14 @@ async function findImageFiles(dir, relativePath = '') {
   const imageFiles = [];
   
   try {
+    if ((await fs.lstat(dir)).isSymbolicLink()) return [];
     const items = await fs.readdir(dir);
     
     for (const item of items) {
       const itemPath = path.join(dir, item);
       const itemRelativePath = path.join(relativePath, item);
-      const stat = await fs.stat(itemPath);
+      const stat = await fs.lstat(itemPath);
+      if (stat.isSymbolicLink()) continue;
       
       if (stat.isDirectory()) {
         // Recursively search subdirectories
@@ -66,7 +80,7 @@ async function findImageFiles(dir, relativePath = '') {
             const nameWithoutExt = i.replace(/\.(jpg|jpeg|png|gif|bmp|tiff|tif)$/i, '');
             return nameWithoutExt === originalName && /\.(jpg|jpeg|png|gif|bmp|tiff|tif)$/i.test(i);
           });
-          if (hasOriginal) {
+          if (hasOriginal && visibility(itemPath) === 'public') {
             // Skip WebP if we have the original - we'll generate it
             continue;
           }
@@ -80,7 +94,7 @@ async function findImageFiles(dir, relativePath = '') {
   } catch (error) {
     // Directory might not exist or be readable, continue
     if (error.code !== 'ENOENT') {
-      log.warn(`Warning: Could not read directory ${dir}:`, error.message);
+      throw error;
     }
   }
   
@@ -99,7 +113,8 @@ async function syncFolderBasedImages(contentType) {
     
     for (const item of items) {
       const itemPath = path.join(contentDir, item);
-      const stat = await fs.stat(itemPath);
+      const stat = await fs.lstat(itemPath);
+      if (stat.isSymbolicLink() || item === 'attachments') continue;
       
       // Check if it's a directory (folder-based content)
       if (stat.isDirectory()) {
@@ -118,6 +133,7 @@ async function syncFolderBasedImages(contentType) {
           }
           
           const targetPath = path.join(targetDir, targetRelativePath);
+          if (!mayCopy(imageFile.sourcePath, targetPath)) continue;
           const targetDirForFile = path.dirname(targetPath);
           
           // Ensure target directory exists
@@ -187,6 +203,7 @@ async function syncFolderBasedImages(contentType) {
     return { synced: totalSynced, skipped: totalSkipped };
   } catch (error) {
     log.error(`❌ Error syncing folder-based ${contentType} images:`, error);
+    if (error.code !== 'ENOENT') throw error;
     return { synced: 0, skipped: 0 };
   }
 }
@@ -223,6 +240,7 @@ async function syncImagesForConfig(config) {
 
     for (const imageFile of imageFiles) {
       const targetPath = path.join(config.target, imageFile.relativePath);
+      if (!mayCopy(imageFile.sourcePath, targetPath)) continue;
       const targetDirForFile = path.dirname(targetPath);
       
       // Ensure target directory exists (including subdirectories)

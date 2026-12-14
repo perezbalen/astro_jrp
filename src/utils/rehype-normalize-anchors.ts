@@ -73,7 +73,7 @@ export function rehypeNormalizeAnchors() {
           // Create slug from decoded/normalized text
           const anchorSlug = anchorText
             .toLowerCase()
-            .replace(/[^a-z0-9\s-]/g, "")
+            .replace(/[^\p{L}\p{M}\p{N}_\s-]/gu, "")
             .replace(/\s+/g, "-")
             .replace(/-+/g, "-")
             .replace(/^-+|-+$/g, "");

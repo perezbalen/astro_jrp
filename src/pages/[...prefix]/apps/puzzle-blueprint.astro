@@ -1,0 +1,38 @@
+---
+import template from '@/apps/puzzle-blueprint/editor.html?raw';
+import messages from '@/apps/puzzle-blueprint/copy.json';
+import { puzzleBlueprintPaths } from '@/apps/puzzle-blueprint/paths';
+import { siteConfig } from '@/config';
+
+export function getStaticPaths() {
+  return [
+    { params: { prefix: undefined }, props: { lang: 'en' } },
+    { params: { prefix: 'es' }, props: { lang: 'es' } },
+  ];
+}
+
+interface Props {
+  lang: 'en' | 'es';
+}
+
+const { lang } = Astro.props;
+const otherLang = lang === 'en' ? 'es' : 'en';
+const englishUrl = new URL(puzzleBlueprintPaths.en, siteConfig.site).href;
+const spanishUrl = new URL(puzzleBlueprintPaths.es, siteConfig.site).href;
+const values: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(messages).map(([key, [en, es]]) => [key, lang === 'en' ? en : es])),
+  htmlLang: lang,
+  canonical: lang === 'en' ? englishUrl : spanishUrl,
+  englishUrl,
+  spanishUrl,
+  otherLang,
+  otherPath: puzzleBlueprintPaths[otherLang],
+  otherCode: otherLang.toUpperCase(),
+  otherLabel: otherLang === 'en' ? 'English' : 'Español',
+};
+const html = template.replace(/{{(\w+)}}/g, (_, key: string) => {
+  if (!Object.hasOwn(values, key)) throw new Error('Missing Puzzle Blueprint text for ' + key);
+  return values[key];
+});
+---
+<Fragment set:html={html} />

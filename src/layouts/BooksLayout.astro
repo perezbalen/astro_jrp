@@ -1,4 +1,5 @@
 ---
+import {context} from '@/utils/locales';
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from '@/components/Icon.astro';
 import { siteConfig } from '@/config';
@@ -11,6 +12,7 @@ interface Props {
   book: CollectionEntry<'books'>;
 }
 
+const {ui,href}=await context(Astro.url.pathname);
 const { book } = Astro.props;
 const { title, description, authors, edition, amazonUrl } = book.data;
 const { Content } = await render(book);
@@ -34,12 +36,13 @@ if (cover?.width && cover.height) {
 
 <BaseLayout seoData={seoData}>
   <div class="px-4 pt-4 pb-12 sm:px-6 md:pt-8 lg:px-8">
-    <a href={booksCatalog.url} class="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-primary-200">
+    <a href={href(booksCatalog.url)} class="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-primary-200">
       <Icon name="arrow-left" size={16} />
-      {booksCatalog.title}
+      {ui[booksCatalog.url]}
     </a>
 
-    <article aria-labelledby="book-title">
+    {cover && <img class="atmosphere" src={cover.src} alt="" aria-hidden="true" />}
+    <article class="book-detail" aria-labelledby="book-title">
       <div class:list={[
         'grid gap-6 sm:items-center sm:gap-8 lg:gap-12',
         cover && 'sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]',
@@ -56,7 +59,7 @@ if (cover?.width && cover.height) {
           />
         )}
 
-        <header>
+        <header class="order-first">
           <h1 id="book-title" class="text-balance text-3xl font-semibold leading-tight tracking-tight text-primary-900 dark:text-primary-50 md:text-4xl">
             {title}
           </h1>
@@ -65,9 +68,9 @@ if (cover?.width && cover.height) {
           {amazonUrl && (
             <a
               href={amazonUrl}
-              class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary-900 px-4 py-2.5 text-sm font-semibold text-primary-50 transition-colors hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 dark:bg-primary-100 dark:text-primary-950 dark:hover:bg-primary-300 dark:focus-visible:outline-primary-200"
+              class="mt-6 inline-flex min-h-11 items-center gap-3 font-semibold"
             >
-              Comprar en Amazon
+              {ui.buy}
               <Icon name="external-link" size={16} />
             </a>
           )}

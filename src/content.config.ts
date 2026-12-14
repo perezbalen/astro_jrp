@@ -1,10 +1,27 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+import { config as locales } from '../scripts/i18n/site.mjs';
+
+const translation = {
+  lang: z.string().optional(),
+  sourceLang: z.string().optional(),
+  translationKey: z.string().optional(),
+  private: z.boolean().optional(),
+  publish: z.boolean().optional(),
+};
+const suffixes = Object.keys(locales.locales);
+// Use an extglob so Astro's file scan and dev watcher both exclude translations.
+const originals = [
+  '**/!(' + suffixes.map((locale) => '*.' + locale).join('|') + ').md',
+  '**/*.mdx',
+];
+
 // Define schema for blog posts
 const postsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+  loader: glob({ pattern: originals, base: './src/content/posts' }),
   schema: z.object({
+    ...translation,
     title: z.string().default('Untitled Post'),
     description: z.string().nullable().optional().default('No description provided'),
     date: z.coerce.date().default(() => new Date()),
@@ -34,8 +51,10 @@ const postsCollection = defineCollection({
 
 // Define schema for static pages
 const pagesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
+  loader: glob({ pattern: originals, base: './src/content/pages' }),
   schema: z.object({
+    ...translation,
+    intro: z.string().nullish(),
     contactEndpoint: z.string().nullable().optional(),
     title: z.string().default('Untitled Page'),
     description: z.string().nullable().optional().default('No description provided'),
@@ -68,6 +87,7 @@ const bookCategories = defineCollection({
 const booksCollection = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/books' }),
   schema: z.object({
+    ...translation,
     title: z.string().trim().min(1),
     description: z.string().nullish(),
     authors: z.string().nullish(),
@@ -88,8 +108,9 @@ const booksCollection = defineCollection({
 
 // Define schema for projects
 const projectsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  loader: glob({ pattern: originals, base: './src/content/projects' }),
   schema: z.object({
+    ...translation,
     title: z.string().default('Untitled Project'),
     description: z.string().nullable().optional().default('No description provided'),
     date: z.coerce.date().default(() => new Date()),
@@ -120,8 +141,9 @@ const projectsCollection = defineCollection({
 
 // Define schema for docs
 const docsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  loader: glob({ pattern: originals, base: './src/content/docs' }),
   schema: z.object({
+    ...translation,
     title: z.string().default('Untitled Documentation'),
     description: z.string().nullable().optional().default('No description provided'),
     category: z.string().nullable().optional().default('General'),
@@ -150,15 +172,32 @@ const docsCollection = defineCollection({
   }),
 });
 
+const homeLinkUrl = z.string().trim().regex(/^\/(?![\/\\])\S*$/, 'Use a local path such as /libros/').nullish();
+
 // Define schema for special home pages (homepage blurb, 404, projects index, docs index)
 const specialCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/special' }),
+  // Special notes share the same publication policy.
+  loader: glob({ pattern: originals, base: './src/content/special' }),
   schema: z.object({
+    ...translation,
+    draft: z.boolean().optional(),
     title: z.string().default('Untitled Page'),
     description: z.string().nullable().optional().default('No description provided'),
     hideTOC: z.boolean().optional(),
+    intro: z.string().nullish(),
     // Optional author homepage settings in special/home.md
     personalHome: z.boolean().optional(),
+    booksLinkText: z.string().trim().nullish(),
+    booksLinkUrl: homeLinkUrl,
+    gamesLinkText: z.string().trim().nullish(),
+    gamesLinkUrl: homeLinkUrl,
+    resourcesLinkText: z.string().trim().nullish(),
+    resourcesLinkUrl: homeLinkUrl,
+    booksSectionLinkText: z.string().trim().nullish(),
+    projectsSectionLinkText: z.string().trim().nullish(),
+    resourcesSectionLinkText: z.string().trim().nullish(),
+    bioLinkText: z.string().trim().nullish(),
+    contactLinkText: z.string().trim().nullish(),
     specialty: z.string().optional(),
     tagline: z.string().optional(),
     portrait: z.string().optional(),
@@ -178,8 +217,19 @@ const specialCollection = defineCollection({
   }),
 });
 
+// Reuse each source schema and keep companions out of starter indexes.
+function siblings(name: string) {
+  return glob({base: './src/content/' + name, pattern: suffixes.map(l =>
+    (name === 'books' ? '*/index.' : '**/*.') + l + '.md')});
+}
+
 // Export collections
 export const collections = {
+  postVersions: defineCollection({schema: postsCollection.schema, loader: siblings('posts')}),
+  pageVersions: defineCollection({schema: pagesCollection.schema, loader: siblings('pages')}),
+  bookVersions: defineCollection({schema: booksCollection.schema, loader: siblings('books')}),
+  projectVersions: defineCollection({schema: projectsCollection.schema, loader: siblings('projects')}),
+  specialVersions: defineCollection({schema: specialCollection.schema, loader: siblings('special')}),
   posts: postsCollection,
   pages: pagesCollection,
   books: booksCollection,

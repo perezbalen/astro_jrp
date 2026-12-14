@@ -1,4 +1,7 @@
 ---
+import {visible} from '@/utils/locales';
+import {topic} from '@/utils/locales';
+import {context,defaultList} from '@/utils/locales';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ThemeHome from '@/components/ThemeHome.astro';
@@ -8,24 +11,40 @@ import { getBookCover } from '@/utils/book-cover';
 import { bookUrl, getVisibleBooks } from '@/utils/books';
 import { shouldShowContent, shouldShowPost } from '@/utils/markdown';
 import { optimizeContentImagePath } from '@/utils/images';
-import PostCard from '@/components/PostCard.astro';
 
-const home = (await getEntry('special', 'home'))?.data;
+const {current,lang,href,ui}=await context(Astro.url.pathname);
+function menuLabel(url: string) {
+  const page = siteConfig.navigation.pages.find(item => item.url === url);
+  return current ? ui[url] ?? page?.title : page?.title ?? ui[url];
+}
+
+const sourceNote=await getEntry('special','home');
+const sourceHome=sourceNote && visible(sourceNote)?sourceNote.data:undefined;
+const home: typeof sourceHome = current?.entry?.data ?? sourceHome;
 const active = home?.personalHome;
+const invitations = [
+  { text: home?.booksLinkText, url: home?.booksLinkUrl },
+  { text: home?.gamesLinkText, url: home?.gamesLinkUrl },
+  { text: home?.resourcesLinkText, url: home?.resourcesLinkUrl },
+].filter(link => link.text && link.url);
 function select<T extends { id: string }>(entries: T[], ids?: string[] | null) {
   return [...new Set(ids)].flatMap(id => entries.filter(entry => entry.id === id));
 }
-const books = active ? await Promise.all(select(await getVisibleBooks(), home.featuredBooks)
+const books = active ? await Promise.all(select(await defaultList('books',await getVisibleBooks(),lang), home.featuredBooks)
   .map(async book => ({ book, cover: await getBookCover(book, 400) }))) : [];
+const bookCoverRatio = Math.max(0, ...books.flatMap(({ cover }) =>
+  cover?.width && cover.height ? [Number(cover.width) / Number(cover.height)] : [],
+)) || 2 / 3;
 const projects = active && siteConfig.optionalContentTypes.projects
-  ? select(await getCollection('projects'), home.featuredProjects)
+  ? select(await defaultList('projects',await getCollection('projects'),lang), home.featuredProjects)
     .filter(p => shouldShowContent(p, false) && p.data.status !== 'in-progress') : [];
-const posts = active ? (await getCollection('posts')).filter(p => shouldShowPost(p, false)) : [];
+const posts = active ? (await defaultList('posts',await getCollection('posts'),lang)).filter(p => shouldShowPost(p, false)) : [];
 const featuredPosts = select(posts, home?.featuredPosts).slice(0, 2);
 const tags = new Set(posts.flatMap(p => p.data.tags ?? []));
 const seo = generateHomeSEO(Astro.url.href);
 const portrait = home?.portrait && new URL(home.portrait, siteConfig.site).href;
 if (active) {
+  if (current && home.description) seo.description=home.description;
   seo.title = [home.title, home.specialty].filter(Boolean).join(' — ');
   if (portrait) seo.ogImage = { url: portrait, alt: home.title, width: 720, height: 814 };
 }
@@ -35,88 +54,100 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: home
 {!active ? <ThemeHome /> : (
 <BaseLayout seoData={seo}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
-  <article class="profile px-4 sm:px-7 text-primary-900 dark:text-primary-50">
-    <header class="grid items-center gap-6 md:grid-cols-[1fr_34%] md:gap-x-9">
+  <article class="profile text-primary-900 dark:text-primary-50">
+    <header class="opening">
       <div>
         <p class="text-sm font-semibold tracking-wide">{home.specialty}</p>
-        <h1 class="mt-2 text-[clamp(2rem,8vw,3.25rem)] font-semibold leading-tight tracking-tight">{home.title}</h1>
+        <h1 class="sr-only">{home.title || siteConfig.title}</h1>
       </div>
-      {home.portrait && <img src={home.portrait} alt={`Retrato de ${home.title}`} width="720" height="814" fetchpriority="high"
-        class="author-portrait w-40 justify-self-center sm:w-52 md:w-full md:col-start-2 md:row-start-1 md:row-span-2" />}
+
       <div>
-        <p class="font-serif text-3xl italic leading-tight text-balance">{home.tagline}</p>
+        <p class="statement">{home.tagline?.replace(/\.$/, '')}{home.tagline?.endsWith('.') && <span>.</span>}</p>
         <p class="copy">{home.description}</p>
-        <nav aria-label="Presentación" class="mt-6 flex flex-wrap items-center gap-5">
-          <a class="rounded-md px-4 py-3 bg-primary-900 !text-primary-50 dark:bg-primary-100 dark:!text-primary-900 hover:opacity-85" href="#obra"><span class="!text-primary-50 dark:!text-primary-900">Explora mi trabajo</span></a>
-          <a href="/about/">Sobre mí</a>
-        </nav>
+        {invitations.length > 0 && (
+          <nav aria-label={ui.explore} class="invitations mt-5">
+            {invitations.map(({ text, url }) => (
+              <a class="section-link" href={url && href(url)}>{text}</a>
+            ))}
+          </nav>
+        )}
       </div>
     </header>
     <div id="obra" class="scroll-mt-24">
-      <section>
-        <h2>{home.booksHeading}</h2>
-        <p class="copy">{home.booksIntro}</p>
-        <div class="mt-7 grid gap-6">
-          {books.map(({ book, cover }) => (
-            <a
-              class:list={[
-                'group grid items-start gap-4 rounded-lg border border-primary-200 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-800 sm:items-center sm:gap-6 sm:p-5',
-                cover && 'grid-cols-[5rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)]',
-              ]}
-              href={bookUrl(book.id)}
-              aria-labelledby={`home-book-${book.id}`}
-            >
-              {cover && <img src={cover.src} alt="" width={cover.width} height={cover.height} class="h-auto w-full rounded-sm" loading="lazy" decoding="async" />}
-              <div>
-                {book.data.category === 'colaboraciones' && <small>Colaboración editorial</small>}
-                <h3 id={`home-book-${book.id}`} class="group-hover:underline">{book.data.title}</h3>
-                <p class="mt-2 text-sm">{book.data.authors}</p>
-                <p class="copy hidden sm:block">{book.data.description}</p>
-              </div>
-            </a>
-          ))}
+      <section class:list={[books.length > 0 && 'showcase']}>
+        <div>
+          <small class="section-label">01 / {menuLabel('/libros/')}</small>
+          <h2>{home.booksHeading}</h2>
+          <p class="copy">{home.booksIntro}</p>
+          {home.booksSectionLinkText && <a class="section-link" href={href('/libros/')}>{home.booksSectionLinkText}</a>}
         </div>
-        <a href="/libros/">Explorar mis libros →</a>
-      </section>
-      {projects.length > 0 && <section>
-        <h2>{home.projectsHeading}</h2>
-        <p class="copy">{home.projectsIntro}</p>
-        <div class="mt-7 grid gap-6 sm:grid-cols-2">
-          {projects.map(({ id, data }) => (
-            <a
-              class="group flex flex-col overflow-hidden rounded-lg border border-primary-200 bg-primary-50 dark:border-primary-700 dark:bg-primary-800"
-              href={`/projects/${id}/`}
-              aria-labelledby={`home-project-${id}`}
-            >
-              {data.image && <img class="aspect-video w-full object-cover" src={optimizeContentImagePath(data.image, 'projects', id, id)} loading="lazy" decoding="async" alt="" />}
-              <div class="p-4 sm:p-5">
-                <h3 id={`home-project-${id}`} class="group-hover:underline">{data.title}</h3>
-                {data.description && <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-primary-700 dark:text-primary-300">{data.description}</p>}
-              </div>
-            </a>
-          ))}
-        </div>
-        <a href="/projects/">Explorar proyectos →</a>
-      </section>}
-      <section>
-        <h2>{home.resourcesHeading}</h2>
-        <p class="copy">{home.resourcesIntro}</p>
-        {featuredPosts.length > 0 && (
-          <div class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-            {featuredPosts.map(post => <PostCard post={post} context="posts" />)}
+        {books.length > 0 && (
+          <div class="book-covers" style={`--book-cover-ratio: ${bookCoverRatio}`}>
+            {books.map(({ book, cover }) => (
+              <a href={href(bookUrl(book.id))} aria-label={book.data.title}>
+                {cover && <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" />}
+                <div class:list={[cover && 'sr-only']}>
+                  {book.data.category === 'colaboraciones' && <small>{ui.collaboration}</small>}
+                  <h3>{book.data.title}</h3>
+                  <p>{book.data.authors}</p>
+                  <p>{book.data.description}</p>
+                </div>
+              </a>
+            ))}
           </div>
         )}
-        <nav aria-label="Temas de cine" class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-          {home.resourceTags?.filter(tag => tags.has(tag)).map(tag =>
-            <a class="capitalize" href={`/posts/tag/${encodeURIComponent(tag)}/`}>{tag}</a>)}
-        </nav>
-        <a href="/posts/">Explorar recursos para cineastas →</a>
+      </section>
+      {projects.length > 0 && <section class="showcase">
+        <div>
+          <small class="section-label">02 / {menuLabel('/projects/')}</small>
+          <h2>{home.projectsHeading}</h2>
+          <p class="copy">{home.projectsIntro}</p>
+          {home.projectsSectionLinkText && <a class="section-link" href={href('/projects/')}>{home.projectsSectionLinkText}</a>}
+        </div>
+        <div class="featured-links">
+          {projects.map(({ id, data }) => (
+            <a href={href(`/projects/${id}/`)}>
+              {data.image && (
+                <img src={optimizeContentImagePath(data.image, 'projects', id, id)} loading="lazy" decoding="async" alt="" />
+              )}
+              <h3>{data.title}</h3>
+              {data.description && <p class="sr-only">{data.description}</p>}
+            </a>
+          ))}
+        </div>
+      </section>}
+      <section class:list={[featuredPosts.length > 0 && 'showcase']}>
+        <div>
+          <small class="section-label">{projects.length ? '03' : '02'} / {menuLabel('/posts/')}</small>
+          <h2>{home.resourcesHeading}</h2>
+          <p class="copy">{home.resourcesIntro}</p>
+          <nav aria-label={ui.topics} class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+            {home.resourceTags?.filter(tag => tags.has(tag)).map(tag =>
+              <a class="capitalize" href={href(`/posts/tag/${encodeURIComponent(tag)}/`)}>{topic(tag,lang)}</a>)}
+          </nav>
+          {home.resourcesSectionLinkText && <a class="section-link" href={href('/posts/')}>{home.resourcesSectionLinkText}</a>}
+        </div>
+        {featuredPosts.length > 0 && (
+          <div class="featured-links">
+            {featuredPosts.map(({id, data}) => (
+              <a href={href(`/posts/${id}/`)}>
+                {data.image && (
+                  <img src={optimizeContentImagePath(data.image, 'posts', id, id)} loading="lazy" decoding="async" alt="" />
+                )}
+                <h3>{data.title}</h3>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
       <section>
-        <h2>Sobre mí</h2>
+        {home.portrait && <img src={home.portrait} alt={`${ui.portrait} ${home.title}`} width="720" height="814" loading="lazy"
+          class="author-portrait" />}
+        <small class="section-label">{projects.length ? '04' : '03'} / {menuLabel('/about/')}</small>
+        <h2>{ui['/about/']}</h2>
         <p class="copy">{home.bio}</p>
-        <a href="/about/">Conoce mi trayectoria →</a>
-        <a href="/contact/">Contacto →</a>
+        {home.bioLinkText && <a class="section-link" href={href('/about/')}>{home.bioLinkText}</a>}
+        {home.contactLinkText && <a class="section-link" href={href('/contact/')}>{home.contactLinkText}</a>}
       </section>
     </div>
   </article>
@@ -128,7 +159,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: home
   h2 { @apply font-serif text-4xl sm:text-5xl tracking-tight; }
   h3 { @apply text-lg sm:text-2xl font-semibold leading-tight tracking-tight; }
   .copy { @apply mt-4 max-w-prose leading-relaxed text-primary-700 dark:text-primary-300; }
-  section > a { @apply mt-6 mr-5 inline-block; }
-  section > a, nav a:not(:first-child), section nav a { @apply font-medium underline underline-offset-4 hover:text-highlight-700 dark:hover:text-highlight-300; }
+
+  section nav a { @apply font-medium underline underline-offset-4 hover:text-highlight-700 dark:hover:text-highlight-300; }
   a:focus-visible { @apply outline outline-2 outline-offset-4 outline-highlight-700 dark:outline-highlight-300; }
 </style>

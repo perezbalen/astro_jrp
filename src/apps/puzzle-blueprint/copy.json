@@ -1,0 +1,458 @@
+{
+  "paletteTitle": [
+    "Toggle node palette",
+    "Mostrar u ocultar la paleta de nodos"
+  ],
+  "graphName": [
+    "Graph name",
+    "Nombre del grafo"
+  ],
+  "graphNameHelp": [
+    "Graph name and default export filename",
+    "Nombre del grafo y del archivo al exportar"
+  ],
+  "newTitle": [
+    "New graph",
+    "Crear un grafo"
+  ],
+  "saveTitle": [
+    "Save graph as JSON",
+    "Guardar el grafo como JSON"
+  ],
+  "loadTitle": [
+    "Import JSON",
+    "Importar JSON"
+  ],
+  "undo": [
+    "Undo",
+    "Deshacer"
+  ],
+  "redo": [
+    "Redo",
+    "Rehacer"
+  ],
+  "layoutTitle": [
+    "Auto-layout dependency chart",
+    "Organizar automáticamente el diagrama"
+  ],
+  "zoomOut": [
+    "Zoom out",
+    "Alejar"
+  ],
+  "zoomIn": [
+    "Zoom in",
+    "Acercar"
+  ],
+  "fit": [
+    "Fit graph",
+    "Ajustar el grafo a la vista"
+  ],
+  "inspectorTitle": [
+    "Toggle inspector",
+    "Mostrar u ocultar el inspector"
+  ],
+  "input": [
+    "Input",
+    "Entrada"
+  ],
+  "output": [
+    "Output",
+    "Salida"
+  ],
+  "subtitle": [
+    "Adventure dependency editor",
+    "Editor de dependencias para aventuras gráficas"
+  ],
+  "newButton": [
+    "New",
+    "Nuevo"
+  ],
+  "saveButton": [
+    "Save",
+    "Guardar"
+  ],
+  "loadButton": [
+    "Load",
+    "Abrir"
+  ],
+  "layoutAuto": [
+    "Auto ",
+    ""
+  ],
+  "layoutButton": [
+    "Layout",
+    "Organizar"
+  ],
+  "palette": [
+    "Node Palette",
+    "Paleta de nodos"
+  ],
+  "paletteHelp": [
+    "Tap a type to place it in the center of the canvas. Start a connection from either pin, then tap the opposite pin on another node.",
+    "Seleccione un tipo para colocarlo en el centro del lienzo. Inicie la conexión desde cualquiera de los conectores y luego toque el conector opuesto de otro nodo."
+  ],
+  "canvasHelp": [
+    "Drag empty space to select • Space + drag or middle-drag to pan • Touch drag to pan • Start connections from either pin",
+    "Arrastre sobre el lienzo vacío para seleccionar • Mantenga pulsada la barra espaciadora o el botón central y arrastre para desplazar la vista • En una pantalla táctil, deslice para desplazar la vista • Inicie la conexión desde cualquier conector"
+  ],
+  "inspector": [
+    "Inspector",
+    "Inspector"
+  ],
+  "inspectorEmpty": [
+    "Select a node or connection.",
+    "Seleccione un nodo o una conexión."
+  ],
+  "saveHeading": [
+    "Save graph",
+    "Guardar grafo"
+  ],
+  "saveHelp": [
+    "Name the JSON file. The graph name above stays embedded inside the file.",
+    "Póngale un nombre al archivo JSON. El nombre del grafo que aparece arriba se conserva dentro del archivo."
+  ],
+  "filename": [
+    "File name",
+    "Nombre del archivo"
+  ],
+  "cancel": [
+    "Cancel",
+    "Cancelar"
+  ],
+  "saveJson": [
+    "Save JSON",
+    "Guardar JSON"
+  ],
+  "connectionHeading": [
+    "Connection type",
+    "Tipo de conexión"
+  ],
+  "connectionHelp": [
+    "Choose how the source node relates to the target node.",
+    "Elija la relación entre el nodo de origen y el nodo de destino."
+  ],
+  "selectionHelp": [
+    "Drag any selected node header to move the whole group. Shift-click adds or removes individual nodes.",
+    "Arrastre el encabezado de cualquier nodo seleccionado para mover todo el grupo. Mantenga Mayús al hacer clic para añadir o quitar nodos."
+  ],
+  "deleteSelected": [
+    "Delete selected nodes",
+    "Eliminar nodos seleccionados"
+  ],
+  "type": [
+    "Type",
+    "Tipo"
+  ],
+  "title": [
+    "Title",
+    "Título"
+  ],
+  "notes": [
+    "Notes / logic",
+    "Notas y lógica"
+  ],
+  "status": [
+    "Status",
+    "Estado"
+  ],
+  "workingOption": [
+    "Working",
+    "En curso"
+  ],
+  "solvedOption": [
+    "Solved / validated",
+    "Resuelto o validado"
+  ],
+  "blockedOption": [
+    "Blocked / unresolved",
+    "Bloqueado o sin resolver"
+  ],
+  "duplicate": [
+    "Duplicate",
+    "Duplicar"
+  ],
+  "delete": [
+    "Delete",
+    "Eliminar"
+  ],
+  "relation": [
+    "Relation",
+    "Relación"
+  ],
+  "deleteConnection": [
+    "Delete connection",
+    "Eliminar conexión"
+  ],
+  "goal": [
+    "Goal",
+    "Objetivo"
+  ],
+  "goalHelp": [
+    "Major objective / chapter goal",
+    "Objetivo principal o del capítulo"
+  ],
+  "puzzle": [
+    "Puzzle",
+    "Acertijo"
+  ],
+  "puzzleHelp": [
+    "A problem the player must solve",
+    "Problema que debe resolver el jugador"
+  ],
+  "gate": [
+    "Gate",
+    "Barrera"
+  ],
+  "gateHelp": [
+    "Access restriction or blocking state",
+    "Restricción de acceso o estado que impide avanzar"
+  ],
+  "item": [
+    "Item",
+    "Objeto"
+  ],
+  "itemHelp": [
+    "Inventory object or usable prop",
+    "Objeto del inventario o elemento utilizable"
+  ],
+  "clue": [
+    "Clue",
+    "Pista"
+  ],
+  "clueHelp": [
+    "Information that enables inference",
+    "Información que permite deducir algo"
+  ],
+  "character": [
+    "Character",
+    "Personaje"
+  ],
+  "characterHelp": [
+    "NPC or conversational dependency",
+    "Personaje no jugable o dependencia de diálogo"
+  ],
+  "location": [
+    "Location",
+    "Lugar"
+  ],
+  "locationHelp": [
+    "Place the player must reach/use",
+    "Lugar al que debe llegar el jugador o que debe usar"
+  ],
+  "state": [
+    "State",
+    "Estado"
+  ],
+  "stateHelp": [
+    "World flag or changed condition",
+    "Condición del mundo o cambio en su estado"
+  ],
+  "and": [
+    "AND",
+    "Y"
+  ],
+  "andHelp": [
+    "Every child dependency must be satisfied",
+    "Deben cumplirse todas las dependencias"
+  ],
+  "or": [
+    "OR",
+    "O"
+  ],
+  "orHelp": [
+    "Any one child branch can satisfy this dependency",
+    "Basta con completar una de las ramas"
+  ],
+  "requires": [
+    "Requires",
+    "Requiere"
+  ],
+  "requiresHelp": [
+    "Source cannot be completed until target is satisfied.",
+    "Para completar el nodo de origen, primero hay que cumplir el de destino."
+  ],
+  "unlocks": [
+    "Unlocks",
+    "Desbloquea"
+  ],
+  "unlocksHelp": [
+    "Source opens or enables target.",
+    "El nodo de origen abre o habilita el de destino."
+  ],
+  "gives": [
+    "Gives",
+    "Entrega"
+  ],
+  "givesHelp": [
+    "Source provides target.",
+    "El nodo de origen proporciona el de destino."
+  ],
+  "reveals": [
+    "Reveals",
+    "Revela"
+  ],
+  "revealsHelp": [
+    "Source makes target known or understandable.",
+    "El nodo de origen permite conocer o entender el de destino."
+  ],
+  "uses": [
+    "Uses",
+    "Usa"
+  ],
+  "usesHelp": [
+    "Source consumes or applies target.",
+    "El nodo de origen consume o utiliza el de destino."
+  ],
+  "blocks": [
+    "Blocks",
+    "Bloquea"
+  ],
+  "blocksHelp": [
+    "Source prevents access to target.",
+    "El nodo de origen impide acceder al de destino."
+  ],
+  "chooseInput": [
+    "Choose an input pin",
+    "Elija un conector de entrada"
+  ],
+  "chooseOutput": [
+    "Choose an output pin",
+    "Elija un conector de salida"
+  ],
+  "cancelled": [
+    "Connection cancelled",
+    "Conexión cancelada"
+  ],
+  "copy": [
+    " copy",
+    " (copia)"
+  ],
+  "layoutDone": [
+    "Auto-layout applied",
+    "Se organizó el diagrama"
+  ],
+  "newConfirm": [
+    "Create a new graph? Your current graph is already autosaved locally.",
+    "¿Crear un grafo nuevo? El grafo actual ya se guardó en este navegador."
+  ],
+  "loadError": [
+    "Could not load this graph file.",
+    "No se pudo abrir el archivo del grafo."
+  ],
+  "untitled": [
+    "Untitled Puzzle Graph",
+    "Grafo de acertijos sin título"
+  ],
+  "solved": [
+    "Solved",
+    "Resuelto"
+  ],
+  "blocked": [
+    "Blocked",
+    "Bloqueado"
+  ],
+  "working": [
+    "Working",
+    "En curso"
+  ],
+  "example": [
+    "The Entrance to Atlantis",
+    "La entrada a la Atlántida"
+  ],
+  "enterAtlantis": [
+    "Enter Atlantis",
+    "Entrar en la Atlántida"
+  ],
+  "enterAtlantisHelp": [
+    "Indiana Jones must open the ancient entrance and continue into Atlantis.",
+    "Indiana Jones debe abrir la antigua entrada y adentrarse en la Atlántida."
+  ],
+  "openEntrance": [
+    "Atlantean entrance is open",
+    "La entrada a la Atlántida está abierta"
+  ],
+  "openEntranceHelp": [
+    "The sealed entrance opens after the stone mechanism is configured correctly.",
+    "La entrada sellada se abre al configurar correctamente el mecanismo de piedra."
+  ],
+  "configureDisks": [
+    "Configure the stone-disk mechanism",
+    "Configurar el mecanismo de discos de piedra"
+  ],
+  "configureDisksHelp": [
+    "Place the three stone disks on the spindle and rotate them to the entrance alignment.",
+    "Coloque los tres discos de piedra sobre el eje y gírelos hasta alinearlos para abrir la entrada."
+  ],
+  "allConditions": [
+    "All entrance conditions are met",
+    "Se cumplen todas las condiciones de entrada"
+  ],
+  "allConditionsHelp": [
+    "The mechanism needs all three disks plus the information required to align them.",
+    "El mecanismo requiere los tres discos y la información para alinearlos."
+  ],
+  "sunstone": [
+    "Sunstone",
+    "Piedra del Sol"
+  ],
+  "sunstoneHelp": [
+    "The first engraved stone disk used by the Atlantean mechanism.",
+    "El primer disco grabado que utiliza el mecanismo de la Atlántida."
+  ],
+  "moonstone": [
+    "Moonstone",
+    "Piedra de la Luna"
+  ],
+  "moonstoneHelp": [
+    "The second engraved disk, aligned in relation to the Sunstone.",
+    "El segundo disco grabado, que se alinea con la Piedra del Sol."
+  ],
+  "worldstone": [
+    "Worldstone",
+    "Piedra del Mundo"
+  ],
+  "worldstoneHelp": [
+    "The third engraved disk required to approach Atlantis itself.",
+    "El tercer disco grabado, necesario para llegar a la Atlántida."
+  ],
+  "dialogue": [
+    "Plato's Lost Dialogue",
+    "El diálogo perdido de Platón"
+  ],
+  "dialogueHelp": [
+    "The text explains how the symbols on the Sunstone, Moonstone, and Worldstone relate.",
+    "El texto explica cómo se relacionan los símbolos de las piedras del Sol, la Luna y el Mundo."
+  ],
+  "contrary": [
+    "The final entrance uses a contrary alignment",
+    "La entrada final exige invertir la alineación"
+  ],
+  "contraryHelp": [
+    "The final instruction changes how the earlier disk alignment must be applied at Atlantis.",
+    "La última instrucción cambia la forma de aplicar en la Atlántida la alineación anterior de los discos."
+  ],
+  "nodeTitle": [
+    "New ${TYPES[type].name}",
+    "${TYPES[type].name} (nuevo nodo)"
+  ],
+  "nodeCreated": [
+    "${TYPES[type].name} node created",
+    "Se creó un nodo de tipo ${TYPES[type].name}"
+  ],
+  "nodesDeleted": [
+    "${ids.size} nodes deleted",
+    "Nodos eliminados: ${ids.size}"
+  ],
+  "nodesSelected": [
+    "${selectedNodeIds.size} nodes selected",
+    "Nodos seleccionados: ${selectedNodeIds.size}"
+  ],
+  "saved": [
+    "Saved ${base}.json",
+    "Se guardó ${base}.json"
+  ],
+  "loaded": [
+    "Loaded ${state.title}",
+    "Se abrió ${state.title}"
+  ]
+}

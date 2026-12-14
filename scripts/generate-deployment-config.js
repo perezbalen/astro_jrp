@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {isSibling} from './i18n/site.mjs';
+import {read as readNote} from './i18n/markdown.mjs';
 
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -169,7 +171,9 @@ function getContentUrl(filePath, isPost = false) {
 async function processMarkdownFile(filePath, isPost = false) {
   try {
     const content = await fs.readFile(filePath, 'utf-8');
-    const { frontmatter } = parseFrontmatter(content);
+    if(isSibling(filePath)) return [];
+    const {data:frontmatter}=readNote(content);
+    if(frontmatter.draft || frontmatter.private || frontmatter.publish===false) return [];
     
     if (!frontmatter || !frontmatter.aliases) {
       return []; // No redirects to process

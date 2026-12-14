@@ -1,4 +1,7 @@
 ---
+import SectionIntro from '@/components/SectionIntro.astro';
+import {defaultList} from '@/utils/locales';
+import {visible,context} from '@/utils/locales';
 import { getCollection, getEntry, render } from 'astro:content';
 import { siteConfig } from '@/config';
 import { generatePostsListSEO } from '@/utils/seo';
@@ -29,7 +32,8 @@ if (!siteConfig.optionalContentTypes.projects) {
 }
 
 // Get all projects
-const allProjects = await getCollection('projects');
+const {current,lang,ui}=await context(Astro.url.pathname);
+const allProjects = await defaultList('projects',await getCollection('projects'),lang);
 const isDev = import.meta.env.DEV;
 
 // Filter and sort projects (newest first)
@@ -50,7 +54,8 @@ let projectsPageContent = null;
 let ProjectsPageContent = null;
 
 try {
-  projectsPageContent = await getEntry('special', 'projects');
+  projectsPageContent = current ? current.entry : await getEntry('special', 'projects');
+  if(projectsPageContent && !visible(projectsPageContent)) projectsPageContent=null;
   if (projectsPageContent) {
     const { Content } = await render(projectsPageContent);
     ProjectsPageContent = Content;
@@ -61,8 +66,9 @@ try {
 
 // Generate SEO data
 const seoData = generatePostsListSEO(import.meta.env.SITE || '', undefined);
-seoData.title = projectsPageContent?.data.title ? `${projectsPageContent.data.title} | ${siteConfig.title}` : `Projects | ${siteConfig.title}`;
-seoData.description = projectsPageContent?.data.description || `Browse all projects on ${siteConfig.title}`;
+seoData.canonical = new URL(Astro.url.pathname,siteConfig.site).href;
+seoData.title = projectsPageContent?.data.title ? `${projectsPageContent.data.title} | ${siteConfig.title}` : `${ui['/projects/']} | ${siteConfig.title}`;
+seoData.description = projectsPageContent?.data.description || ui['/projects/'];
 seoData.noIndex = (projectsPageContent?.data as any)?.noIndex || false;
 ---
 
@@ -70,13 +76,11 @@ seoData.noIndex = (projectsPageContent?.data as any)?.noIndex || false;
   <PageLayout page={fallbackPage as any} />
 ) : (
 <BaseLayout seoData={seoData}>
-  <div class="pt-4 pb-8 md:py-8 relative">
+  <div class="pb-8 relative">
     <div class="mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-12" style={`max-width: ${siteConfig.layout.contentWidth}`}>
       <!-- Page header -->
-      <header class="mb-6 md:mb-8">
-        <h1 class="text-3xl sm:text-4xl leading-tight tracking-tight font-semibold text-primary-900 dark:text-primary-50 mb-3">
-          Videojuegos
-        </h1>
+      <SectionIntro title={ui['/projects/']} intro={projectsPageContent?.data.intro} />
+      <div class="collection-tools">
         {ProjectsPageContent ? (
           <div class="prose prose-sm dark:prose-dark max-w-none">
             <ProjectsPageContent />
@@ -86,7 +90,7 @@ seoData.noIndex = (projectsPageContent?.data as any)?.noIndex || false;
             A collection of my work and side projects
           </p>
         )}
-      </header>
+      </div>
 
       <div class="relative">
         <!-- Main content -->
@@ -94,7 +98,7 @@ seoData.noIndex = (projectsPageContent?.data as any)?.noIndex || false;
           {visibleProjects.length > 0 ? (
             <>
               <!-- Projects grid -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 justify-items-center md:justify-items-stretch">
+              <div class="project-list mb-12">
             {visibleProjects.map((project, index) => (
               <ProjectCard
                 project={project}

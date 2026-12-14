@@ -1,7 +1,8 @@
 ---
+import {context,visible} from '@/utils/locales';
 import type { Post, LinkedMention } from '@/types';
 import { findLinkedMentions } from '@/utils/internallinks';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getFeature, siteConfig } from '@/config';
 import Icon from './Icon.astro';
 
@@ -13,8 +14,9 @@ const { currentSlug } = Astro.props;
 const isCompact = (siteConfig.postOptions.linkedMentions as any).linkedMentionsCompact;
 
 // Get all posts and pages to find linked mentions
-const posts = await getCollection('posts');
-const pages = await getCollection('pages');
+const {current,local,ui,href}=await context(Astro.url.pathname);
+const posts:CollectionEntry<'posts'>[]=current?local.filter(p=>p.kind==='posts').map(p=>p.entry):(await getCollection('posts')).filter(visible);
+const pages:CollectionEntry<'pages'>[]=current?local.filter(p=>p.kind==='pages').map(p=>p.entry):(await getCollection('pages')).filter(visible);
 const linkedMentions = findLinkedMentions(posts as any[], currentSlug, posts as any[], pages as any[]);
 
 
@@ -283,7 +285,7 @@ function processExcerptLinks(text: string, targetSlug: string): string {
       <div class="flex items-center">
         <Icon name="link-2" class="w-5 h-5 mr-2" />
         <div class="text-base font-semibold text-primary-900 dark:text-primary-50">
-          Linked Mentions
+          {ui.mentions}
           <span class="ml-2 text-sm font-normal text-primary-500 dark:text-primary-400">
             ({linkedMentions.length})
           </span>
@@ -304,7 +306,7 @@ function processExcerptLinks(text: string, targetSlug: string): string {
         <div class="space-y-2">
           {linkedMentions.filter(mention => mention !== null).map(mention => (
             <a
-              href={`/posts/${mention.slug}`}
+              href={href(`/posts/${mention.slug}/`)}
               class="group flex items-center justify-between p-3 bg-primary-50 dark:bg-primary-800/30 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors block"
             >
               <span class="text-primary-900 dark:text-primary-50 group-hover:text-highlight-600 dark:group-hover:text-highlight-400 transition-colors font-medium">
@@ -320,7 +322,7 @@ function processExcerptLinks(text: string, targetSlug: string): string {
             <article class="p-4 bg-primary-50 dark:bg-primary-800/30 rounded-lg border border-primary-200 dark:border-primary-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors">
               <div class="font-medium text-primary-900 dark:text-primary-50 mb-2">
                 <a
-                  href={`/posts/${mention.slug}`}
+                  href={href(`/posts/${mention.slug}/`)}
                   class="hover:text-highlight-600 dark:hover:text-highlight-400 transition-colors"
                 >
                   {mention.title}

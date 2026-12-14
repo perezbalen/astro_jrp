@@ -1,9 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{htmlLang}}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <title>Puzzle Blueprint</title>
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{englishUrl}}">
+<link rel="alternate" hreflang="es" href="{{spanishUrl}}">
 <meta name="puzzle-blueprint-version" content="1.6-relation-preview-cleanup" />
 <style>
 :root{
@@ -29,6 +32,7 @@ linear-gradient(135deg,rgba(71,160,255,.25),transparent 58%),#121d2c;position:re
 .brand b{font-size:15px;letter-spacing:.2px}.brand span{font-size:11px;color:var(--muted);display:block}
 .toolbar{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .toolbar::-webkit-scrollbar{display:none}
+#language-switcher{flex:none;text-decoration:none;color:inherit}
 .btn{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid #29384e;border-radius:7px;background:#121b28;cursor:pointer;white-space:nowrap;transition:transform .11s ease,background .12s ease,border-color .12s ease,box-shadow .12s ease}
 .btn:active{transform:scale(.96)}
 .btn:hover{background:#172336;border-color:#385071}.btn.primary{background:#15345a;border-color:#2c6ba8}.btn.danger{color:#ff9aa5}
@@ -151,33 +155,34 @@ background-position:var(--grid-x,0px) var(--grid-y,0px);cursor:crosshair}
 <body>
 <div class="app" id="app">
   <header class="topbar">
-    <div class="brand"><div class="logo"></div><div><b>Puzzle Blueprint</b><span>Adventure dependency editor</span></div></div>
+    <div class="brand"><div class="logo"></div><div><b>Puzzle Blueprint</b><span>{{subtitle}}</span></div></div>
+    <a class="btn" id="language-switcher" href="{{otherPath}}" hreflang="{{otherLang}}" lang="{{otherLang}}" aria-label="{{otherLabel}}">{{otherCode}}</a>
     <div class="toolbar">
-      <button class="btn iconbtn panel-on" id="paletteBtn" title="Toggle node palette" aria-pressed="true">＋</button>
-      <input class="graph-name" id="graphName" type="text" maxlength="120" value="" placeholder="Graph name" aria-label="Graph name" title="Graph name and default export filename">
-      <button class="btn" id="newBtn" title="New graph">New</button>
-      <button class="btn" id="saveBtn" title="Save graph as JSON">Save</button>
-      <button class="btn" id="loadBtn" title="Import JSON">Load</button>
+      <button class="btn iconbtn panel-on" id="paletteBtn" title="{{paletteTitle}}" aria-pressed="true">＋</button>
+      <input class="graph-name" id="graphName" type="text" maxlength="120" value="" placeholder="{{graphName}}" aria-label="{{graphName}}" title="{{graphNameHelp}}">
+      <button class="btn" id="newBtn" title="{{newTitle}}">{{newButton}}</button>
+      <button class="btn" id="saveBtn" title="{{saveTitle}}">{{saveButton}}</button>
+      <button class="btn" id="loadBtn" title="{{loadTitle}}">{{loadButton}}</button>
       <div class="sep"></div>
-      <button class="btn iconbtn" id="undoBtn" title="Undo">↶</button>
-      <button class="btn iconbtn" id="redoBtn" title="Redo">↷</button>
-      <button class="btn" id="layoutBtn" title="Auto-layout dependency chart"><span class="desktop-label">Auto </span>Layout</button>
+      <button class="btn iconbtn" id="undoBtn" title="{{undo}}">↶</button>
+      <button class="btn iconbtn" id="redoBtn" title="{{redo}}">↷</button>
+      <button class="btn" id="layoutBtn" title="{{layoutTitle}}"><span class="desktop-label">{{layoutAuto}}</span>{{layoutButton}}</button>
       <div class="sep"></div>
-      <button class="btn iconbtn" id="zoomOutBtn" title="Zoom out">−</button>
+      <button class="btn iconbtn" id="zoomOutBtn" title="{{zoomOut}}">−</button>
       <span class="zoomread" id="zoomRead">100%</span>
-      <button class="btn iconbtn" id="zoomInBtn" title="Zoom in">＋</button>
-      <button class="btn iconbtn" id="fitBtn" title="Fit graph">⌗</button>
+      <button class="btn iconbtn" id="zoomInBtn" title="{{zoomIn}}">＋</button>
+      <button class="btn iconbtn" id="fitBtn" title="{{fit}}">⌗</button>
       <div class="sep"></div>
       <button class="btn" id="svgBtn">SVG</button>
       <button class="btn" id="pngBtn">PNG</button>
       <div class="spacer"></div>
-      <button class="btn iconbtn panel-on" id="inspectorBtn" title="Toggle inspector" aria-pressed="true">☷</button>
+      <button class="btn iconbtn panel-on" id="inspectorBtn" title="{{inspectorTitle}}" aria-pressed="true">☷</button>
     </div>
   </header>
 
   <aside class="palette" id="palette">
-    <div class="panel-title"><h2>Node Palette</h2><button class="btn iconbtn drawer-close" id="closePalette">×</button></div>
-    <div class="palette-help">Tap a type to place it in the center of the canvas. Start a connection from either pin, then tap the opposite pin on another node.</div>
+    <div class="panel-title"><h2>{{palette}}</h2><button class="btn iconbtn drawer-close" id="closePalette">×</button></div>
+    <div class="palette-help">{{paletteHelp}}</div>
     <div id="paletteList"></div>
   </aside>
 
@@ -198,13 +203,13 @@ background-position:var(--grid-x,0px) var(--grid-y,0px);cursor:crosshair}
       </div>
     </div>
     <div class="marquee-box" id="marqueeBox"></div>
-    <div class="context-tip">Drag empty space to select • Space + drag or middle-drag to pan • Touch drag to pan • Start connections from either pin</div>
+    <div class="context-tip">{{canvasHelp}}</div>
     <button class="mobile-fab" id="fab">＋</button>
   </main>
 
   <aside class="inspector" id="inspector">
-    <div class="panel-title"><h2>Inspector</h2><button class="btn iconbtn drawer-close" id="closeInspector">×</button></div>
-    <div id="inspectorContent" class="inspector-empty">Select a node or connection.</div>
+    <div class="panel-title"><h2>{{inspector}}</h2><button class="btn iconbtn drawer-close" id="closeInspector">×</button></div>
+    <div id="inspectorContent" class="inspector-empty">{{inspectorEmpty}}</div>
   </aside>
 </div>
 
@@ -214,17 +219,17 @@ background-position:var(--grid-x,0px) var(--grid-y,0px);cursor:crosshair}
 
 <div class="modal" id="saveModal">
   <div class="modal-card">
-    <h3>Save graph</h3>
-    <p>Name the JSON file. The graph name above stays embedded inside the file.</p>
-    <div class="field"><label>File name</label><input id="saveFileName" type="text" maxlength="140" autocomplete="off"></div>
-    <div class="inspector-actions"><button class="btn" id="cancelSaveBtn">Cancel</button><button class="btn primary" id="confirmSaveBtn">Save JSON</button></div>
+    <h3>{{saveHeading}}</h3>
+    <p>{{saveHelp}}</p>
+    <div class="field"><label>{{filename}}</label><input id="saveFileName" type="text" maxlength="140" autocomplete="off"></div>
+    <div class="inspector-actions"><button class="btn" id="cancelSaveBtn">{{cancel}}</button><button class="btn primary" id="confirmSaveBtn">{{saveJson}}</button></div>
   </div>
 </div>
 
 <div class="modal" id="relationModal">
   <div class="modal-card">
-    <h3>Connection type</h3>
-    <p>Choose how the source node relates to the target node.</p>
+    <h3>{{connectionHeading}}</h3>
+    <p>{{connectionHelp}}</p>
     <div class="relation-grid" id="relationGrid"></div>
   </div>
 </div>
@@ -232,24 +237,24 @@ background-position:var(--grid-x,0px) var(--grid-y,0px);cursor:crosshair}
 <script>
 (() => {
 const TYPES = {
-  goal:{name:"Goal", color:"#2869a8", desc:"Major objective / chapter goal"},
-  puzzle:{name:"Puzzle", color:"#5d4aa8", desc:"A problem the player must solve"},
-  gate:{name:"Gate", color:"#a84350", desc:"Access restriction or blocking state"},
-  item:{name:"Item", color:"#a87526", desc:"Inventory object or usable prop"},
-  clue:{name:"Clue", color:"#287b83", desc:"Information that enables inference"},
-  character:{name:"Character", color:"#7a428e", desc:"NPC or conversational dependency"},
-  location:{name:"Location", color:"#377d55", desc:"Place the player must reach/use"},
-  state:{name:"State", color:"#536579", desc:"World flag or changed condition"},
-  and:{name:"AND", color:"#42637f", desc:"Every child dependency must be satisfied"},
-  or:{name:"OR", color:"#28758f", desc:"Any one child branch can satisfy this dependency"}
+  goal:{name:"{{goal}}", color:"#2869a8", desc:"{{goalHelp}}"},
+  puzzle:{name:"{{puzzle}}", color:"#5d4aa8", desc:"{{puzzleHelp}}"},
+  gate:{name:"{{gate}}", color:"#a84350", desc:"{{gateHelp}}"},
+  item:{name:"{{item}}", color:"#a87526", desc:"{{itemHelp}}"},
+  clue:{name:"{{clue}}", color:"#287b83", desc:"{{clueHelp}}"},
+  character:{name:"{{character}}", color:"#7a428e", desc:"{{characterHelp}}"},
+  location:{name:"{{location}}", color:"#377d55", desc:"{{locationHelp}}"},
+  state:{name:"{{state}}", color:"#536579", desc:"{{stateHelp}}"},
+  and:{name:"{{and}}", color:"#42637f", desc:"{{andHelp}}"},
+  or:{name:"{{or}}", color:"#28758f", desc:"{{orHelp}}"}
 };
 const RELATIONS = {
-  requires:{name:"Requires", help:"Source cannot be completed until target is satisfied."},
-  unlocks:{name:"Unlocks", help:"Source opens or enables target."},
-  gives:{name:"Gives", help:"Source provides target."},
-  reveals:{name:"Reveals", help:"Source makes target known or understandable."},
-  uses:{name:"Uses", help:"Source consumes or applies target."},
-  blocks:{name:"Blocks", help:"Source prevents access to target."}
+  requires:{name:"{{requires}}", help:"{{requiresHelp}}"},
+  unlocks:{name:"{{unlocks}}", help:"{{unlocksHelp}}"},
+  gives:{name:"{{gives}}", help:"{{givesHelp}}"},
+  reveals:{name:"{{reveals}}", help:"{{revealsHelp}}"},
+  uses:{name:"{{uses}}", help:"{{usesHelp}}"},
+  blocks:{name:"{{blocks}}", help:"{{blocksHelp}}"}
 };
 
 const els = {
@@ -266,17 +271,17 @@ const els = {
 
 let state = {
   version:1,
-  title:"The Entrance to Atlantis",
+  title:"{{example}}",
   nodes:[
-    {id:"n_goal",type:"goal",title:"Enter Atlantis",notes:"Indiana Jones must open the ancient entrance and continue into Atlantis.",x:960,y:180,status:"wip"},
-    {id:"n_access",type:"gate",title:"Atlantean entrance is open",notes:"The sealed entrance opens after the stone mechanism is configured correctly.",x:960,y:410,status:"blocked"},
-    {id:"n_disks",type:"puzzle",title:"Configure the stone-disk mechanism",notes:"Place the three stone disks on the spindle and rotate them to the entrance alignment.",x:960,y:640,status:"wip"},
-    {id:"n_and",type:"and",title:"All entrance conditions are met",notes:"The mechanism needs all three disks plus the information required to align them.",x:960,y:860,status:"wip"},
-    {id:"n_sunstone",type:"item",title:"Sunstone",notes:"The first engraved stone disk used by the Atlantean mechanism.",x:300,y:1080,status:"wip"},
-    {id:"n_moonstone",type:"item",title:"Moonstone",notes:"The second engraved disk, aligned in relation to the Sunstone.",x:580,y:1080,status:"wip"},
-    {id:"n_worldstone",type:"item",title:"Worldstone",notes:"The third engraved disk required to approach Atlantis itself.",x:860,y:1080,status:"wip"},
-    {id:"n_dialogue",type:"clue",title:"Plato's Lost Dialogue",notes:"The text explains how the symbols on the Sunstone, Moonstone, and Worldstone relate.",x:1140,y:1080,status:"wip"},
-    {id:"n_contrary",type:"clue",title:"The final entrance uses a contrary alignment",notes:"The final instruction changes how the earlier disk alignment must be applied at Atlantis.",x:1420,y:1080,status:"wip"}
+    {id:"n_goal",type:"goal",title:"{{enterAtlantis}}",notes:"{{enterAtlantisHelp}}",x:960,y:180,status:"wip"},
+    {id:"n_access",type:"gate",title:"{{openEntrance}}",notes:"{{openEntranceHelp}}",x:960,y:410,status:"blocked"},
+    {id:"n_disks",type:"puzzle",title:"{{configureDisks}}",notes:"{{configureDisksHelp}}",x:960,y:640,status:"wip"},
+    {id:"n_and",type:"and",title:"{{allConditions}}",notes:"{{allConditionsHelp}}",x:960,y:860,status:"wip"},
+    {id:"n_sunstone",type:"item",title:"{{sunstone}}",notes:"{{sunstoneHelp}}",x:300,y:1080,status:"wip"},
+    {id:"n_moonstone",type:"item",title:"{{moonstone}}",notes:"{{moonstoneHelp}}",x:580,y:1080,status:"wip"},
+    {id:"n_worldstone",type:"item",title:"{{worldstone}}",notes:"{{worldstoneHelp}}",x:860,y:1080,status:"wip"},
+    {id:"n_dialogue",type:"clue",title:"{{dialogue}}",notes:"{{dialogueHelp}}",x:1140,y:1080,status:"wip"},
+    {id:"n_contrary",type:"clue",title:"{{contrary}}",notes:"{{contraryHelp}}",x:1420,y:1080,status:"wip"}
   ],
   edges:[
     {id:"e1",from:"n_goal",to:"n_access",relation:"requires"},
@@ -327,13 +332,19 @@ function toast(msg){
   els.toast.textContent=msg; els.toast.classList.add("show");
   clearTimeout(els.toast._t); els.toast._t=setTimeout(()=>els.toast.classList.remove("show"),1500);
 }
-function persist(){
-  clearTimeout(saveTimer); saveTimer=setTimeout(()=>{
-    localStorage.setItem("puzzleBlueprint.graph", JSON.stringify(state));
-    localStorage.setItem("puzzleBlueprint.view", JSON.stringify(view));
-    localStorage.setItem("puzzleBlueprint.ui", JSON.stringify(uiPrefs));
-  },150);
+function savePendingChanges(){
+  if(saveTimer===null)return;
+  clearTimeout(saveTimer);
+  saveTimer=null;
+  localStorage.setItem("puzzleBlueprint.graph", JSON.stringify(state));
+  localStorage.setItem("puzzleBlueprint.view", JSON.stringify(view));
+  localStorage.setItem("puzzleBlueprint.ui", JSON.stringify(uiPrefs));
 }
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(savePendingChanges,150);
+}
+window.addEventListener("pagehide",savePendingChanges);
 function restore(){
   try{
     const s=localStorage.getItem("puzzleBlueprint.graph");
@@ -508,7 +519,7 @@ function addNode(type){
   const n={
     id:uid("n"),
     type,
-    title:`New ${TYPES[type].name}`,
+    title:`{{nodeTitle}}`,
     notes:"",
     x:c.x-115,
     y:c.y-55,
@@ -525,7 +536,7 @@ function addNode(type){
   pulseAt(n.x+115,n.y+63);
   setTimeout(()=>{spawningNodeId=null;renderNodes();},220);
   persist();
-  toast(`${TYPES[type].name} node created`);
+  toast(`{{nodeCreated}}`);
 }
 function deleteSelected(){
   if(selected.kind==="node"&&selectedNodeIds.size){
@@ -537,7 +548,7 @@ function deleteSelected(){
     }
     state.nodes=state.nodes.filter(n=>!ids.has(n.id));
     state.edges=state.edges.filter(e=>!ids.has(e.from)&&!ids.has(e.to));
-    selectedNodeIds.clear();selected={kind:null,id:null};haptic(12);render();persist();toast(`${ids.size} nodes deleted`);return;
+    selectedNodeIds.clear();selected={kind:null,id:null};haptic(12);render();persist();toast(`{{nodesDeleted}}`);return;
   }
   if(selected.kind==="edge"&&selected.id){snapshot();state.edges=state.edges.filter(e=>e.id!==selected.id);haptic(7);selected={kind:null,id:null};render();persist()}
 }
@@ -545,7 +556,7 @@ function duplicateNode(){
   if(selected.kind!=="node"||selectedNodeIds.size!==1)return;
   const id=[...selectedNodeIds][0],n=state.nodes.find(x=>x.id===id); if(!n)return;
   snapshot();
-  const cp={...clone(n),id:uid("n"),x:n.x+32,y:n.y+32,title:n.title+" copy"};
+  const cp={...clone(n),id:uid("n"),x:n.x+32,y:n.y+32,title:n.title+"{{copy}}"};
   state.nodes.push(cp); selectedNodeIds=new Set([cp.id]);selected={kind:"node",id:cp.id}; render(); persist();
 }
 function select(kind,id,options={}){
@@ -586,8 +597,8 @@ function renderNodes(){
     el.dataset.id=n.id; el.style.left=n.x+"px"; el.style.top=n.y+"px"; el.style.setProperty("--node-color",t.color);
     const shortNotes=n.notes?escapeHtml(n.notes):"No notes";
     el.innerHTML=`
-      <div class="pin in ${connecting&&connecting.nodeId===n.id&&connecting.pin==="in"?"armed":""}" data-pin="in" title="Input"></div>
-      <div class="pin out ${connecting&&connecting.nodeId===n.id&&connecting.pin==="out"?"armed":""}" data-pin="out" title="Output"></div>
+      <div class="pin in ${connecting&&connecting.nodeId===n.id&&connecting.pin==="in"?"armed":""}" data-pin="in" title="{{input}}"></div>
+      <div class="pin out ${connecting&&connecting.nodeId===n.id&&connecting.pin==="out"?"armed":""}" data-pin="out" title="{{output}}"></div>
       <div class="node-head">${iconFor(n.type)}<span>${escapeHtml(t.name)}</span><span class="kind">${escapeHtml(n.type)}</span></div>
       <div class="node-body"><div class="node-title">${escapeHtml(n.title)}</div><div class="node-notes">${shortNotes}</div></div>
       <div class="node-footer"><span>ID ${n.id.slice(-5)}</span><span class="node-status"><i class="status-dot ${n.status||"wip"}"></i>${labelStatus(n.status)}</span></div>`;
@@ -616,14 +627,14 @@ function renderSelection(){
 function handlePinTap(nodeId,pin){
   if(!connecting){
     connecting={nodeId,pin};livePointer=null;magnetTarget=null;renderNodes();haptic(5);
-    toast(pin==="out" ? "Choose an input pin" : "Choose an output pin");return;
+    toast(pin==="out" ? "{{chooseInput}}" : "{{chooseOutput}}");return;
   }
   if(connecting.nodeId===nodeId&&connecting.pin===pin){
-    connecting=null;livePointer=null;magnetTarget=null;renderNodes();renderLiveWire();toast("Connection cancelled");return;
+    connecting=null;livePointer=null;magnetTarget=null;renderNodes();renderLiveWire();toast("{{cancelled}}");return;
   }
   if(connecting.pin===pin){
     connecting={nodeId,pin};livePointer=null;magnetTarget=null;renderNodes();haptic(5);
-    toast(pin==="out" ? "Choose an input pin" : "Choose an output pin");return;
+    toast(pin==="out" ? "{{chooseInput}}" : "{{chooseOutput}}");return;
   }
   if(connecting.pin==="out"&&pin==="in"){
     if(connecting.nodeId===nodeId)return;pendingConnection={from:connecting.nodeId,to:nodeId};
@@ -681,7 +692,7 @@ function finishConnection(relation){
 function renderInspector(){
   if(selected.kind==="node"&&selectedNodeIds.size>1){
     els.inspectorContent.className="";
-    els.inspectorContent.innerHTML=`<div class="multi-summary"><strong>${selectedNodeIds.size} nodes selected</strong><p>Drag any selected node header to move the whole group. Shift-click adds or removes individual nodes.</p><button class="btn danger" id="delMulti" style="width:100%;justify-content:center">Delete selected nodes</button></div>`;
+    els.inspectorContent.innerHTML=`<div class="multi-summary"><strong>{{nodesSelected}}</strong><p>{{selectionHelp}}</p><button class="btn danger" id="delMulti" style="width:100%;justify-content:center">{{deleteSelected}}</button></div>`;
     document.getElementById("delMulti").onclick=deleteSelected;
     return;
   }
@@ -689,15 +700,15 @@ function renderInspector(){
     const n=state.nodes.find(x=>x.id===selected.id); if(!n){emptyInspector();return}
     els.inspectorContent.className="";
     els.inspectorContent.innerHTML=`
-      <div class="field"><label>Type</label><select id="iType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${k===n.type?"selected":""}>${t.name}</option>`).join("")}</select></div>
-      <div class="field"><label>Title</label><input id="iTitle" value="${attr(n.title)}"></div>
-      <div class="field"><label>Notes / logic</label><textarea id="iNotes">${escapeHtml(n.notes||"")}</textarea></div>
-      <div class="field"><label>Status</label><select id="iStatus">
-        <option value="wip" ${n.status==="wip"?"selected":""}>Working</option>
-        <option value="solved" ${n.status==="solved"?"selected":""}>Solved / validated</option>
-        <option value="blocked" ${n.status==="blocked"?"selected":""}>Blocked / unresolved</option>
+      <div class="field"><label>{{type}}</label><select id="iType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${k===n.type?"selected":""}>${t.name}</option>`).join("")}</select></div>
+      <div class="field"><label>{{title}}</label><input id="iTitle" value="${attr(n.title)}"></div>
+      <div class="field"><label>{{notes}}</label><textarea id="iNotes">${escapeHtml(n.notes||"")}</textarea></div>
+      <div class="field"><label>{{status}}</label><select id="iStatus">
+        <option value="wip" ${n.status==="wip"?"selected":""}>{{workingOption}}</option>
+        <option value="solved" ${n.status==="solved"?"selected":""}>{{solvedOption}}</option>
+        <option value="blocked" ${n.status==="blocked"?"selected":""}>{{blockedOption}}</option>
       </select></div>
-      <div class="inspector-actions"><button class="btn" id="dupNode">Duplicate</button><button class="btn danger" id="delNode">Delete</button></div>`;
+      <div class="inspector-actions"><button class="btn" id="dupNode">{{duplicate}}</button><button class="btn danger" id="delNode">{{delete}}</button></div>`;
     bindInspectorNode(n);
   }else if(selected.kind==="edge"){
     const e=state.edges.find(x=>x.id===selected.id); if(!e){emptyInspector();return}
@@ -706,8 +717,8 @@ function renderInspector(){
     els.inspectorContent.innerHTML=`
       <div class="edge-card">
         <div class="edge-route">${escapeHtml(a?.title||"?")} → ${escapeHtml(b?.title||"?")}</div>
-        <div class="field"><label>Relation</label><select id="iRelation">${Object.entries(RELATIONS).map(([k,r])=>`<option value="${k}" ${k===e.relation?"selected":""}>${r.name}</option>`).join("")}</select></div>
-        <button class="btn danger" id="delEdge" style="width:100%;justify-content:center">Delete connection</button>
+        <div class="field"><label>{{relation}}</label><select id="iRelation">${Object.entries(RELATIONS).map(([k,r])=>`<option value="${k}" ${k===e.relation?"selected":""}>${r.name}</option>`).join("")}</select></div>
+        <button class="btn danger" id="delEdge" style="width:100%;justify-content:center">{{deleteConnection}}</button>
       </div>`;
     document.getElementById("iRelation").onchange=ev=>{snapshot();e.relation=ev.target.value;renderEdges();persist()};
     document.getElementById("delEdge").onclick=deleteSelected;
@@ -871,25 +882,25 @@ function autoLayout(){
     nodes.sort((a,b)=>a.x-b.x); const l=Number(ls),gap=50,total=nodes.length*230+(nodes.length-1)*gap,start=700-total/2+500;
     nodes.forEach((n,i)=>{n.x=start+i*(230+gap);n.y=120+l*230});
   });
-  render();fitGraph();persist();toast("Auto-layout applied");
+  render();fitGraph();persist();toast("{{layoutDone}}");
 }
 function newGraph(){
-  if(!confirm("Create a new graph? Your current graph is already autosaved locally."))return;
-  snapshot();state={version:1,title:"Untitled Puzzle Graph",nodes:[],edges:[]};selected={kind:null,id:null};selectedNodeIds.clear();render();persist();requestAnimationFrame(()=>{els.graphName.focus();els.graphName.select()});
+  if(!confirm("{{newConfirm}}"))return;
+  snapshot();state={version:1,title:"{{untitled}}",nodes:[],edges:[]};selected={kind:null,id:null};selectedNodeIds.clear();render();persist();requestAnimationFrame(()=>{els.graphName.focus();els.graphName.select()});
 }
 function saveJson(fileBase){
   const base=normalizedFileBase(fileBase||state.title||"puzzle-graph");
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   download(blob,base+".json");
   closeSaveDialog();
-  toast(`Saved ${base}.json`);
+  toast(`{{saved}}`);
 }
 function loadJson(file){
   const rd=new FileReader();rd.onload=()=>{try{
     const data=JSON.parse(rd.result); if(!data.nodes||!data.edges)throw new Error("Invalid graph");
-    if(!data.title)data.title=file.name.replace(/\.json$/i,"")||"Untitled Puzzle Graph";
-    snapshot();state=data;selected={kind:null,id:null};selectedNodeIds.clear();render();fitGraph();persist();toast(`Loaded ${state.title}`);
-  }catch(err){alert("Could not load this graph file.");}};rd.readAsText(file);
+    if(!data.title)data.title=file.name.replace(/\.json$/i,"")||"{{untitled}}";
+    snapshot();state=data;selected={kind:null,id:null};selectedNodeIds.clear();render();fitGraph();persist();toast(`{{loaded}}`);
+  }catch(err){alert("{{loadError}}");}};rd.readAsText(file);
 }
 function graphBounds(){
   if(!state.nodes.length)return{x:0,y:0,w:800,h:500};
@@ -955,7 +966,7 @@ function iconFor(t){
   };
   return `<span class="node-icon">${icons[t]||icons.puzzle}</span>`;
 }
-function labelStatus(s){return s==="solved"?"Solved":s==="blocked"?"Blocked":"Working"}
+function labelStatus(s){return s==="solved"?"{{solved}}":s==="blocked"?"{{blocked}}":"{{working}}"}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
 function attr(s){return escapeHtml(s).replace(/`/g,"&#096;")}
@@ -982,7 +993,7 @@ bindTap(document.getElementById("closePalette"),()=>{if(innerWidth<=900)els.pale
 bindTap(document.getElementById("closeInspector"),()=>{if(innerWidth<=900)els.inspector.classList.remove("open");else{uiPrefs.inspectorVisible=false;syncPanels();persist()}});
 els.graphName.addEventListener("focus",()=>{els.graphName.dataset.before=state.title||""});
 els.graphName.addEventListener("input",()=>{state.title=els.graphName.value;persist()});
-els.graphName.addEventListener("change",()=>{state.title=els.graphName.value.trim()||"Untitled Puzzle Graph";els.graphName.value=state.title;persist()});
+els.graphName.addEventListener("change",()=>{state.title=els.graphName.value.trim()||"{{untitled}}";els.graphName.value=state.title;persist()});
 document.getElementById("cancelSaveBtn").onclick=closeSaveDialog;
 document.getElementById("confirmSaveBtn").onclick=()=>saveJson(els.saveFileName.value);
 els.saveFileName.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveJson(els.saveFileName.value)}else if(e.key==="Escape"){e.preventDefault();closeSaveDialog()}});
@@ -1001,7 +1012,7 @@ els.relationModal.addEventListener("click",e=>{
 window.addEventListener("keydown",e=>{
   const tag=document.activeElement?.tagName;if(["INPUT","TEXTAREA","SELECT"].includes(tag))return;
   if(e.code==="Space"){spaceDown=true;if(document.activeElement===els.canvas){e.preventDefault();els.canvas.classList.add("is-panning")}return}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&document.activeElement===els.canvas){e.preventDefault();applyNodeSelection(state.nodes.map(n=>n.id));renderInspector();toast(`${selectedNodeIds.size} nodes selected`)}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&document.activeElement===els.canvas){e.preventDefault();applyNodeSelection(state.nodes.map(n=>n.id));renderInspector();toast(`{{nodesSelected}}`)}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo()}
   else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();deleteSelected()}

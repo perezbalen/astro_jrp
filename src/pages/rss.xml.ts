@@ -1,3 +1,4 @@
+import {context,defaultList} from '@/utils/locales';
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import { siteConfig } from "../config";
@@ -47,7 +48,8 @@ function normalizeSiteUrl(url: string): string {
 
 export async function GET() {
   // Get all posts
-  const posts = await getCollection("posts");
+  const {href}=await context('/');
+  const posts = await defaultList('posts',await getCollection("posts"));
 
   // Filter and sort posts based on environment (in dev, show all including drafts)
   const isDev = import.meta.env.DEV;
@@ -63,7 +65,7 @@ export async function GET() {
     description: siteConfig.description,
     site: siteUrl,
     items: sortedPosts.map((post) => {
-      const postUrl = `${siteUrl}posts/${(post as any).id}/`;
+      const postUrl = new URL(href(`/posts/${post.id}/`),siteUrl).href;
 
       return {
         title: post.data.title,

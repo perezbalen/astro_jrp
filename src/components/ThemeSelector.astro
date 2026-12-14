@@ -1,4 +1,6 @@
 ---
+import {context as localeContext} from '@/utils/locales';
+const {ui}=await localeContext(Astro.url.pathname);
 import { siteConfig, getThemeDisplayName } from '../config';
 import Icon from './Icon.astro';
 ---
@@ -22,12 +24,12 @@ import Icon from './Icon.astro';
       <!-- Header -->
       <div class="flex items-center justify-between p-4 border-b border-primary-200 dark:border-primary-700">
         <h2 id="theme-selector-title" class="text-lg font-semibold text-primary-900 dark:text-primary-50">
-          Choose Theme
+          {ui.choose}
         </h2>
         <button 
           id="theme-selector-close"
           class="p-1 text-primary-500 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-200 transition-colors"
-          aria-label="Close theme selector"
+          aria-label={ui.closeTheme}
         >
           <Icon name="x" class="w-5 h-5" />
         </button>

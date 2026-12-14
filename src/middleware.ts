@@ -1,3 +1,5 @@
+import {context as localeContext} from './utils/locales';
+import {localizeLinks} from './utils/localizedLinks';
 import type { MiddlewareHandler } from 'astro';
 
 /**
@@ -16,5 +18,14 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
     );
   }
   
+  if(response.headers.get('content-type')?.includes('text/html') && response.body){
+    const {current}=await localeContext(context.url.pathname);
+    if(current){
+      const html=await localizeLinks(await response.text(),current);
+      const headers=new Headers(response.headers);
+      headers.delete('content-length');
+      return new Response(html,{status:response.status,headers});
+    }
+  }
   return response;
 };

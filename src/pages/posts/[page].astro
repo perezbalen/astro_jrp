@@ -1,4 +1,8 @@
 ---
+import {context as archiveContext} from '@/utils/locales';
+const {ui,lang,feeds}=await archiveContext(Astro.url.pathname);
+import SectionIntro from '@/components/SectionIntro.astro';
+import {defaultList,visible} from '@/utils/locales';
 import type { GetStaticPaths } from 'astro';
 import { getEntry, getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '@/config';
@@ -12,7 +16,7 @@ import Icon from '@/components/Icon.astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   // Get all posts
-  const allPosts = await getCollection('posts');
+  const allPosts = await defaultList('posts',await getCollection('posts'));
 
   // Filter posts based on environment
   const isDev = import.meta.env.DEV;
@@ -68,15 +72,17 @@ const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
 // Extract all unique tags
 const allTags = extractTags(posts);
 
-const resourcesPage = await getEntry('special', 'posts');
+
+const resourcesNote=await getEntry('special','posts');
+const resourcesPage=resourcesNote && visible(resourcesNote)?resourcesNote:undefined;
 const resourcesTitle = resourcesPage?.data.title ?? 'Recursos para cineastas';
 
 // Generate SEO data
 const pageTitle = selectedTag
-  ? `Posts tagged "${selectedTag}" - Page ${currentPage}`
+  ? `${ui.tagged} "${selectedTag}" - ${ui.page} ${currentPage}`
   : `${resourcesTitle} - Página ${currentPage}`;
 const pageDescription = selectedTag
-  ? `Page ${currentPage} of posts tagged with "${selectedTag}"`
+  ? `${ui.page} ${currentPage} · ${ui.tagged} "${selectedTag}"`
   : `Página ${currentPage} de ${resourcesTitle}`;
 
 const seoData = {
@@ -98,43 +104,35 @@ const pagination = {
 ---
 
 <BaseLayout seoData={seoData}>
-  <div class="py-8 relative">
+  <div class="pb-8 relative">
     <div class="mx-auto px-4 sm:px-6 lg:px-8 mb-12" style={`max-width: ${siteConfig.layout.contentWidth}`}>
       <!-- Header -->
-      <header class="mb-8">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-3">
-          <h1 class="text-3xl sm:text-4xl leading-tight tracking-tight font-semibold text-primary-900 dark:text-primary-50">
-            {selectedTag ? (
-              <>Posts tagged "{selectedTag}"</>
-            ) : (
-              <>{resourcesTitle}</>
-            )}
-          </h1>
+      <SectionIntro title={selectedTag ? `${ui.tagged} "${selectedTag}"` : resourcesTitle} field="resourcesIntro" />
+      <div class="collection-tools">
           <div class="flex items-center gap-2">
             <a
-              href="/rss.xml"
+              href={feeds?`/${lang}/rss.xml`:"/rss.xml"}
               class="inline-flex items-center whitespace-nowrap px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-medium text-highlight-600 dark:text-highlight-400 bg-highlight-50 dark:bg-highlight-900/20 rounded-lg border border-highlight-200 dark:border-highlight-700 hover:bg-highlight-100 dark:hover:bg-highlight-900/40 hover:text-highlight-700 dark:hover:text-highlight-300 transition-all duration-200"
-              title="Subscribe to RSS feed"
+              title={ui.subscribe+" RSS"}
               data-no-swup
             >
               <Icon name="rss" class="w-4 h-4 mr-1.5" />
-              RSS Feed
+              RSS
             </a>
             <a
-              href="/feed.xml"
+              href={feeds?`/${lang}/feed.xml`:"/feed.xml"}
               class="inline-flex items-center whitespace-nowrap px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-medium text-highlight-600 dark:text-highlight-400 bg-highlight-50 dark:bg-highlight-900/20 rounded-lg border border-highlight-200 dark:border-highlight-700 hover:bg-highlight-100 dark:hover:bg-highlight-900/40 hover:text-highlight-700 dark:hover:text-highlight-300 transition-all duration-200"
-              title="Subscribe to Atom feed"
+              title={ui.subscribe+" Atom"}
               data-no-swup
             >
               <Icon name="atom" class="w-4 h-4 mr-1.5" />
-              Atom Feed
+              Atom
             </a>
           </div>
-        </div>
         <p class="text-base text-primary-600 dark:text-primary-300">
-          Page {currentPage} of {totalPages} • <strong>{filteredPosts.length}</strong>
+          {ui.page} {currentPage} {ui.of} {totalPages} • <strong>{filteredPosts.length}</strong>
           {selectedTag ? (
-            <>posts tagged with
+            <>{ui.tagCount}
             <span class="inline-flex items-center px-2 py-1 bg-highlight-100 dark:bg-highlight-900/30 text-highlight-800 dark:text-highlight-200 rounded text-sm font-medium ml-1">
               #{selectedTag}
             </span></>
@@ -152,7 +150,7 @@ const pagination = {
             Todos los recursos
           </a>
         </div>
-      </header>
+      </div>
 
       <div class="relative">
         <!-- Main content -->
@@ -174,10 +172,10 @@ const pagination = {
             <div class="text-center py-16">
               <Icon name="search-x" class="w-16 h-16 text-primary-400 dark:text-primary-500 mx-auto mb-6" />
               <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-50 mb-4">
-                No posts found on this page
+                {ui.none}
               </h2>
               <p class="text-primary-600 dark:text-primary-300 mb-8">
-                Try going back to an earlier page or removing filters.
+                {ui.again}
               </p>
               <div class="space-x-4">
                 <a href="/posts" class="btn-secondary">

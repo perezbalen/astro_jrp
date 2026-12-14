@@ -1,5 +1,7 @@
 
 ---
+import {context as localeContext} from '@/utils/locales';
+const {ui}=await localeContext(Astro.url.pathname);
 import Icon from './Icon.astro';
 // Scroll to top button component
 ---
@@ -7,7 +9,7 @@ import Icon from './Icon.astro';
 <button
   id="scroll-to-top"
   class="fixed bottom-20 right-6 z-50 hidden p-3 bg-primary-800/90 dark:bg-primary-100/90 text-primary-50 dark:text-primary-900 rounded-full shadow-lg hover:shadow-xl hover:bg-highlight-600 dark:hover:bg-highlight-400 hover:text-white dark:hover:text-white transition-all duration-300 backdrop-blur-sm"
-  aria-label="Scroll to top"
+  aria-label={ui.top}
 >
   <Icon name="arrow-up" class="w-5 h-5" />
 </button>

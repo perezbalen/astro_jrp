@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "entries": {
+    "5baa1176-bfb2-4ce6-b9e5-28997088e527:en": {
+      "sourceLang": "es",
+      "source": "800ed97097e80cf36636a1904106832a526c10065a150aeea72dbf7b6f14c1fb",
+      "generated": "7fb7cd8e9e9d4f0bf01bd540b0d1a3c767a59c83f44e9df9421fe1713636dd9a",
+      "accepted": "ec6469880be704af9b7176ba7be73b399cbdb14803c214283d55ac1b3d3bf059"
+    },
+    "5d2fdab6-7a7d-4cc6-80e3-a3eabff7fa50:es": {
+      "sourceLang": "en",
+      "source": "a03c11256c57f273944849fe88f3f31894000756876f015fafa8fd25ce28a6b0",
+      "generated": "97ad066bc9ddfb69f6ac479e288f986d6c99bdf8f4979b109cddc96f3d1bc8d0",
+      "accepted": "907c3ca8f48cff550db1184770a6a1696d76f0b6ff3f1f426054ff10644d2115"
+    },
+    "d2067d05-2379-4406-8f2e-1e0cb73306c3:en": {
+      "sourceLang": "es",
+      "source": "7fef8a461f522af9ee06ca5d2949130501ac61510001b94cdc2ee41882103a4a",
+      "generated": null,
+      "accepted": "cb2572ac9d0255a314ad44c78e67d2239c2b9b7c64b683dafa7dbdabd50b540f"
+    },
+    "4db22b64-8978-4fcf-afa0-2cf1b4d8d1f2:en": {
+      "sourceLang": "es",
+      "source": "43a76385aa312c71ec5e4cd0d3ea85960c20553327ffe29cacb5e0492e761a21",
+      "generated": "c168308544dfd4650413bbf8f4b6f30f9df311ba2b3b9ec33ca41c47d2a8a183",
+      "accepted": "4fc56deef82b65a6e7afbdd5cec0ce659cf7064b960e46ff86f0e016ba5fed23"
+    },
+    "16348364-65fe-40a2-a586-7da4e5052c9a:en": {
+      "sourceLang": "es",
+      "source": "03ce70339b4916aa6bb92571031e9ae42c63f2a38bdd01f7b30af1fb0535b01e",
+      "generated": null,
+      "accepted": "3679b41686fccf7a885a910a360930a319ba7eb0097c6789f5105d486f435e1c"
+    },
+    "3ae0d84d-6b43-40f2-991a-74a927738855:en": {
+      "sourceLang": "es",
+      "source": "19f8449a79e0aea34819f54beb84b16e1770baf905f5983fff08ab838591720e",
+      "generated": null,
+      "accepted": "f93c949a2ba2f663811c1fe2a55b27f9744cb8683a849f1ee340b11e3f8f1ab5"
+    },
+    "b4517f44-1949-4b8e-ab77-11dd5158daab:en": {
+      "sourceLang": "es",
+      "source": "0af371bd2dae745fe9daf3d40d65d0c83474c23c33741354fd59b8ab44e2acba",
+      "generated": null,
+      "accepted": "8e1e45992eae8ff4f0dd2cb89a856cb0a028e60aa7692ee675eb1562dbe2ad4e"
+    },
+    "f5fc30a4-e609-4a2d-89a4-90edf7d5f0b4:en": {
+      "sourceLang": "es",
+      "source": "1470e9f8e869fd57a4b89a4413810d647c14b14b67defd8f58a917566db642fd",
+      "generated": null,
+      "accepted": "be1c3cec999afc30fa84f500ac4b8ffdf5a4de457787bcdc03bdfa9c69d7e9ac"
+    },
+    "a2260e62-d1a0-4354-a9f8-386cf95e4e17:en": {
+      "sourceLang": "es",
+      "source": "1cedca3dc76c0e11c5456897517edf6167f18e95f36340585d10954cb96f6c8d",
+      "generated": null,
+      "accepted": "822f119fca72e8cca01109c2dfaf1befdb87b8f678908adf516313febda31d99"
+    },
+    "9f381f62-a49a-4c52-8549-2f25310b95f6:en": {
+      "sourceLang": "es",
+      "source": "f63159985c5215254564e5fb75d858973135102adb5045ec8fe2f4a0c75982f6",
+      "generated": null,
+      "accepted": "8f7e505c2ed73beb7e392687e97794f8319f545e7c505fbddba30b2a43189a7f"
+    },
+    "52e80585-7ad8-4313-9768-ca1861a55009:en": {
+      "sourceLang": "es",
+      "source": "b40f8ce3dcd33b2ca9603ae6832839ca79b7416357ccc6ffe4c64ef82190afa0",
+      "generated": null,
+      "accepted": "2c7e506e072b9b250982e921b1ff17079e9c5f16877150b4f9da1cbd54003f59"
+    },
+    "324d3d57-6988-454b-b303-a83f5e9e3e58:en": {
+      "sourceLang": "es",
+      "source": "c07c7dac194a10bb960afbbc6b249a84a353bc62857dc1eb5b16022e9f29d656",
+      "generated": null,
+      "accepted": "efbda0e6f0fbf9483541d23e007138115ecd4decee8f40999ce52b1b1180597f"
+    },
+    "5b626be8-fca6-46a3-ba3d-143bb5dbde17:en": {
+      "sourceLang": "es",
+      "source": "3b2fdac926ef74f09450428c4220bdc3d080c3486ab5126a87e2a793573f3abf",
+      "generated": null,
+      "accepted": "a99dc01e6920f1980c07a4ec885a7eebb6b13df0ed3b5b39dccdf0fe8e7f706a"
+    },
+    "0d195fb8-b53d-4f69-97de-194198a3276a:en": {
+      "sourceLang": "es",
+      "source": "77e68b0933a99b639fcb26fd33402f1865df26844a8b44feb6d57b579a720540",
+      "generated": null,
+      "accepted": "e9a447c2cde8a5419b3346a885e9614efaff6dd02c2ffa2c10ebb001eecd6a44"
+    },
+    "11c3bd86-ffd9-410f-aee6-1900151f5fdd:en": {
+      "sourceLang": "es",
+      "source": "a10bba46413793549f12f9f151ea72193d5907903c5fb2499e1e5472fa4ac61f",
+      "generated": null,
+      "accepted": "a46008aad54da99abd55b23032f599f77a786699608ad78baf02e20fcd4f1486"
+    },
+    "0599b90a-0c5f-4619-ae5f-4fa61fda49dc:en": {
+      "sourceLang": "es",
+      "source": "c4c1d5f4a9b052ba3b7e1ac0da4a37366b0a85d5f90e7eada519c858b77a90de",
+      "generated": null,
+      "accepted": "c3c566aa2898fbbec522d4cf2fc722e31bb7b397d5f057cb4e3152e98ba37731"
+    },
+    "52f8d2f6-14ef-4367-a22c-ec18688ee888:en": {
+      "sourceLang": "es",
+      "source": "6bea792bf0594499c3cfafa8bb6b88dc96fb320598e03735920191222f4bc750",
+      "generated": null,
+      "accepted": "91eca75f743141e2beeebb08ed36ec8041a0a2952018fa75e537d5298f19aa1d"
+    },
+    "c88c64cf-faf4-496a-b68d-a1e4139e1849:en": {
+      "sourceLang": "es",
+      "source": "f3e21a2fbe524eb3fb61a459936f319f04290d506dc9aa4328db14f7534c43b9",
+      "generated": null,
+      "accepted": "77481861e65cf56eb02633501f54b5013164e18e0235dec60a7a4a356516b71f"
+    },
+    "bc50d0b4-6c69-41a5-b5fb-9bd862c13943:en": {
+      "sourceLang": "es",
+      "source": "ad5953c27c75f5da4c12366afe7b7ded1ffbf1b2082122eab40885b9122c5ac9",
+      "generated": null,
+      "accepted": "e8fa675ff914063901faadd1efd9d1e4b1afd355ebad259750824fcc79f78700"
+    },
+    "af7d6233-a23e-4042-a152-2371f2fe6378:en": {
+      "sourceLang": "es",
+      "source": "ac3c68691de9cfe93c901f55b697ddea3d0d122b5899ba6e69d14ba43ba35613",
+      "generated": null,
+      "accepted": "3632a86195b3cbd172d678001eaeea66f0506cbd71ed94d45384509860c68dfa"
+    },
+    "c79ce876-bcf8-4a0e-b05c-544bd63d43a9:en": {
+      "sourceLang": "es",
+      "source": "0c8ef5ba4ac00c0ce92403911fc90b46955ccf2fc810dcc701c050f1e1abacc5",
+      "generated": null,
+      "accepted": "338fb3f153c04703789ca4ef8b20519984b92677605f82d53b5b7928a0ff42f9"
+    },
+    "8a72f813-f090-44fd-9db5-2dbe0ccd383c:en": {
+      "sourceLang": "es",
+      "source": "0cff570ca6d009cd85f9f5f5762c68471e81c7f6471c509e7a640ddcd824dd5f",
+      "generated": null,
+      "accepted": "1c31e79a08728b073217a595a9d00f793fe6d9859a1cd2c6894a4c10d9007954"
+    },
+    "c412cef0-7185-49bd-9075-4a838f3a1fa5:en": {
+      "sourceLang": "es",
+      "source": "97ca2359e605d96c9ec2064f1e47d650f831ccbcdffbdef15918b4b2a3b60589",
+      "generated": null,
+      "accepted": "ed44cc8102685ded8788ebff29e84d1ffee77b5fba52f8772cb51a09a4332402"
+    },
+    "71ad2e05-b6f2-49f9-82e9-9eea1af063d0:en": {
+      "sourceLang": "es",
+      "source": "4170fffe147629d7207c9f389102d2860af84de4b0dcbbb13f07bbed95dd38cd",
+      "generated": null,
+      "accepted": "57b7ab81c3aec7732b7384fc433bcd971e858e47b087ad6859ba1075747df182"
+    },
+    "6575420d-adbd-4050-98db-0440254f7a5f:en": {
+      "sourceLang": "es",
+      "source": "f873b51f1a0eb61eb9a681ddb26a917877871aa82875d13b12e1a6eca181c244",
+      "generated": null,
+      "accepted": "3e768796d698f2069a312dc3e2b9b311475aa4f2f652dde9146ed818667b1a60"
+    },
+    "56736814-85ce-49d6-93dc-30f179f69a5c:en": {
+      "sourceLang": "es",
+      "source": "fe53f4dc7582c827e5f05ffa526b9a3e633f3e5bf2e174adf15c2f04a8b7f605",
+      "generated": null,
+      "accepted": "b40b0e6bc99f93ccca949e3dc7a37dc8a2cc2585a6f2a4a1f186b2ac350505cb"
+    },
+    "874e36c3-f1cc-4c04-abaa-ffcb4c62a7f6:en": {
+      "sourceLang": "es",
+      "source": "0c54904e9f1118633e8430538da80e503cfaa962d011e3a53ecb923ce148caa9",
+      "generated": null,
+      "accepted": "bfcb1b97204d45c3cbf3d7e5c79a610c05153734fa8a15f584f935b0c44e7c3a"
+    },
+    "d389c8ac-2a44-43aa-a90e-b5c7e2f7b1f7:en": {
+      "sourceLang": "es",
+      "source": "766810313f2599139e383b82116d437ee707765dad184b609a8cbdbe0da0cf15",
+      "generated": null,
+      "accepted": "10d5a466595d994ffcb21dc71fb72c873135ed67363e59fceec2afaa32911e6b"
+    },
+    "8e9f0403-d59d-4fc4-bb43-df612688c8a5:en": {
+      "sourceLang": "es",
+      "source": "aa54b6b3db2bad8446e5e173d2274bc50e398728d723a087a39bd726e2e3d37f",
+      "generated": null,
+      "accepted": "509d1e2ea750a09088764a68032f81f606abd060b46bd108f4abd30925ed43d4"
+    },
+    "c9b76f9e-360c-4e7c-aa85-fc9610d2b2b9:es": {
+      "sourceLang": "en",
+      "source": "6120e2504418fe9879d2cab23660704fae2d78ccd3163d851b3211abed1ea614",
+      "generated": null,
+      "accepted": "55c7944cd5af5c1fa2c2ae5d973bd0e2014ce985f74e0bf6c1e2c29995c85fae"
+    },
+    "c14234d4-bdf6-4fb4-91df-7647f1d9359b:es": {
+      "sourceLang": "en",
+      "source": "9f5e12d94ab227326bb28964f4542c7895df5614e6636b89d606cbdd40217f30",
+      "generated": null,
+      "accepted": "407e78f6a1f3a65234984f0c0313f696b1a1247f04771f5f0bc7c5aa537735c4"
+    },
+    "8af8ab27-89d8-408a-9d32-7ca47d4ab7ea:es": {
+      "sourceLang": "en",
+      "source": "66ada2f434f065d66223a0a79abf549e1092a41b5eb635d999f84bd9cdf7a59a",
+      "generated": null,
+      "accepted": "2757e5ec98597eece21a4c80c6e3090bc1366e6326ef9c3df40d43c4013813bc"
+    },
+    "e25944bb-1492-46bd-aef5-245481445c08:en": {
+      "sourceLang": "es",
+      "source": "2645055807f0fb529b8c2267f21b238ea52948c0323f5893386b9ce5a689263d",
+      "generated": null,
+      "accepted": "a2d01220994b7fc26f24fc400734faf32e2d553c08bdd2a6745a5d9276eb1d76"
+    },
+    "4260f48b-3078-4bb6-b5b5-1979b8939c61:en": {
+      "sourceLang": "es",
+      "source": "784c33be370727741a025d5dd80203d05fca1cf260965d8803f7a1ad680ffaec",
+      "generated": null,
+      "accepted": "faf4167d04c0319458ca87592de722517f373347d5bae50aadc37c0369b41c86"
+    },
+    "7bc103dc-6a42-4351-b6d2-ea0cde460cde:en": {
+      "sourceLang": "es",
+      "source": "35d88f39b71b95599ec9aeb5617addd761519592909a106ee709059bc6c19672",
+      "generated": null,
+      "accepted": "c6812aeb5b92410e836e22d64166c3848bbc0ac809ed43f5004173dd4383741b"
+    },
+    "4c36d058-456d-43d9-be34-2ca784c2be3d:es": {
+      "sourceLang": "en",
+      "source": "20c3bc2d59b7b480fae98ad6a39709a3ec83123bca93dc3506c62e91c8538718",
+      "generated": null,
+      "accepted": "468cb44c3f2a99360e32ab221ebeb2dac9f74930360e059f8050deb9e9eec531"
+    },
+    "e7e32ef5-50a0-4322-ac6b-14eb4aacf5a6:en": {
+      "sourceLang": "es",
+      "source": "fb802d349cc2178c674c5d8def242ff2d36363fdc72ca20d9fc66529e08a8c33",
+      "generated": null,
+      "accepted": "d0df69b8ea359a57f90d1ae50e40b3f7dad06f33917522bf8dd886044303c242"
+    },
+    "b02dffd5-174f-4ba7-8fc5-8952e6a2bfee:en": {
+      "sourceLang": "es",
+      "source": "d8ad71d5dc12199042141feb8fcc39e64427232a6d95af4eac7a7a172ed3ce7f",
+      "generated": null,
+      "accepted": "81de9edf82ac9df436ef6ed85dcf6b8644fb14d59377395c6d489b00f8e59640"
+    },
+    "93b906c2-a520-4bff-b7aa-05de3a788107:es": {
+      "sourceLang": "en",
+      "source": "6fc9e33373f8b20359fe38a698388347d7fb91bb8a9b57fed11ca476320e1f7c",
+      "generated": null,
+      "accepted": "575ff0b7bf30d2ee82466b38758d2464e575a6bba04b2667952e5902e7009059"
+    },
+    "8babe8f8-eb00-4175-b3df-a17ad6bed1da:es": {
+      "sourceLang": "en",
+      "source": "6e8e590f4163551425454ccf56cc175c75901cbb80f9f838c3830993d96b7790",
+      "generated": null,
+      "accepted": "409387d385a62ca3c5733d6eb1295c0833b8f969748ff03bd7c1ba14a6b3790f"
+    },
+    "6a8df7b6-f85c-41b2-ad6c-0e42f9bb2be1:en": {
+      "sourceLang": "es",
+      "source": "d63bbefd9c1b3bdd2e2238500e11eb8b2d037ee42d75a8d0b5b8d447274dbc23",
+      "generated": null,
+      "accepted": "4fd3a452827271066e392eab31d063d83a016ce082fecc51291bba966e72674d"
+    },
+    "89cba9ba-1bb1-4b5f-833f-aa3fd6b8c794:es": {
+      "sourceLang": "en",
+      "source": "b30e8d7e61bd50ff2ff231acf75ab69b462d3d748940a92780864d03019fd0b5",
+      "generated": null,
+      "accepted": "bad2a40f3c3514a8efc44be04f46ad27a93d0c3f1e5a628751408bb10ce641a0"
+    },
+    "16f59ef0-9bb6-4f72-8467-926413f9c4f9:en": {
+      "sourceLang": "es",
+      "source": "cea9ee7cba7e9659fe174edb21227227c3aed0f6c231783f550a7f2175893558",
+      "generated": null,
+      "accepted": "a915e4c6f4bceb8624cc34244d29495e14bb9918cac5445362d063d52ea2b089"
+    }
+  }
+}

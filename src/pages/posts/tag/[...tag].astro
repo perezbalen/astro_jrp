@@ -1,4 +1,7 @@
 ---
+import {context as archiveContext} from '@/utils/locales';
+const {ui,lang,feeds}=await archiveContext(Astro.url.pathname);
+import {defaultList} from '@/utils/locales';
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '@/config';
@@ -14,7 +17,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   
   try {
     // Get all posts
-    const allPosts = await getCollection('posts');
+    const allPosts = await defaultList('posts',await getCollection('posts'));
     const visiblePosts = allPosts.filter(post => shouldShowPost(post, isDev));
     const sortedPosts = sortPostsByDate(visiblePosts);
 
@@ -81,8 +84,8 @@ const endIndex = Math.min(postsPerPage, totalPosts);
 const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
 
 // Generate SEO data
-const pageTitle = `Posts tagged "${tag}"`;
-const pageDescription = `All posts tagged with "${tag}"`;
+const pageTitle = `${ui.tagged} "${tag}"`;
+const pageDescription = `${ui.tagged} "${tag}"`;
 
 const seoData = {
   title: `${pageTitle} | ${siteConfig.title}`,
@@ -114,27 +117,27 @@ const pagination = {
           </h1>
           <div class="flex items-center space-x-2">
             <a 
-              href="/rss.xml"
+              href={feeds?`/${lang}/rss.xml`:"/rss.xml"}
               class="inline-flex items-center px-3 py-2 text-sm font-medium text-highlight-600 dark:text-highlight-400 bg-highlight-50 dark:bg-highlight-900/20 rounded-lg border border-highlight-200 dark:border-highlight-700 hover:bg-highlight-100 dark:hover:bg-highlight-900/40 hover:text-highlight-700 dark:hover:text-highlight-300 transition-all duration-200"
-              title="Subscribe to RSS feed"
+              title={ui.subscribe+" RSS"}
               data-no-swup
             >
               <Icon name="rss" class="w-4 h-4 mr-1.5" />
-              RSS Feed
+              RSS
             </a>
             <a 
-              href="/feed.xml"
+              href={feeds?`/${lang}/feed.xml`:"/feed.xml"}
               class="inline-flex items-center px-3 py-2 text-sm font-medium text-highlight-600 dark:text-highlight-400 bg-highlight-50 dark:bg-highlight-900/20 rounded-lg border border-highlight-200 dark:border-highlight-700 hover:bg-highlight-100 dark:hover:bg-highlight-900/40 hover:text-highlight-700 dark:hover:text-highlight-300 transition-all duration-200"
-              title="Subscribe to Atom feed"
+              title={ui.subscribe+" Atom"}
               data-no-swup
             >
               <Icon name="atom" class="w-4 h-4 mr-1.5" />
-              Atom Feed
+              Atom
             </a>
           </div>
         </div>
         <p class="text-base text-primary-600 dark:text-primary-300">
-          Showing <strong>{filteredPosts.length}</strong> posts tagged with 
+          {ui.showing} <strong>{filteredPosts.length}</strong> {ui.tagCount}
           <span class="inline-flex items-center px-2 py-1 bg-highlight-100 dark:bg-highlight-900/30 text-highlight-800 dark:text-highlight-200 rounded text-sm font-medium ml-1">
             #{tag}
           </span>
@@ -171,10 +174,10 @@ const pagination = {
             <div class="text-center py-16">
               <Icon name="tag" class="w-16 h-16 text-primary-400 dark:text-primary-500 mx-auto mb-6" />
               <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-50 mb-4">
-                No posts found
+                {ui.none}
               </h2>
               <p class="text-primary-600 dark:text-primary-300 mb-8 max-w-md mx-auto">
-                There are no posts tagged with "{tag}". Try browsing other tags or 
+                {ui.noTag} "{tag}". {ui.other}
                 <a href="/posts" class="text-primary-600 dark:text-primary-300 hover:underline">ver todos los recursos</a>.
               </p>
             </div>

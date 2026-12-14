@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
     const [pages, books] = await Promise.all([getCollection("pages"), getVisibleBooks()]);
     const isDev = import.meta.env.DEV;
     const visiblePages = pages.filter((page: any) => {
-      return shouldShowContent(page, isDev);
+      return !page.data.noIndex && shouldShowContent(page, isDev);
     });
 
     const pageResults = visiblePages.map((page: any) => ({

@@ -1,0 +1,24 @@
+---
+import {context,visible} from '@/utils/locales';
+import { getEntry } from 'astro:content';
+
+interface Props {
+  title: string;
+  intro?: string | null;
+  field?: 'resourcesIntro';
+}
+
+const { title, field } = Astro.props;
+let { intro } = Astro.props;
+if (field) {
+  const { local, lang } = await context(Astro.url.pathname);
+  const note = local.find(page => page.base === '/')?.entry ??
+    (lang === 'es' ? await getEntry('special', 'home') : undefined);
+  intro = note && visible(note) ? note.data[field] : undefined;
+}
+---
+<header class="section-intro">
+  <h1>{title}<span aria-hidden="true">.</span></h1>
+  {intro && <p>{intro}</p>}
+  <slot />
+</header>
