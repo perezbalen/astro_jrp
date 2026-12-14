@@ -674,6 +674,35 @@ html body {
   .hero-stats { color: color-mix(in srgb, var(--ink) 78%, transparent); }
 }
 .detail-body { padding-top: clamp(2rem, 3.5vw, 3rem); }
+.detail-sidebar {
+  margin: 0 auto 2rem;
+  max-width: 66ch;
+  min-width: 0;
+}
+@media (max-width: 1279px) {
+  .detail-sidebar:not(:has(.toc-nav)),
+  .detail-sidebar > #local-graph-sidebar {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .detail-body:has(> .detail-sidebar) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 3vw;
+  }
+  .detail-sidebar {
+    grid-area: 1 / 2;
+    align-self: start;
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    margin: 0;
+  }
+  .detail-sidebar > * + * { margin-top: 1rem; }
+  .detail-body > .min-w-0 { grid-area: 1 / 1; }
+}
 @media (max-width: 800px) {
   .detail-hero:has(.hero-art img) {
     min-height: 0;

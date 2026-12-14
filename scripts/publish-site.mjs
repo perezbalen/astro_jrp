@@ -24,7 +24,7 @@ export function publishable(path) {
   if (/(^|\/)(\.|node_modules\/|dist\/|credentials?([./_-]|$)|secrets?([./_-]|$))|\.(pem|key|pfx|p12|log|bak|tmp|local|env)$/i.test(path)) return false;
   if (/^public\/(pages|posts|docs|projects|special|graph)\//.test(path)) return false;
   return /^(src|scripts|public)\//.test(path) ||
-    /^(Publish_Site\.bat|Launch_Local\.bat|package\.json|pnpm-lock\.yaml|tsconfig\.json|(astro|tailwind|vite)\.config\.mjs)$/.test(path);
+    /^(Publish_Site\.bat|Launch_Local\.bat|Accept_Translations\.bat|package\.json|pnpm-lock\.yaml|tsconfig\.json|(astro|tailwind|vite)\.config\.mjs)$/.test(path);
 }
 
 // Preview the exact tree without disturbing the user's Git index.

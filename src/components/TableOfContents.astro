@@ -37,67 +37,6 @@ const shouldShowTOC = filteredHeadings.length > 1;
   </nav>
 )}
 
-<script>
-  let controller: AbortController | undefined;
-  // Global function to initialize table of contents
-  function initializeTableOfContents() {
-    controller?.abort();
-    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc-link');
-    const headings = Array.from(tocLinks, link => document.getElementById(link.dataset.heading ?? ''));
-    const tocToggle = document.querySelector('.toc-toggle') as HTMLButtonElement;
-    if (!tocLinks.length) return;
-
-    controller = new AbortController();
-    const tocList = document.querySelector('.toc-list');
-    tocToggle?.addEventListener('click', () => {
-      const expanded = tocToggle.getAttribute('aria-expanded') === 'true';
-      tocToggle.setAttribute('aria-expanded', String(!expanded));
-      tocList?.toggleAttribute('hidden', expanded);
-    }, { signal: controller.signal });
-
-    // Highlight active section in TOC
-    function highlightTOC() {
-      let current = '';
-
-      headings.forEach(heading => {
-        if (!heading) return;
-        const rect = heading.getBoundingClientRect();
-        if (rect.top <= window.innerHeight / 2) {
-          current = heading.id;
-        }
-      });
-
-      tocLinks.forEach(link => {
-        if (link.dataset.heading === current) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    }
-
-    // Update active link on scroll
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          highlightTOC();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { signal: controller.signal });
-    window.addEventListener('resize', highlightTOC, { signal: controller.signal });
-    highlightTOC();
-  }
-
-  // Make function globally available
-  (window as any).initializeTableOfContents = initializeTableOfContents;
-
-  // Initialize on DOMContentLoaded
-  document.addEventListener('DOMContentLoaded', initializeTableOfContents);
-</script>
-
 <style>
   .toc-link { padding-inline-start: calc(var(--depth) * .875rem); }
   .toc-toggle[aria-expanded="false"] :global(.toc-chevron) { transform: rotate(-90deg); }

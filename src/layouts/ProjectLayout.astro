@@ -200,7 +200,12 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
         )}
       </Fragment>
     </DetailHero>
-    <div class="detail-body mx-auto relative">
+    <div class="detail-body">
+      {toc.length > 1 && (
+        <div class="detail-sidebar">
+          <TableOfContents headings={toc} />
+        </div>
+      )}
       <div class="min-w-0">
         <!-- Article content -->
           <div class="prose reading-column dark:prose-dark max-w-none" id="project-content">
@@ -232,15 +237,6 @@ const { prev: prevProject, next: nextProject } = getAdjacentPosts(visibleProject
           )}
           </div>
         </div>
-
-      <!-- Desktop TOC - floats to the right of the content container -->
-      {shouldShowTOC && (
-        <div class="hidden xl:block absolute top-8 left-full ml-1 w-[280px]">
-          <div class="sticky top-24" id="toc">
-            <TableOfContents headings={toc} />
-          </div>
-        </div>
-      )}
     </div>
   </article>
 

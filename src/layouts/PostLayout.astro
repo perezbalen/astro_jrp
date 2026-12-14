@@ -160,7 +160,17 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
         </div>
       )}
     </DetailHero>
-    <div class="detail-body mx-auto relative">
+    <div class="detail-body">
+      {(hasLocalGraphConnections || toc.length > 1) && (
+        <div class="detail-sidebar">
+          {toc.length > 1 && <TableOfContents headings={toc} />}
+          {hasLocalGraphConnections && (
+            <div id="local-graph-sidebar">
+              <LocalGraph currentSlug={post.id} />
+            </div>
+          )}
+        </div>
+      )}
       <div class="min-w-0">
         <!-- Article content -->
         <div class="prose reading-column dark:prose-dark max-w-none" id="post-content">
@@ -191,24 +201,6 @@ const showCoverImage = post.id !== 'camara-lenta-a6400'
           </div>
         )}
         </div>
-
-      <!-- Desktop Sidebar - floats to the right of the content container -->
-      <div class="hidden xl:block absolute top-0 left-full ml-1 w-[280px]">
-        <div class={`top-24 ${hasLocalGraphConnections || shouldShowTOC ? 'space-y-4' : ''}`} id="sidebar">
-          {hasLocalGraphConnections && (
-            <div id="local-graph-sidebar">
-              <LocalGraph currentSlug={post.id} />
-            </div>
-          )}
-
-
-          {shouldShowTOC && (
-            <div id="toc">
-              <TableOfContents headings={toc} />
-            </div>
-          )}
-        </div>
-      </div>
     </div>
   </article>
 
