@@ -13,7 +13,6 @@ lang: es
 sourceLang: en
 translationKey: 8af8ab27-89d8-408a-9d32-7ca47d4ab7ea
 ---
-
 ## Sinopsis
 
 Joseph Flint explica cómo guiar la mirada del lector por una página de cómic y usar las viñetas, las calles entre ellas, el encuadre y la rotulación para manejar el tiempo y el énfasis. El libro avanza de los relatos de una página a las dobles páginas y las escenas más largas. Muestra cómo preparar una revelación al pasar de página y cómo las transiciones entre viñetas invitan al lector a imaginar lo que sucede entre una imagen y otra. Los ejercicios de cada capítulo lo ayudan a crear su propio cómic.

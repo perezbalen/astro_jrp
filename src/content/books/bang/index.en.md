@@ -1,19 +1,18 @@
 ---
-lang: "en"
-sourceLang: "es"
-translationKey: "4db22b64-8978-4fcf-afa0-2cf1b4d8d1f2"
+lang: en
+sourceLang: es
+translationKey: 4db22b64-8978-4fcf-afa0-2cf1b4d8d1f2
 title: ¡Bang! El goce en el cine de acción
 description: María Cuéllar and José Rafael Pérez Balen explore pleasure and jouissance in the contemporary action scene.
 authors: María Cuéllar y José Rafael Pérez Balen
 edition: Editorial Utadeo · 2017
 image: "[[bang-portada.webp]]"
 imageAlt: Cover of ¡Bang! El goce en el cine de acción
-amazonUrl: https://www.amazon.com/dp/B0HTYPBWL8
+amazonUrl: https://www.amazon.com.mx/BANG-EL-GOCE-CINE-ACCI%C3%93N/dp/9587252039
 category: propios
-publishDate: 2026-12-03
+publishDate: 2017-01-01
 draft: false
 ---
-
 ## Synopsis
 
 In Lacanian theory, pleasure and _jouissance_ are polar opposites. We experience _jouissance_ in the tension itself, while we are still in a state of instability. Pleasure comes when the tension subsides and we regain our equilibrium. This book explores the idea that a well-crafted action scene gives viewers _jouissance_ as it unfolds and pleasure when it ends.

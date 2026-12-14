@@ -13,7 +13,6 @@ category: colaboraciones
 publishDate: 2026-12-03
 draft: false
 ---
-
 ## Sinopsis
 
 Sara Schafer shows how to build adventure-game puzzles around clues players can interpret, interactions they can test, and feedback they can learn from. The guide covers inventory, dialogue, and environmental puzzles, then scales up to parallel puzzle threads and game-wide arcs. Exercises and playtesting methods help small teams manage dependencies, prevent dead ends, and tune hints and pacing.

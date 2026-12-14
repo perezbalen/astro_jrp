@@ -13,7 +13,6 @@ category: colaboraciones
 publishDate: 2026-12-03
 draft: false
 ---
-
 ## Sinopsis
 
 Joseph Flint explains how to guide a reader’s eye across a comic page and use panels, gutters, framing, and lettering to control time and emphasis. The book moves from single-page stories to spreads and longer scenes, showing how page turns can set up reveals and how panel transitions invite readers to fill in what happens between images. Chapter exercises build toward a comic of your own.

@@ -1,5 +1,5 @@
 {
-  "cssTheme": "Oxygen",
+  "cssTheme": "GitHub Theme",
   "showViewHeader": true,
   "showRibbon": false,
   "enabledCssSnippets": [
@@ -7,8 +7,9 @@
   ],
   "theme": "system",
   "accentColor": "#3371b9",
-  "textFontFamily": "Inter,PF Tempesta Seven Small,Calluna",
+  "textFontFamily": "Inter,SF Pro,PF Tempesta Seven Small,Calluna",
   "monospaceFontFamily": "JetBrains Mono",
   "baseFontSize": 18,
-  "interfaceFontFamily": "SF Pro Text,Inter,PF Tempesta Seven Small"
+  "interfaceFontFamily": "Inter,SF Pro Text,PF Tempesta Seven Small",
+  "baseFontSizeAction": true
 }
