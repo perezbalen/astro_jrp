@@ -11,7 +11,7 @@ imageAlt: Portada de Point-and-Click Puzzle Design
 amazonUrl: https://www.amazon.com/dp/B0GL51VWYY
 category: colaboraciones
 publishDate: 2026-12-03
-draft: true
+draft: false
 ---
 
 ## Sinopsis

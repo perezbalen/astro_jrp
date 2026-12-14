@@ -11,7 +11,7 @@ imageAlt: Portada de LitRPG. Addictive by Design
 amazonUrl: https://www.amazon.com/dp/B0D894P2BB
 category: colaboraciones
 publishDate: 2026-12-03
-draft: true
+draft: false
 ---
 
 ## Sinopsis

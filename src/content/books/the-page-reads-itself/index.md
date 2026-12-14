@@ -11,7 +11,7 @@ imageAlt: Portada de The Page Reads Itself
 amazonUrl: https://www.amazon.com/dp/B0H7NCJQMQ
 category: colaboraciones
 publishDate: 2026-12-03
-draft: true
+draft: false
 ---
 
 ## Sinopsis

@@ -8,7 +8,7 @@ imageAlt: Portada de LitRPG. Addictive by Design
 amazonUrl: https://www.amazon.com/dp/B0D894P2BB
 category: colaboraciones
 publishDate: 2026-12-03
-draft: true
+draft: false
 lang: es
 sourceLang: en
 translationKey: c9b76f9e-360c-4e7c-aa85-fc9610d2b2b9

@@ -8,7 +8,7 @@ imageAlt: Cover of Writing the Microdrama
 amazonUrl: https://www.amazon.com/dp/B0H61R2ZV2
 category: colaboraciones
 publishDate: 2026-12-03
-draft: true
+draft: false
 thumbnail: posts/thumbnails/resized/189d849bcfb02121e10f47dfe5b885dd_86cf658e.webp
 sourceLang: es
 translationKey: 4260f48b-3078-4bb6-b5b5-1979b8939c61
