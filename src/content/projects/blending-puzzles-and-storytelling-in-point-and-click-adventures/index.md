@@ -16,7 +16,9 @@ targetKeyword: ""
 draft: false
 thumbnail: posts/thumbnails/resized/0f2d88f2ae770cfc32f5d3328704efa6_86cf658e.webp
 ---
-## R2 Quest
+<a href="https://perezbalen.itch.io/r2quest" class="no-styling no-underline" target="_blank"><button class="btn btn-primary w-full">  
+    R2 Quest 
+  </button></a>
 
 ![](R2-Quest-1.jpg)
 
