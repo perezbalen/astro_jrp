@@ -11,7 +11,7 @@ draft: false
 ---
 ![Portrait of José Rafael Pérez](jrp_author_profie.jpg)
 
-José Rafael Pérez Balen is an independent writer and editor. Through Amazon Kindle Direct Publishing (KDP), he publishes fiction and nonfiction across several genres for readers around the world. His work includes writing, editing, book production and digital distribution.
+José Rafael Pérez Balen is an independent author and publisher. Through Amazon Kindle Direct Publishing (KDP), he publishes and sells fiction and nonfiction in international markets. His publishing activities include writing, editing, book production and distribution.
 
 Among the books he has published are the political thriller *La noche del fénix* and *¡Bang! El goce en el cine de acción*, which he co-wrote with María Cuéllar.
 
